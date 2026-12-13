@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
   <title>SCHEDULE 学習カレンダー｜T-DX Lab｜情報Ⅰ START UP</title>
   <meta name="description" content="冬休みから3月までの学習予定（共通テスト模試・AIドリルの期限・情報Ⅰ実力考査・2月の情報Ⅰ共通テスト模試・BATTLE公開日・修了式までのカウントダウン）と、1日に解く問題数の計算。">
   <meta name="theme-color" content="#EE3445">
@@ -163,6 +164,15 @@
         <h2 class="sc-list__title"><span data-sc-list-month>この月</span>の重要な予定</h2>
         <ol class="sc-list__items" data-sc-list></ol>
       </div>
+
+      <!-- 共通テスト模試の結果の案内（文言は js/config.js の exam.messages） -->
+      <aside class="exam-note" aria-label="共通テスト模試の結果について">
+        <p class="exam-note__tag">EXAM<small>共通テスト模試</small></p>
+        <div class="exam-note__body">
+          <p class="exam-note__keys"><span class="c-yellow" data-config="examVolume">AIドリルは学習量の指標。</span><span class="c-cyan" data-config="examResult">共通テスト模試は学習成果の指標。</span></p>
+          <p class="exam-note__text" data-config="examPosted">共通テスト模試は学習成果の指標です。模試の結果は各クラスに掲示します。自分の結果と比較し、今後の学習に活用してください！</p>
+        </div>
+      </aside>
     </div>
   </section>
 

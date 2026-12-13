@@ -5,9 +5,11 @@
  * 1. かんたんなパスワード画面
  *    ・パスワードは js/config.js の teacher.passcode
  *    ・正しく入れると、このタブの中だけ「開いた」印を残します（タブを閉じると自動でロック）
- *    ※ 静的なサイトなので本格的な認証ではありません。個人情報・機密情報は置かないでください。
+ *    ※ 誤操作を防ぐための簡易ロックで、本格的な認証ではありません（静的なサイトなので、パスワードはだれでも見られます）。
+ *      個人情報・機密情報は置かないでください。教員用 管理ツール（teacher-tool.html）も同じ印を使います。
  * 2. 教員用進行表（js/config.js の presentation.digest から作成。日付は js/schedule-data.js）
  * 3. 配付資料（PDFのダウンロードボタン・プレビュー）
+ * 4. GitHub の更新先へのリンク（ページを開くだけ）
  * ※ 日程の管理（SCHEDULE MANAGEMENT）は js/schedule-admin.js
  * ============================================================= */
 (function () {
@@ -220,23 +222,24 @@
   }
 
   /* -----------------------------------------------------------
-   * 4. ローカル教員ツールへの入口
-   *    このPCのプレビューサーバー（127.0.0.1 など）で開いているときだけ「開く」ボタンを出します。
-   *    公開サイト（GitHub Pages）には _teacher-local をのせないので、そこでは開き方の案内だけを出します。
+   * 4. GitHub の更新先（SCHEDULE MANAGEMENT の schedule-data.js）
+   *    ページを開くだけです（GitHub のトークン・パスワードは使いません。ログインは GitHub の画面で）。
+   *    リポジトリは公開URL（site.url：https://〇〇.github.io/リポジトリ名/）から決めます（js/teacher-tool.js と同じ）。
+   *    ※ BATTLE・EXAM の集計（個人のデータを読むもの）は、教員用 管理ツール（pages/teacher-tool.html）にあります。
    * ----------------------------------------------------------- */
-  function setupLocalTool() {
-    var local = /^(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/.test(location.host);
-    function set(on) {
-      $$("[data-local-only]").forEach(function (el) { el.hidden = !on; });
-      $$("[data-public-only]").forEach(function (el) { el.hidden = on; });
+  function setupGitHub() {
+    var gh = C.github || {};
+    var repo = String(gh.repo || "").replace(/\/+$/, "");
+    if (!repo) {
+      var m = /^https:\/\/([A-Za-z0-9-]+)\.github\.io\/([\w.-]+)\/?$/.exec(String((C.site || {}).url || ""));
+      if (m) repo = "https://github.com/" + m[1] + "/" + m[2];
     }
-    set(local);
-    // このPCでも、公開用フォルダ（_publish）を確認しているときはツールがないので、開き方の案内に切りかえる
-    if (local && /^https?:$/.test(location.protocol) && window.fetch) {
-      fetch(BASE + "_teacher-local/index.html", { method: "HEAD", cache: "no-store" })
-        .then(function (res) { if (!res.ok) set(false); })
-        .catch(function () { set(false); });
-    }
+    var branch = String(gh.branch || "main");
+    if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(repo) || !/^[\w.\/-]+$/.test(branch)) return; // HTML に書いた予備のリンクのまま
+    $$("[data-gh]").forEach(function (a) {
+      var path = a.getAttribute("data-gh-path") || "";
+      a.href = repo + "/" + (a.getAttribute("data-gh") === "upload" ? "upload" : "blob") + "/" + branch + (path ? "/" + path : "");
+    });
   }
 
   /* ----------------------------------------------------------- */
@@ -251,7 +254,7 @@
     applyDates();
     renderRunsheet();
     setupPdf();
-    setupLocalTool();
+    setupGitHub();
     setupLogin();
     show(isOpen());
     if (!isOpen()) {

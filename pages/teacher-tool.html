@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- 安全のための設定（CSP）：このページは、サイトの外へデータを送る通信（fetch・XHR・送信フォームなど）ができません。
+       スクリプトはこのサイトのファイルだけを動かします（ページに直接書いたスクリプト・外部のスクリプトは動きません）。
+       外から読み込むのはフォント（Google Fonts）だけです。 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; frame-src 'self'; worker-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>教員用 管理ツール｜T-DX Lab｜情報Ⅰ START UP</title>
+  <!-- 検索エンジンに載せない（教員用のページ） -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#14298D">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+
+  <!-- フォント：Titan One（英字）／Mochiy Pop One（和文ポップ）／M PLUS Rounded 1c（本文）
+       ※ フォントの読み込みだけ外部（Google Fonts）を使います。CSV・集計・個人のデータは送りません。 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Mochiy+Pop+One&family=Titan+One&display=swap">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/teacher.css">
+  <link rel="stylesheet" href="../css/teacher-tool.css">
+  <script src="../js/teacher-boot.js"></script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/schedule-data.js" defer></script>
+  <script src="../js/plan.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/battle-data.js" defer></script>
+  <script src="../js/battle.js" defer></script>
+  <script src="../js/exam-history.js" defer></script>
+  <script src="../js/battle-csv.js" defer></script>
+  <script src="../js/battle-report.js" defer></script>
+  <script src="../js/battle-admin.js" defer></script>
+  <script src="../js/exam-csv.js" defer></script>
+  <script src="../js/exam-admin.js" defer></script>
+  <script src="../js/teacher-tool.js" defer></script>
+</head>
+<body class="teacher-page local-page">
+
+<!-- =============================================================
+     教員用 管理ツール（pages/teacher-tool.html）… TEACHER MENU の「04 MANAGEMENT TOOL」から開きます
+     ・BATTLE MANAGEMENT（AIドリルの学習状況CSV → TRAINING BATTLE：js/battle-data.js を GitHub で更新）
+       EXAM MANAGEMENT（共通テスト模試の結果CSV → 集計・分析履歴（教員用・非公開）・未提出者の確認）
+       POSTING PDF（PDF 01〜03 掲示用：pages/teacher-print.html ／ PDF 04 未提出者一覧：教員用）
+     ・模試の結果は、サイト（GitHub）には公開しません。掲示用PDFにして各クラスに掲示します。
+     ・公開サイト（GitHub Pages）にのせていますが、CSV はこのブラウザの中（一時メモリ）だけで処理します。
+       サーバー・外部への送信はしません（上の CSP で、通信そのものができない設定にしています）。
+     ・個人のデータ（出席番号・得点・解答・4けたの番号・未提出者の一覧）と模試の成績（分析履歴）は、この端末に保存しません。
+       ページを離れる・タブを閉じる・再読み込み・ログアウトで消えます（js/teacher-tool.js）。
+       分析履歴を残すときは、教員が「分析履歴を保存」でダウンロードします（GitHub・公開するフォルダには置かない）。
+     ・この端末に残すのは、クラス設定と、AIドリル（TRAINING BATTLE）のクラスごと・学年全体の集計（下書き）だけです。
+     ・パスワード（js/config.js の teacher.passcode）は、誤操作を防ぐための簡易ロックです。本格的な認証ではありません。
+       このページのプログラムはだれでも見られますが、教員が読み込んだCSVや集計中のデータは、そのブラウザのタブの中にしかないので、
+       ほかの人がこのページを開いても見えません。
+     ============================================================= -->
+
+<!-- かぎのアイコン（パスワード画面） -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sym-lock" viewBox="0 0 100 100">
+      <path d="M30 44V32A20 20 0 0 1 70 32V44" fill="none" stroke="#14298D" stroke-width="18" stroke-linecap="round"/>
+      <path d="M30 44V32A20 20 0 0 1 70 32V44" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+      <rect x="18" y="42" width="64" height="48" rx="12" fill="#FFE53B" stroke="#14298D" stroke-width="6"/>
+      <circle cx="50" cy="62" r="7" fill="#14298D"/>
+      <rect x="46" y="62" width="8" height="16" rx="4" fill="#14298D"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="header-logo" href="../index.html" aria-label="T-DX Lab 情報Ⅰ START UP（トップページへ）">
+      <span class="header-logo__lab">T-DX Lab</span>
+      <span class="header-logo__name">情報Ⅰ <b>START UP</b></span>
+    </a>
+    <p class="t-badge lc-badge">MANAGEMENT TOOL</p>
+    <button class="t-logout" type="button" data-tt-logout>ログアウト</button>
+  </div>
+</header>
+
+<main id="top" class="t-main">
+
+  <!-- パスワード画面（TEACHER MENU と同じ簡易ロック。TEACHER MENU でパスワードを入れていれば出ません） -->
+  <section class="t-login tt-login" data-tt-login aria-labelledby="tt-login-title">
+    <form class="t-login__card" autocomplete="off" novalidate data-tt-login-form>
+      <p class="t-login__icon" aria-hidden="true"><svg width="54" height="54"><use href="#sym-lock"/></svg></p>
+      <h1 id="tt-login-title" class="t-login__title"><span class="pop-text pop-text--yellow">TEACHER ONLY</span></h1>
+      <p class="t-login__sub">教員用 管理ツール</p>
+      <label class="t-login__label" for="tt-passcode">パスワードを入力してください</label>
+      <input id="tt-passcode" class="t-login__input" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20">
+      <p class="t-login__error" role="alert" aria-live="assertive" data-tt-login-error></p>
+      <button class="t-btn t-btn--primary t-login__submit" type="submit">ひらく</button>
+      <p class="t-login__note">※ このパスワードは、誤操作を防ぐための<b>簡易ロック</b>です（本格的な認証ではありません）。<br>※ 読み込んだCSVはこのブラウザの中だけで処理し、サイトに保存・送信されることはありません。</p>
+    </form>
+    <a class="t-back" href="teacher.html">← TEACHER MENU へもどる</a>
+  </section>
+
+  <div class="t-menu tt-app" data-tt-app>
+
+    <header class="t-hero">
+      <p class="sec-head__tag">FOR TEACHERS ONLY</p>
+      <h1 class="t-hero__title" tabindex="-1"><span class="pop-text pop-text--yellow">MANAGEMENT TOOL</span></h1>
+      <p class="sec-head__plate">教員用 管理ツール（BATTLE・模試の集計・掲示用PDF）</p>
+      <p class="tt-back"><a href="teacher.html">← TEACHER MENU へもどる</a></p>
+    </header>
+
+    <div class="lc-alert" role="note">
+      <p class="lc-alert__title">個人のデータは、このブラウザの中だけで処理します</p>
+      <ul>
+        <li>CSV（生徒の名前・番号・得点などをふくむ）は、<b>このブラウザの一時メモリの中だけ</b>で読み込みます。サーバー・外部への送信・アップロードはしません（このページは、外部と通信できない設定で動いています）。</li>
+        <li>読み込んだ個人のデータ・未提出者の一覧・模試の分析履歴は<b>この端末に保存しません</b>。<b>このページを離れる・タブを閉じる・再読み込み・ログアウト</b>で消えます。この端末に残すのは、クラス設定と、AIドリル（TRAINING BATTLE）のクラスごと・学年全体の集計だけです。</li>
+        <li><b>模試の結果はサイト（GitHub）に公開しません。</b>掲示用PDFにして各クラスに掲示します。模試の集計は「分析履歴」ファイル（教員用・非公開）にダウンロードして残します。</li>
+        <li>未提出者一覧（PDF・CSV・TXT）・スナップショット・分析履歴は、ボタンを押したときだけ<b>このPCにダウンロード</b>されます。教員が管理する場所に保存し、<b>GitHub・公開するフォルダには置かないでください。</b>元のCSVも同じです。</li>
+        <li>パスワードは誤操作を防ぐための<b>簡易ロック</b>で、本格的な認証ではありません。このページのプログラムは公開されていますが、教員が読み込んだデータは、このタブの中にしかないので、ほかの人からは見えません。共用のPCでは、終わったら「ログアウト」を押してタブを閉じてください。</li>
+      </ul>
+      <p class="lc-alert__where" data-lc-where></p>
+    </div>
+
+    <nav class="t-jump" aria-label="管理ツールの項目">
+      <a class="c-green" href="#t-battle">BATTLE MANAGEMENT</a>
+      <a class="c-cyan" href="#t-exam">EXAM MANAGEMENT</a>
+      <a class="c-yellow" href="#t-posting">POSTING PDF</a>
+    </nav>
+
+    <!-- ---------- 01 BATTLE MANAGEMENT（TRAINING BATTLE の管理・クラス設定：js/battle-admin.js） ---------- -->
+    <section id="t-battle" class="t-card c-green" aria-labelledby="t-battle-title">
+      <header class="t-card__head">
+        <span class="t-card__no">01</span>
+        <h2 id="t-battle-title" class="t-card__title">BATTLE MANAGEMENT</h2>
+        <p class="t-card__sub">TRAINING BATTLE・クラス設定</p>
+      </header>
+      <div class="t-card__body sa ba" data-ba>
+        <p class="sa-lead">生徒用の TRAINING BATTLE（AIドリル 学習量ランキング）は、公開用データ <code>js/battle-data.js</code> から表示されます。Life is Tech Lesson の学習状況CSVを読み込んで集計し、書き出したファイルで GitHub の <code>js/battle-data.js</code> を上書きすると、生徒の画面が変わります。ランキングの公開日は毎週水曜日（予定）です。<br>STEP 01 のクラス・在籍人数は、EXAM MANAGEMENT（共通テスト模試の受験率・未提出者）でも使います。</p>
+
+        <p class="sa-status" data-ba-status role="status" aria-live="polite">BATTLE のデータを読み込んでいます…</p>
+
+        <div class="ba-privacy">
+          <p class="ba-privacy__title">個人情報の扱い</p>
+          <ul>
+            <li>CSVは<b>このブラウザの中だけ</b>で読み込みます。クラスごとの合計を数えたら、名前・番号・個人の問題数はすぐに手放します。外部への送信・アップロードはしません。</li>
+            <li>この端末に保存する下書き・バックアップ・公開用ファイルに入るのは、<b>クラスごとの人数・問題数と学年全体の集計だけ</b>です（ファイル名も保存しません）。</li>
+            <li>Life is Tech Lesson から取り出した元のCSVは、GitHub・公開するフォルダに置かないでください。使い終わったら、学校の決まりに従って保管するか削除してください。</li>
+          </ul>
+        </div>
+
+        <!-- 公開までの流れ -->
+        <div class="sa-flow-box ba-flow-box">
+          <h3 class="sa-h">ランキングを更新して、生徒の画面に反映するまで</h3>
+          <ol class="sa-flow">
+            <li><b>クラスを設定する</b><span>STEP 01：クラス・組の番号・在籍人数（最初の1回と、変わったときだけ）</span></li>
+            <li><b>CSVを読み込む</b><span>STEP 02：Life is Tech Lesson の学習状況CSVをまとめてドロップ</span></li>
+            <li><b>確認する</b><span>STEP 03・04：エラーがないか、生徒の画面と同じデザインで確認</span></li>
+            <li><b>書き出す</b><span>STEP 05：<code>battle-data.js</code> がこのPCにダウンロードされます（集計だけ）</span></li>
+            <li><b>GitHub で上書きする</b><span>STEP 05 のボタンで GitHub の <code>js</code> フォルダを開き、<code>battle-data.js</code> をアップロード →「Commit changes」。ここで初めて生徒の画面に反映されます</span></li>
+          </ol>
+        </div>
+
+        <!-- STEP 01 -->
+        <div class="sa-box ba-step" id="ba-step1">
+          <h3 class="sa-h"><span class="ba-step__no">STEP 01</span>クラスの基本設定（CLASS SETTINGS：BATTLE・EXAM 共通） <small data-ba-count></small></h3>
+          <div class="sa-grid ba-grid--base">
+            <label class="sa-field"><span>年度</span><input type="number" inputmode="numeric" min="2000" max="2100" data-ba-set="year"></label>
+            <label class="sa-field"><span>学年</span><input type="number" inputmode="numeric" min="1" max="3" data-ba-set="grade"></label>
+          </div>
+          <div class="t-table-wrap ba-table-wrap">
+            <table class="ba-table ba-table--classes">
+              <thead><tr><th scope="col">対象</th><th scope="col">組の番号</th><th scope="col">クラス名（画面の表示）</th><th scope="col">在籍人数</th><th scope="col"><span class="visually-hidden">削除</span></th></tr></thead>
+              <tbody data-ba-classes></tbody>
+            </table>
+          </div>
+          <div class="ba-add">
+            <button class="t-btn t-btn--sub" type="button" data-ba-add>＋ クラスを1つ追加</button>
+            <span class="ba-bulk">
+              <label>1組から <input type="number" inputmode="numeric" min="1" max="20" data-ba-bulk-n aria-label="何組まで追加するか"> 組まで</label>
+              <button class="t-btn t-btn--sub" type="button" data-ba-bulk>まとめて追加</button>
+            </span>
+          </div>
+          <p class="t-note">※ クラス数・在籍人数は、学校の名簿で確認して入力してください（このサイトでは決めていません）。<br>※「組の番号」は、CSVのクラス名（例：「高2_1組」「2年1組」）からクラスを見分けるのに使います。<br>※ 在籍人数は、1人平均・参加率の「÷ 在籍人数」に使います。転出入などで変わったら、ここを直してください。チェックを外したクラスは集計に入りません。</p>
+        </div>
+
+        <!-- STEP 02 -->
+        <div class="sa-box ba-step" id="ba-step2">
+          <h3 class="sa-h"><span class="ba-step__no">STEP 02</span>データの読み込み <small>Life is Tech Lesson の学習状況CSV</small></h3>
+          <div class="sa-grid">
+            <label class="sa-field"><span>集計日（CSVを取り出した日）</span><input type="date" data-ba-work="date"></label>
+            <label class="sa-field"><span>集計対象期間のはじまり（わかれば）</span><input type="date" data-ba-set="periodStart"></label>
+            <label class="sa-field sa-field--full"><span>問題数の定義（生徒の画面・PDFにも表示します）</span><input type="text" maxlength="120" data-ba-set="metricLabel"></label>
+          </div>
+          <div class="ba-drop" data-ba-drop tabindex="0" role="button" aria-label="CSVファイルを選ぶ（ドラッグ＆ドロップもできます）">
+            <span class="ba-drop__icon" aria-hidden="true">CSV</span>
+            <span class="ba-drop__main">CSVファイルをここにドラッグ＆ドロップ</span>
+            <span class="ba-drop__sub">または、ここを押して選ぶ（クラスごとのファイルを、まとめて選べます）</span>
+            <input type="file" accept=".csv,text/csv" multiple data-ba-files hidden>
+          </div>
+          <ul class="ba-log" data-ba-log role="status" aria-live="polite" hidden></ul>
+
+          <h4 class="ba-h4">クラスごとの読み込み状況</h4>
+          <p class="ba-missing" data-ba-missing hidden></p>
+          <div class="t-table-wrap ba-table-wrap">
+            <table class="ba-table ba-table--load">
+              <thead><tr><th scope="col">クラス</th><th scope="col">状態</th><th scope="col">CSVの人数</th><th scope="col">在籍人数（設定）</th><th scope="col">参加人数</th><th scope="col">問題数</th></tr></thead>
+              <tbody data-ba-load></tbody>
+            </table>
+          </div>
+          <div class="ba-mismatch" data-ba-mismatch hidden></div>
+
+          <details class="t-howto ba-manual">
+            <summary>手入力で登録する（CSVがないとき）</summary>
+            <div class="ba-manual__body">
+              <p class="t-note">クラスごとの「参加人数（練習問題を1問以上解いた人数）」と「取り組んだ問題数（練習問題の合計）」を入力します。手入力のクラスがあると、分野別ランキング（FIELD BATTLE）は表示されません。</p>
+              <div class="t-table-wrap ba-table-wrap">
+                <table class="ba-table ba-table--manual">
+                  <thead><tr><th scope="col">クラス</th><th scope="col">在籍人数</th><th scope="col">参加人数</th><th scope="col">取り組んだ問題数</th><th scope="col">状態</th></tr></thead>
+                  <tbody data-ba-manual></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <div class="sa-btns"><button class="t-btn t-btn--sub sa-del ba-clear" type="button" data-ba-clear>読み込んだ集計をクリア</button></div>
+
+          <details class="t-howto">
+            <summary>読み込めるCSV・Excel のとき</summary>
+            <ul class="ba-howto-list">
+              <li>3年生用 BATTLE と同じ、Life is Tech Lesson の学習状況CSVの形に対応しています：1行目の先頭が「クラス名」、見出しが3行（「練習問題の取り組み問題数」→「1.」〜「6.」の分野→「取組問題数」）、4行目から生徒1人ずつの行。</li>
+              <li>文字コードは UTF-8・Shift_JIS のどちらでも読めます。1つのファイルに複数のクラスが入っていても、行ごとにクラスを見分けます。</li>
+              <li>Excel のファイル（.xlsx）は直接読み込めません。Excel で開いて「名前を付けて保存」→「CSV UTF-8（コンマ区切り）」で保存してから読み込んでください。</li>
+              <li>「参加人数」は練習問題（6分野）の取組問題数の合計が1問以上の人数、「問題数」はその合計です。初回診断テストの点数は使いません。</li>
+              <li>2年生の実際のCSVで、見出し・クラス名の書き方が同じかは、最初の集計のときに確認してください（形がちがうと、エラーの文が出て読み込みを止めます）。</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- STEP 03 -->
+        <div class="sa-box ba-step" id="ba-step3">
+          <h3 class="sa-h"><span class="ba-step__no">STEP 03</span>集計結果の確認 <small>自動で計算します</small></h3>
+          <div class="sa-errors" data-ba-errors hidden></div>
+          <div class="ba-warns" data-ba-warns hidden></div>
+          <dl class="ba-meta" data-ba-meta></dl>
+          <div class="t-table-wrap ba-table-wrap">
+            <table class="ba-table ba-table--result">
+              <thead><tr><th scope="col">クラス</th><th scope="col">在籍</th><th scope="col">参加</th><th scope="col">参加率</th><th scope="col">問題数</th><th scope="col">1人平均</th><th scope="col">MAIN<br>順位</th><th scope="col">参加率<br>順位</th><th scope="col">総数<br>順位</th></tr></thead>
+              <tbody data-ba-result></tbody>
+              <tfoot data-ba-grade></tfoot>
+            </table>
+          </div>
+          <details class="t-howto">
+            <summary>分野別（1人平均）を見る</summary>
+            <div class="t-table-wrap ba-table-wrap ba-fields-wrap"><table class="ba-table ba-table--fields" data-ba-fields></table></div>
+          </details>
+          <div data-ba-compare></div>
+          <p class="t-note">※ 1人平均＝練習問題の合計 ÷ 在籍人数／参加率＝1問以上解いた人数 ÷ 在籍人数 × 100／分野別＝分野の合計 ÷ 在籍人数。学年全体は対象クラスの合計で計算します。<br>※ 順位は表示している数値（小数第1位まで）で決め、同じ数値は同じ順位、次の順位は人数分とばします（1位・1位・3位）。<br>※ 前回からの変化は、「問題数の定義」と「集計対象期間のはじまり」が同じで、集計日が前の回（STEP 06 の履歴）があるときだけ表示します。</p>
+        </div>
+
+        <!-- STEP 04 -->
+        <div class="sa-box ba-step" id="ba-step4">
+          <h3 class="sa-h"><span class="ba-step__no">STEP 04</span>プレビュー <small>生徒の画面と同じデザイン（まだ公開されていません）</small></h3>
+          <div class="sa-btns">
+            <button class="t-btn t-btn--sub" type="button" data-ba-frame-load>ここにプレビューを表示</button>
+            <a class="t-btn t-btn--sub" href="training-battle.html?battle-preview=1" target="_blank" rel="noopener">新しいタブで開く</a>
+          </div>
+          <div class="ba-frame" data-ba-frame-wrap hidden><iframe data-ba-frame title="TRAINING BATTLE のプレビュー（編集中の集計）"></iframe></div>
+          <p class="t-note">※ プレビューは、この端末のこのブラウザでだけ見られます。生徒の画面は、公開用ファイルを書き出して GitHub で上書きするまで変わりません。</p>
+        </div>
+
+        <!-- STEP 05 -->
+        <div class="sa-box sa-box--io ba-step" id="ba-step5">
+          <h3 class="sa-h"><span class="ba-step__no">STEP 05</span>公開用ファイルの書き出し・掲示用PDF</h3>
+          <p class="ba-block" data-ba-block hidden></p>
+          <div class="sa-btns">
+            <button class="t-btn t-btn--primary" type="button" data-ba-export>公開用ファイルを書き出す（battle-data.js）</button>
+          </div>
+          <ol class="ba-replace">
+            <li>ダウンロードされた <code>battle-data.js</code>（集計だけ）を、下のボタンで開く GitHub の <code>js</code> フォルダにアップロードし、「Commit changes」を押します（同じ名前のファイルが上書きされます。中身を手で直す必要はありません）。</li>
+            <li>1〜数分後に、生徒の TRAINING BATTLE に反映されます。</li>
+            <li>書き出した回の集計は、STEP 06 の履歴に残ります（次の集計で「前回からの変化」に使います）。</li>
+          </ol>
+          <div class="sa-btns tt-gh">
+            <a class="t-btn" href="https://github.com/toyoda-yk/T-DX-START-UP/upload/main/js" target="_blank" rel="noopener noreferrer" data-gh="upload" data-gh-path="js">GitHub の js フォルダを開く（アップロード）</a>
+            <a class="t-btn t-btn--sub" href="https://github.com/toyoda-yk/T-DX-START-UP/blob/main/js/battle-data.js" target="_blank" rel="noopener noreferrer" data-gh="file" data-gh-path="js/battle-data.js">公開中の battle-data.js を見る</a>
+          </div>
+          <p class="t-note tt-gh-note">※ ダウンロードしたファイル名が <code>battle-data (1).js</code> のようになっていたら、<code>battle-data.js</code> に名前を直してからアップロードしてください（名前がちがうと上書きされません）。<br>※ GitHub へのログインは、GitHub の画面で教員が行います（このサイトには GitHub のパスワード・トークンを入れていません）。</p>
+          <div class="ba-report">
+            <canvas class="ba-report__thumb" width="1000" height="707" data-ba-thumb role="img" aria-label="掲示用ランキング（A4横・白黒）の縮小表示"></canvas>
+            <div class="ba-report__info">
+              <h4 class="ba-h4">掲示用ランキング（A4横・白黒・1枚）</h4>
+              <p class="t-note">STEP 03 の集計で、教室・掲示板に貼るランキングを作ります。のせるのはクラスごとの集計と学年全体の集計だけです。</p>
+              <div class="sa-btns">
+                <button class="t-btn t-btn--yellow" type="button" data-ba-pdf>PDFをダウンロード</button>
+                <button class="t-btn t-btn--sub" type="button" data-ba-png>画像（PNG）で保存</button>
+              </div>
+            </div>
+          </div>
+          <p class="sa-msg" data-ba-msg role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- STEP 06 -->
+        <div class="sa-box ba-step" id="ba-step6">
+          <h3 class="sa-h"><span class="ba-step__no">STEP 06</span>履歴・バックアップ</h3>
+          <p class="t-note">書き出した回の集計（クラスごとの合計だけ）を、この端末に履歴として残しています。別のパソコンで作業するときや、念のための保存には「バックアップを保存」を使ってください。</p>
+          <ul class="ba-history" data-ba-history></ul>
+          <div class="sa-btns">
+            <button class="t-btn" type="button" data-ba-backup>バックアップを保存（JSON）</button>
+            <label class="t-btn sa-file">ファイルを読み込む<input type="file" accept=".js,.json,application/json,text/javascript" data-ba-import></label>
+            <button class="t-btn t-btn--sub" type="button" data-ba-reset>公開中のデータにもどす</button>
+            <button class="t-btn t-btn--sub sa-del" type="button" data-ba-wipe>履歴をすべて削除</button>
+          </div>
+          <p class="sa-msg" data-ba-msg2 role="status" aria-live="polite"></p>
+          <p class="t-note">※「ファイルを読み込む」は、書き出した <code>battle-data.js</code> か、バックアップの JSON を選びます（読み込むだけで、プログラムとして実行はしません）。</p>
+        </div>
+
+        <p class="t-note">※ 3年生用サイトの BATTLE とは別のものです（3年生用サイト・データには変更を加えていません）。下書きはこの端末のブラウザにだけ保存され、外部には送信されません。</p>
+      </div>
+    </section>
+
+    <!-- ---------- 02 EXAM MANAGEMENT（共通テスト模試の集計・分析履歴・未提出者：js/exam-admin.js・exam-history.js） ---------- -->
+    <section id="t-exam" class="t-card c-cyan" aria-labelledby="t-exam-title">
+      <header class="t-card__head">
+        <span class="t-card__no">02</span>
+        <h2 id="t-exam-title" class="t-card__title">EXAM MANAGEMENT</h2>
+        <p class="t-card__sub">共通テスト模試の集計・分析履歴・未提出者</p>
+      </header>
+      <div class="t-card__body sa ba ex" data-ex>
+        <p class="sa-lead">Life is Tech Lesson の共通テスト模試の結果CSV（クラスごと）を読み込んで、<b>学年・クラスの集計（総合・大問別）</b>と<b>未提出者の確認（教員用）</b>をします。<b>模試の結果は、サイト（GitHub）には公開しません。</b>POSTING PDF の「PDF 02 RESULT CHECK」「PDF 03 LEVEL UP REPORT」にして各クラスに掲示します。集計は教員用の<b>分析履歴ファイル</b>（非公開）に残して、次の模試と比べます。</p>
+        <p class="sa-status" data-ex-status role="status" aria-live="polite">読み込んでいます…</p>
+
+        <div class="sa-flow-box ba-flow-box">
+          <h3 class="sa-h">模試のあとの流れ（GitHub の更新はしません）</h3>
+          <ol class="sa-flow">
+            <li><b>模試を選ぶ・分析履歴を読み込む</b><span>STEP 01：配信・模試・集計基準日時。前回までの分析履歴ファイル（<code>80回生_共通テスト模試_分析履歴_….json</code>）を読み込む</span></li>
+            <li><b>CSVを読み込む</b><span>STEP 02：クラスごとの結果CSVをまとめてドロップ。クラス・模試の回を自動で判別（確認・修正できます）</span></li>
+            <li><b>未提出者を確認する</b><span>STEP 03：教員用。4けたの番号の一覧（プレビュー・PDF・コピー）。担任の先生に渡す資料で、掲示・公開はしません</span></li>
+            <li><b>集計を確認して、分析履歴に追加</b><span>STEP 04：受験率・総合平均・大問別・前回差・初回差。掲示用PDFで非表示になる数字も確認</span></li>
+            <li><b>掲示用PDFを作って掲示</b><span>POSTING PDF：PDF 02 RESULT CHECK（その回）・必要なら PDF 03 LEVEL UP REPORT（推移）。先生のコメントも入れられます</span></li>
+            <li><b>分析履歴を保存する</b><span>STEP 05：最新の分析履歴ファイルをダウンロードし、教員が管理する場所に保管（GitHub・公開するフォルダには置かない）</span></li>
+          </ol>
+        </div>
+
+        <!-- EX STEP 01 -->
+        <div class="sa-box ba-step" id="ex-step1">
+          <h3 class="sa-h"><span class="ba-step__no">STEP 01</span>配信・模試・集計基準日時</h3>
+          <div class="sa-grid ex-grid">
+            <label class="sa-field sa-field--full"><span>配信（配信順序・配信日〜受験期限）</span><select data-ex-delivery></select></label>
+            <label class="sa-field sa-field--full"><span>この集計の模試（正式な名前）</span><select data-ex-exam></select></label>
+            <label class="sa-field"><span>集計基準日時（CSVを取り出した日時・日本時間）</span><input type="datetime-local" data-ex-asof></label>
+            <div class="sa-field ex-asof-btns"><span>かんたん入力</span><div class="sa-btns"><button class="t-btn t-btn--sub" type="button" data-ex-now>今の日時</button><button class="t-btn t-btn--sub" type="button" data-ex-deadline>受験期限（23:59）</button></div></div>
+          </div>
+          <dl class="ba-meta ex-info" data-ex-info></dl>
+          <div class="ex-warn" data-ex-setup-warn hidden></div>
+          <div class="ex-hist-load">
+            <p class="ex-hstate" data-ex-hstate></p>
+            <div class="sa-btns">
+              <label class="t-btn sa-file">前回までの分析履歴ファイルを読み込む<input type="file" accept=".json,application/json" data-ex-hload></label>
+            </div>
+            <p class="t-note">※ 2回目からの模試は、いちばん新しい分析履歴ファイルを読み込んでから集計してください（前回差・初回差・推移に使います）。最初の模試は読み込まなくてかまいません。</p>
+          </div>
+          <h4 class="ba-h4">クラスと在籍人数 <small>（BATTLE MANAGEMENT の STEP 01 と共通。変更は <a href="#ba-step1">STEP 01</a> で）</small></h4>
+          <ul class="ex-classes" data-ex-classes></ul>
+          <p class="t-note">※ 配信の日程と、配信への模試の割り当ては、日程データ <code>js/schedule-data.js</code> にあります（教員メニュー TEACHER MENU の SCHEDULE MANAGEMENT にある「EXAM MASTER」で編集）。配信の予定は Life is Tech Lesson で教員が設定します（このサイトから自動で配信されることはありません）。<br>※ 模試の名前は自動では決めません。ファイル名の「2026年度 第1回」は模試の正式な名前にふくまれる年度で、学校で配信した年度ではありません。<br>※ 受験期限の日は、日本時間 23:59 までを期限内とします。CSVには提出した日時がないため、集計基準日時の時点の状態として表示します。</p>
+        </div>
+
+        <!-- EX STEP 02 -->
+        <div class="sa-box ba-step" id="ex-step2">
+          <h3 class="sa-h"><span class="ba-step__no">STEP 02</span>結果CSVの読み込み <small>クラスごとのファイルをまとめて</small></h3>
+          <div class="ba-drop" data-ex-drop tabindex="0" role="button" aria-label="模試の結果CSVを選ぶ（ドラッグ＆ドロップもできます）">
+            <span class="ba-drop__icon" aria-hidden="true">CSV</span>
+            <span class="ba-drop__main">結果CSVをここにドラッグ＆ドロップ</span>
+            <span class="ba-drop__sub">または、ここを押して選ぶ（例：高2_1組_2026年度 第1回 共通テスト模試.csv を5クラス分まとめて）</span>
+            <input type="file" accept=".csv,text/csv" multiple data-ex-files hidden>
+          </div>
+          <ul class="ba-log" data-ex-log role="status" aria-live="polite" hidden></ul>
+          <h4 class="ba-h4">クラスごとの読み込み状況</h4>
+          <p class="ba-missing" data-ex-missing hidden></p>
+          <div class="t-table-wrap ba-table-wrap">
+            <table class="ba-table ex-table--load">
+              <thead><tr><th scope="col">クラス</th><th scope="col">状態</th><th scope="col">ファイル（画面だけ）</th><th scope="col">CSVの人数</th><th scope="col">在籍</th><th scope="col">提出</th><th scope="col">未提出候補</th><th scope="col">要確認</th><th scope="col">チェック</th><th scope="col">修正</th></tr></thead>
+              <tbody data-ex-load></tbody>
+            </table>
+          </div>
+          <div class="sa-btns"><button class="t-btn t-btn--sub sa-del" type="button" data-ex-clear>読み込んだCSVをすべて取り消す</button></div>
+          <details class="t-howto">
+            <summary>判定のしかた・読み込めるCSV</summary>
+            <ul class="ba-howto-list">
+              <li>得点に数値が入っている人（0点もふくむ）＝<b>提出済み</b>。得点が空欄で、解答時間・大問・小問の欄もすべて空欄の人＝<b>未提出候補</b>。得点が空欄なのに解答データがある人、得点が数値でない人＝<b>要確認</b>（どちらにも数えません）。</li>
+              <li>見出しは「クラス」「出席番号」「解答時間」「得点」「第1問…/20」のような文字で見分けます（見出しにある平均点・正答率の数字は模試ごとに変わるので使いません）。学籍番号の列は使いません。</li>
+              <li>クラスはCSVの中のクラス名（例：高2_1組）、模試の回はファイル名（例：2026年度 第1回）から読みます。ちがう模試・ちがう学年のファイルが混ざらないよう、合わないファイルは読み込みません。</li>
+              <li>出席番号の重複・欠番・在籍人数との差をチェックします。重複があるときは分析履歴に追加できません。</li>
+              <li>大問の見出し・配点が設定（第1問20点・第2問30点・第3問25点・第4問25点、合計100点：js/config.js の exam）とちがうときは、注意を表示します（集計はCSVの配点で行います）。</li>
+              <li>4けたの番号＝学年1けた＋組1けた＋出席番号2けた（例：2年1組1番 → 2101）。CSVの出席番号から作ります。</li>
+              <li>文字コードは UTF-8（BOMあり・なし）と Shift_JIS に対応。Excel（.xlsx）は「CSV UTF-8」で保存してから読み込んでください。</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- EX STEP 03 -->
+        <div class="sa-box ba-step ex-teacher" id="ex-step3">
+          <h3 class="sa-h"><span class="ba-step__no">STEP 03</span>提出状況・未提出者 <small class="ex-mark">教員用・取扱注意</small></h3>
+          <div class="ex-sums" data-ex-summary></div>
+          <div class="ex-unsub-tools" data-ex-unsub-btns hidden>
+            <p class="ex-unsub-tools__title">未提出者一覧（教員用・取扱注意／A4縦・白黒）</p>
+            <div class="sa-btns">
+              <button class="t-btn t-btn--primary" type="button" data-ex-pv>未提出者一覧プレビュー</button>
+              <button class="t-btn t-btn--yellow" type="button" data-ex-print>PDF保存・印刷</button>
+              <button class="t-btn" type="button" data-ex-copy-all>4桁番号の一括コピー</button>
+            </div>
+            <p class="t-note">※ クラス別コピーは、下の一覧の各クラスの「クラス別コピー」で。<br>※「PDF保存・印刷」→ 印刷画面で「PDFに保存」（iPad は共有 →「ファイルに保存」）。用紙は A4・縦。PDFのファイル名は <code data-ex-pdfname>未提出者一覧_…pdf</code> になります。</p>
+            <div class="sa-btns">
+              <button class="t-btn t-btn--sub" type="button" data-ex-csv>CSVで保存</button>
+              <button class="t-btn t-btn--sub" type="button" data-ex-txt>TXTで保存</button>
+              <button class="t-btn t-btn--sub" type="button" data-ex-snap>期限時点のスナップショットを保存</button>
+              <label class="t-btn t-btn--sub sa-file">スナップショットと比べる<input type="file" accept=".json,application/json" data-ex-snap-load></label>
+            </div>
+          </div>
+          <p class="sa-msg" data-ex-msg-unsub role="status" aria-live="polite"></p>
+          <!-- 未提出者一覧のプレビュー（印刷と同じ内容。閉じる・ページを離れると消えます） -->
+          <div class="exp-pv" data-ex-pv-wrap hidden>
+            <div class="exp-pv__bar">
+              <p class="exp-pv__info" data-ex-pv-info></p>
+              <button class="t-btn t-btn--yellow" type="button" data-ex-print>PDF保存・印刷</button>
+              <button class="t-btn t-btn--sub" type="button" data-ex-pv-close>プレビューを閉じる</button>
+            </div>
+            <div class="exp-pv__scroll"><div class="exp-pv__paper" data-ex-pv-paper></div></div>
+          </div>
+          <div class="ex-unsub" data-ex-unsub></div>
+          <div data-ex-check></div>
+          <div data-ex-compare></div>
+          <p class="t-note">※ 未提出者の一覧は、このページの中（一時メモリ）だけで作っています。この端末にもサーバーにも保存していません（ページを離れる・タブを閉じる・ログアウトで消えます）。<br>※ PDF・CSV・TXT・コピーしたものは個人の提出状況をふくみます。掲示・配付・公開をせず、教員が管理する場所に置いてください（GitHub・公開するフォルダには置かない）。コピーした番号はPCのクリップボードに残るので、貼り付けが終わったら別の文字をコピーしておくと安心です。<br>※「期限時点のスナップショット」は、受験期限の時点の未提出者を残しておくためのファイルです。あとでCSVを読み込み直したときに「スナップショットと比べる」で、期限後に提出した人を確認できます。</p>
+        </div>
+
+        <!-- EX STEP 04 -->
+        <div class="sa-box ba-step" id="ex-step4">
+          <h3 class="sa-h"><span class="ba-step__no">STEP 04</span>集計結果の確認 → 分析履歴に追加 <small>総合・大問別（受験した人だけで計算）</small></h3>
+          <div class="ex-warn" data-ex-agg-note hidden></div>
+          <div class="t-table-wrap ba-table-wrap">
+            <table class="ba-table ex-table--agg" data-ex-agg></table>
+          </div>
+          <p class="t-note" data-ex-cmp></p>
+          <p class="t-note">※ 受験＝得点に数値がある人（0点もふくむ）／未受験＝対象 − 受験／受験率＝受験 ÷ 対象 × 100。総合平均は受験した人だけで計算します（未提出の人を0点にしない）。学年は受験した全員の平均です（クラス平均の単純平均ではありません）。受験者0人は「未集計」。<br>※ 大問別：上から平均点・得点率（平均 ÷ 配点 × 100）・有効回答数（その大問に得点がある人）。大問が空欄の人は0点にせず、有効回答数だけで平均します。小問・分野別の分析はしません。<br>※ この表は教員用です。掲示用PDFでは、受験者が <b data-ex-min>5</b>人より少ないクラス・学年や、ほかの数字との差から個人の得点が分かってしまう数字を「非表示」にします（右の列）。人数は js/config.js の exam.minCount で変えられます。クラスの順位は付けません。</p>
+          <div class="ba-block ex-block" data-ex-block hidden></div>
+          <div class="sa-btns">
+            <button class="t-btn t-btn--primary" type="button" data-ex-add>この回の集計を、分析履歴に追加する</button>
+          </div>
+          <p class="t-note">※ 分析履歴に入るのは、クラスごと・学年全体の集計だけです（名前・番号・個人の得点・解答・提出状況は入りません）。同じ配信をもう一度追加すると、前の記録と入れかわります（重複しません）。</p>
+        </div>
+
+        <!-- EX STEP 05 -->
+        <div class="sa-box sa-box--io ba-step ex-teacher" id="ex-step5">
+          <h3 class="sa-h"><span class="ba-step__no">STEP 05</span>分析履歴 <small class="ex-mark">教員用・非公開</small> <small>読み込み（復元）・保存（バックアップ）</small></h3>
+          <p class="sa-status ex-hstate" data-ex-hstate></p>
+          <ul class="ex-results" data-ex-hlist></ul>
+          <div class="sa-btns">
+            <button class="t-btn t-btn--primary" type="button" data-ex-hsave>分析履歴を保存（バックアップ・JSON）</button>
+            <label class="t-btn sa-file">分析履歴ファイルを読み込む（復元）<input type="file" accept=".json,application/json" data-ex-hload></label>
+            <button class="t-btn t-btn--sub sa-del" type="button" data-ex-hclose>分析履歴を閉じる</button>
+          </div>
+          <p class="sa-msg" data-ex-msg-hist role="status" aria-live="polite"></p>
+          <ul class="ba-howto-list">
+            <li>ファイル名は <code>80回生_共通テスト模試_分析履歴_YYYYMMDD.json</code>（保存した日付）です。中身は、模試名・配信順序・配信日・受験期限・集計日時と、学年・クラスごとの対象人数・受験人数・受験率・総合平均・大問別の平均と得点率・有効回答数、先生のコメントだけです（名前・番号・個人の得点・解答・提出状況・未提出者の一覧は入りません）。</li>
+            <li>分析履歴は<b>このタブの中だけ</b>にあります（この端末にもサーバーにも保存していません）。ページを離れる・タブを閉じる・ログアウトで消えるので、掲示用PDFを作ったら<b>必ず「分析履歴を保存」</b>してください（保存していないときは、ページを離れる前に確認が出ます）。</li>
+            <li>次の模試では、STEP 01 でいちばん新しい分析履歴ファイルを読み込んでから集計します。古いファイルは、念のためのバックアップとして残しておけます。</li>
+            <li>保存したファイルは、教員が管理する場所（校内のフォルダなど）に保管し、<b>GitHub・公開するフォルダには置かないでください</b>。模試の結果をサイトに公開することはありません。</li>
+          </ul>
+        </div>
+        <p class="sa-msg" data-ex-msg role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ---------- 03 掲示用PDF（A4横・カラー／白黒） ---------- -->
+    <section id="t-posting" class="t-card c-yellow" aria-labelledby="t-posting-title">
+      <header class="t-card__head">
+        <span class="t-card__no">03</span>
+        <h2 id="t-posting-title" class="t-card__title">POSTING PDF</h2>
+        <p class="t-card__sub">掲示用PDF（A4横・1枚）・教員用PDF</p>
+      </header>
+      <div class="t-card__body sa lc-post" data-lc-post>
+        <p class="sa-lead">教室・掲示板に貼る資料（PDF 01〜03：A4横・1枚・A3に拡大してもOK）と、教員用の未提出者一覧（PDF 04：A4縦・白黒）を作ります。掲示用PDFにのせるのは<b>クラスごと・学年全体の集計だけ</b>です（個人の名前・番号・得点はのせません。受験者が少ないなど、個人の得点が分かってしまう数字は「非表示」）。「印刷プレビューを開く」→ 印刷画面で「PDFに保存」または「印刷」を選びます。</p>
+        <div class="lc-post__grid">
+          <label class="lc-post__pick c-yellow"><input type="radio" name="lc-doc" value="training" checked><b>PDF 01 掲示用</b><span class="lc-post__en">TRAINING BATTLE</span><span>AIドリル 学習量ランキング（毎週水曜日の掲示）</span><span class="lc-post__state" data-lc-state="training"></span></label>
+          <label class="lc-post__pick c-cyan"><input type="radio" name="lc-doc" value="result"><b>PDF 02 掲示用</b><span class="lc-post__en">RESULT CHECK</span><span>共通テスト模試 学習成果（1回分）</span><span class="lc-post__state" data-lc-state="result"></span></label>
+          <label class="lc-post__pick c-green"><input type="radio" name="lc-doc" value="levelup"><b>PDF 03 掲示用</b><span class="lc-post__en">LEVEL UP REPORT</span><span>共通テスト模試の結果の推移</span><span class="lc-post__state" data-lc-state="levelup"></span></label>
+          <label class="lc-post__pick lc-post__pick--teacher c-red"><input type="radio" name="lc-doc" value="unsub"><b>PDF 04 教員用・掲示しない</b><span class="lc-post__en">未提出者一覧</span><span>4けたの番号（A4縦・白黒）。担任の先生に渡す資料</span><span class="lc-post__state" data-lc-state="unsub"></span></label>
+        </div>
+        <div class="sa-grid">
+          <label class="sa-field" data-lc-only="training"><span>使うデータ（PDF 01）</span><select data-lc-src><option value="draft">編集中（この端末の下書き）</option><option value="published">公開中のデータ（battle-data.js）</option></select></label>
+          <label class="sa-field" data-lc-only="training result levelup"><span>色</span><select data-lc-mode><option value="color">カラー</option><option value="mono">白黒（白黒プリンター用）</option></select></label>
+          <label class="sa-field" data-lc-only="result"><span>PDF 02 の回（分析履歴から）</span><select data-lc-delivery></select></label>
+          <label class="sa-field" data-lc-only="levelup"><span>CHECK02 大問別の推移</span><select data-lc-qmode><option value="grade">学年全体だけ</option><option value="class">学年＋クラス別</option></select></label>
+          <label class="sa-field sa-field--full" data-lc-only="result"><span>先生からのコメント（PDF 02・選んだ回。分析履歴に入ります・300字まで・個人の名前は書かない）</span><textarea maxlength="300" rows="3" data-lc-comment="result" placeholder="例：第1問の得点率が上がりました。第3問（プログラミング）は解き直しをしよう！"></textarea></label>
+          <label class="sa-field sa-field--full" data-lc-only="levelup"><span>先生からのコメント（PDF 03。分析履歴に入ります・300字まで・個人の名前は書かない）</span><textarea maxlength="300" rows="3" data-lc-comment="levelup" placeholder="例：受験率が上がっています。次の模試まで、AIドリルで弱点克服を続けよう！"></textarea></label>
+        </div>
+        <p class="lc-post__hint" data-lc-hint role="status" aria-live="polite"></p>
+        <div class="sa-btns">
+          <button class="t-btn t-btn--primary" type="button" data-lc-open>印刷プレビューを開く（新しいタブ）</button>
+        </div>
+        <p class="t-note">※ PDF 02・03 は、EXAM MANAGEMENT の分析履歴（このタブの中の集計）から作ります。印刷プレビューのタブは、このタブから集計だけを受け取って表示します（URL・この端末には残しません）。プレビューのタブを開いたまま、このタブを閉じたり再読み込みしたりすると、プレビューは作り直せません。<br>※ BATTLE MANAGEMENT の STEP 05 にある「PDFをダウンロード」（白黒のランキング）も、今までどおり使えます。<br>※ PDF 04 未提出者一覧は教員用です（掲示用PDFとは別のもので、掲示用PDFには個人の番号は入りません）。EXAM MANAGEMENT の STEP 03 でプレビュー・PDF保存をします。</p>
+      </div>
+    </section>
+
+    <p class="t-foot-note">終わったら、分析履歴を保存してから、右上の「ログアウト」を押すか、タブを閉じてください（読み込んだCSVの内容・未提出者の一覧・分析履歴は消えます）。</p>
+  </div>
+</main>
+
+<!-- 教員用の未提出者一覧を印刷するときだけ、ここに中身が入ります（印刷が終わると消えます） -->
+<div class="exp-area" data-ex-print-area aria-hidden="true"></div>
+
+<footer class="site-footer">
+  <div class="site-footer__stripe" aria-hidden="true"></div>
+  <div class="site-footer__inner">
+    <p class="footer-logo">
+      <span class="footer-logo__lab">T-DX Lab</span>
+      <span class="footer-logo__name">情報Ⅰ <b>START UP</b></span>
+    </p>
+    <p class="site-footer__sub">教員用 管理ツール（データはこのブラウザの中だけで処理します）</p>
+    <p class="site-footer__note">Life is Tech Lesson は ライフイズテック株式会社 のサービスです。</p>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

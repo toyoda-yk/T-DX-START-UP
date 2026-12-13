@@ -1,0 +1,744 @@
+/* =============================================================
+ * T-DX Lab｜情報Ⅰ START UP  教員用 管理ツール  掲示用PDF（pages/teacher-print.html）
+ * A4横・1枚（297×210mm）。色は css/style.css のトークンを使います。
+ * -------------------------------------------------------------
+ * 1. 画面（操作バー・用紙）
+ * 2. 用紙の共通部品（見出し帯・箱・順位・バー・変化のシール・下の注意書き）
+ * 3. PDF 01 TRAINING BATTLE（AIドリル 学習量ランキング）
+ * 4. PDF 02 RESULT CHECK（共通テスト模試 学習成果）
+ * 5. PDF 03 LEVEL UP REPORT（共通テスト模試の結果の推移）
+ * 6. 1枚に収めるための縮小（is-tight / is-tighter：print.js が自動で付けます）
+ * 7. 白黒（?mode=mono：白黒プリンター用。色の代わりに線・模様で区別）
+ * 8. テスト用データの印（SAMPLE）
+ * 9. 印刷
+ * ============================================================= */
+
+/* -------------------------------------------------------------
+   1. 画面（操作バー・用紙）
+   ------------------------------------------------------------- */
+.pp-page { background: #8E95B8; }
+.pp-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+  background: var(--navy);
+  color: var(--white);
+  border-bottom: 4px solid var(--yellow);
+}
+.pp-toolbar__title { font-family: var(--font-pop); font-weight: 400; font-size: 16px; }
+.pp-toolbar__title small { margin-left: 8px; font-family: var(--font-body); font-weight: 800; font-size: 12px; opacity: .85; }
+.pp-tool {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--white);
+  color: var(--navy);
+  border: 3px solid var(--white);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--navy-deep);
+  font: 900 15px/1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pp-tool:active { transform: translateY(4px); box-shadow: none; }
+.pp-tool--print { margin-left: auto; background: var(--yellow); border-color: var(--yellow); }
+.pp-tool[disabled] { opacity: .45; pointer-events: none; }
+.pp-toolbar__src { flex-basis: 100%; font-size: 13px; font-weight: 900; color: var(--yellow); }
+.pp-toolbar__tips { flex-basis: 100%; font-size: 12px; font-weight: 700; line-height: 1.6; opacity: .92; }
+.pp-toolbar__tips b { color: var(--yellow); }
+.pp-fit-warn {
+  flex-basis: 100%;
+  padding: 8px 12px;
+  background: var(--red);
+  border: 2px solid var(--white);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+.pp-fit-warn[hidden] { display: none; }
+
+.pp-wrap { display: flex; justify-content: center; padding: 24px 12px 56px; overflow-x: auto; }
+
+/* 用紙（A4横）。高さは 209mm（210mm ちょうどだと2ページ目ができることがあるため） */
+.pp-sheet {
+  --line: .75mm;
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  gap: 2.4mm;
+  width: 297mm;
+  height: 209mm;
+  padding: 6.5mm 7mm 4.5mm;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--navy);
+  box-shadow: 0 12px 34px rgba(11, 26, 102, .35);
+  font-family: var(--font-body);
+  font-size: 9pt;
+  font-weight: 700;
+  line-height: 1.35;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.pp-sheet *, .pp-sheet *::before, .pp-sheet *::after { animation: none !important; transition: none !important; }
+.pp-sheet::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 2.6mm;
+  background: repeating-linear-gradient(90deg,
+    var(--red) 0 19.8mm, var(--yellow) 19.8mm 39.6mm, var(--green) 39.6mm 59.4mm,
+    var(--cyan) 59.4mm 79.2mm, var(--blue) 79.2mm 99mm);
+}
+/* 用紙の行の割り当て（のびちぢみする行＝ランキング・表・グラフ） */
+.pp-sheet--training { grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
+/* PDF 02・03：見出し・のびちぢみする部分のあとは、中身の高さ（棒グラフ・コメント・注意書き） */
+.pp-sheet--result,
+.pp-sheet--levelup { grid-template-rows: auto minmax(0, 1fr); grid-auto-rows: auto; }
+.pp-empty { grid-row: 1 / -1; align-self: center; text-align: center; font-size: 14pt; font-weight: 900; line-height: 1.8; }
+.pp-empty b { display: block; font-family: var(--font-en); font-weight: 400; font-size: 28pt; }
+
+/* -------------------------------------------------------------
+   2. 用紙の共通部品
+   ------------------------------------------------------------- */
+/* 見出し帯 */
+.pp-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3mm 5mm;
+  min-height: 21mm;
+  padding: 2mm 4mm 2mm 5mm;
+  background: var(--navy);
+  color: var(--white);
+  border: var(--line) solid var(--navy);
+  border-radius: 4mm;
+  box-shadow: 0 1.1mm 0 var(--c-deep, var(--navy-deep));
+}
+.pp-head__en { font-family: var(--font-en); font-weight: 400; font-size: 25pt; line-height: 1.1; white-space: nowrap; }
+.pp-head__en .pop-text { --pt-outer: var(--navy-deep); --pt-shadow: var(--c-deep, var(--navy-deep)); }
+.pp-head__ja { margin-top: .6mm; font-family: var(--font-pop); font-weight: 400; font-size: 12.5pt; line-height: 1.25; color: var(--c, var(--yellow)); white-space: nowrap; }
+.pp-head__ja small { display: block; margin-top: .4mm; font-family: var(--font-body); font-weight: 900; font-size: 7.5pt; color: var(--white); opacity: .9; }
+.pp-head__center { min-width: 0; text-align: center; }
+.pp-head__meta { display: grid; justify-items: end; gap: .8mm; text-align: right; }
+.pp-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 2mm;
+  padding: 1mm 3.2mm;
+  background: var(--white);
+  color: var(--navy);
+  border-radius: 999px;
+  font-size: 11.5pt;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.pp-date span { padding: .2mm 2mm; background: var(--c, var(--yellow)); border-radius: 999px; font-size: 8pt; }
+.pp-date small { font-size: 8pt; }
+.pp-sub { font-size: 7.5pt; font-weight: 800; line-height: 1.35; opacity: .95; }
+
+/* 箱 */
+.pp-box {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 1.8mm 2.6mm 2mm;
+  background: var(--white);
+  border: var(--line) solid var(--navy);
+  border-radius: 3.5mm;
+  box-shadow: 0 1mm 0 var(--navy);
+  overflow: hidden;
+}
+.pp-box__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5mm 2.2mm; margin-bottom: 1.4mm; }
+.pp-box__tag {
+  display: inline-block;
+  padding: .3mm 2.4mm;
+  background: var(--c, var(--yellow));
+  color: var(--navy);
+  border: .5mm solid var(--navy);
+  border-radius: 999px;
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 9pt;
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+.pp-box__title { font-family: var(--font-pop); font-weight: 400; font-size: 11pt; line-height: 1.25; }
+.pp-box__desc { font-size: 7pt; font-weight: 800; color: var(--ink-soft); }
+
+/* 順位 */
+.pp-rank {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .2mm;
+  width: 100%;
+  font-family: var(--font-en);
+  font-weight: 400;
+  line-height: 1;
+}
+.pp-rank b { font-weight: 400; font-size: 15pt; }
+.pp-rank small { font-family: var(--font-body); font-weight: 900; font-size: 6.5pt; }
+.pp-rank.r1 b { color: var(--navy); }
+.pp-crown { position: absolute; left: 50%; top: -2.9mm; width: 6.2mm; transform: translateX(-50%) rotate(-8deg); }
+.pp-crown svg { display: block; width: 100%; height: auto; }
+
+/* バー */
+.pp-meter {
+  display: block;
+  height: 3.6mm;
+  background: #EEF2FF;
+  border: .45mm solid var(--navy);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.pp-meter i { display: block; height: 100%; background: var(--c, var(--yellow)); border-right: .45mm solid var(--navy); border-radius: 999px; }
+.pp-meter--rate i { background: var(--cyan); }
+.pp-meter--avg i { background: var(--yellow); }
+.pp-meter--q i { background: var(--green); }
+
+/* 前回からの変化（下がったときも、ことばは使わず数字だけ・赤は使わない） */
+.pp-chg {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .6mm;
+  padding: .1mm 1.6mm;
+  border: .4mm solid var(--navy);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 7pt;
+  font-weight: 900;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.pp-chg small { font-size: 5.8pt; font-weight: 800; }
+.pp-chg.is-up { background: #DDF7E3; border-color: #2DA14A; color: #17692F; }
+.pp-chg.is-down { background: #F1F2F7; border-color: #8C93B3; color: #3E4566; }
+.pp-chg.is-keep { background: var(--white); }
+.pp-chg.is-new { background: var(--cyan-light); }
+
+/* 下の注意書き */
+.pp-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 4mm;
+  padding-top: 1.2mm;
+  border-top: .4mm dashed var(--ink-soft);
+}
+.pp-foot__notes { display: grid; gap: .3mm; font-size: 6.6pt; font-weight: 800; line-height: 1.4; color: var(--ink-soft); }
+.pp-foot__notes li { padding-left: 2.4mm; text-indent: -2.4mm; }
+.pp-foot__notes li::before { content: "※ "; }
+.pp-foot__brand { text-align: right; font-family: var(--font-pop); font-weight: 400; font-size: 9pt; white-space: nowrap; }
+.pp-foot__brand span { margin-right: 1.6mm; font-family: var(--font-en); }
+.pp-foot__brand b { font-family: var(--font-en); font-weight: 400; color: var(--red); }
+.pp-foot__brand small { display: block; font-family: var(--font-body); font-weight: 800; font-size: 6.2pt; color: var(--ink-soft); }
+
+/* 指標のメッセージ（AIドリルは学習量・共通テスト模試は学習成果） */
+.pp-msg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1mm 3mm;
+  padding: 1.4mm 3.5mm;
+  background: var(--white);
+  border: var(--line) solid var(--navy);
+  border-radius: 999px;
+  font-size: 8.5pt;
+  font-weight: 900;
+}
+.pp-msg__tag { font-family: var(--font-en); font-weight: 400; font-size: 10pt; color: var(--red); }
+.pp-msg b { padding: 0 1.4mm; background: linear-gradient(transparent 55%, var(--yellow) 55%); }
+
+/* -------------------------------------------------------------
+   3. PDF 01 TRAINING BATTLE
+   ------------------------------------------------------------- */
+/* SCORE BOARD（学年全体） */
+.pp-board { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)); gap: 2.2mm; align-items: stretch; }
+.pp-board__tag {
+  display: grid;
+  place-items: center;
+  padding: 0 3mm;
+  background: var(--navy);
+  color: var(--yellow);
+  border-radius: 3mm;
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 10pt;
+  line-height: 1.1;
+  text-align: center;
+}
+.pp-board__tag small { display: block; font-family: var(--font-body); font-weight: 900; font-size: 7pt; color: var(--white); }
+.pp-stat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name chg" "num num" "sub sub";
+  align-items: center;
+  padding: 1.2mm 2.6mm 1.4mm;
+  background: var(--c-2, #fff);
+  border: var(--line) solid var(--navy);
+  border-radius: 3mm;
+  box-shadow: 0 .9mm 0 var(--navy);
+}
+.pp-stat__name { grid-area: name; font-size: 8pt; font-weight: 900; }
+.pp-stat__num { grid-area: num; font-size: 8.5pt; font-weight: 900; line-height: 1.05; }
+.pp-stat__num b { margin-right: .6mm; font-family: var(--font-en); font-weight: 400; font-size: 19pt; }
+.pp-stat__sub { grid-area: sub; font-size: 6.6pt; font-weight: 800; color: var(--ink-soft); }
+.pp-stat .pp-chg { grid-area: chg; justify-self: end; }
+
+/* MAIN BATTLE＋TEAM POWER・TOTAL POWER */
+.pp-tb-body { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 2.6mm; min-height: 0; }
+.pp-tb-side { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4mm; min-height: 0; }
+
+.pp-mlist { display: flex; flex-direction: column; gap: 1mm; flex: 1; min-height: 0; }
+.pp-mlist li {
+  flex: 1 1 0;
+  display: grid;
+  grid-template-columns: 12mm 18mm minmax(0, 1fr) 21mm 33mm;
+  align-items: center;
+  gap: 2mm;
+  min-height: 6mm;
+  max-height: 12mm;
+  padding: 0 2mm;
+  background: #F6F8FF;
+  border: .45mm solid #C3CBEA;
+  border-radius: 2.4mm;
+}
+.pp-mlist li.is-champ { background: #FFF7C2; border: .6mm solid var(--navy); }
+.pp-mlist .pp-meter { height: 4.4mm; }
+.pp-mlist__name { font-family: var(--font-pop); font-weight: 400; font-size: 11pt; white-space: nowrap; }
+.pp-mlist__val { text-align: right; white-space: nowrap; font-size: 8pt; font-weight: 900; }
+.pp-mlist__val b { margin-right: .4mm; font-family: var(--font-en); font-weight: 400; font-size: 15pt; }
+.pp-mlist__chg, .pp-plist__chg { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .6mm; }
+.pp-plist__chg { flex-wrap: nowrap; }
+
+.pp-plist { display: flex; flex-direction: column; gap: .7mm; flex: 1; min-height: 0; padding-top: .8mm; }
+.pp-plist li {
+  flex: 1 1 0;
+  display: grid;
+  grid-template-columns: 9mm 15mm minmax(0, 1fr) 31mm 33mm;
+  align-items: center;
+  gap: 1.6mm;
+  min-height: 4.6mm;
+  max-height: 8mm;
+  padding: 0 1.4mm;
+  border-bottom: .35mm dashed #C3CBEA;
+}
+.pp-plist li:last-child { border-bottom: 0; }
+.pp-plist .pp-rank b { font-size: 11pt; }
+.pp-plist .pp-crown { top: -2.1mm; width: 4.6mm; }
+.pp-plist .pp-meter { height: 3mm; }
+.pp-plist__name { font-family: var(--font-pop); font-weight: 400; font-size: 9pt; white-space: nowrap; }
+.pp-plist__val { text-align: right; white-space: nowrap; font-size: 7pt; font-weight: 900; line-height: 1.1; }
+.pp-plist__val b { margin-right: .3mm; font-family: var(--font-en); font-weight: 400; font-size: 11pt; }
+.pp-plist__val small { margin-left: .8mm; font-size: 6pt; font-weight: 800; color: var(--ink-soft); }
+
+/* FIELD BATTLE（6分野） */
+.pp-fields { display: flex; flex-direction: column; min-height: 0; }
+.pp-fields > .pp-box__head { margin-bottom: 1mm; }
+.pp-fields__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.8mm; }
+.pp-field {
+  min-width: 0;
+  padding: 1.2mm 1.8mm 1.4mm;
+  background: var(--white);
+  border: var(--line) solid var(--navy);
+  border-top-width: 2.2mm;
+  border-top-color: var(--c);
+  border-radius: 2.6mm;
+  box-shadow: 0 .8mm 0 var(--navy);
+}
+.pp-field__no { font-family: var(--font-en); font-weight: 400; font-size: 7pt; color: var(--c-deep); line-height: 1.1; }
+.pp-field__name { min-height: 2.5em; font-family: var(--font-pop); font-weight: 400; font-size: 7.6pt; line-height: 1.25; }
+.pp-field ol { display: grid; gap: .2mm; margin-top: .6mm; }
+.pp-field li { display: grid; grid-template-columns: 5.4mm minmax(0, 1fr) auto; align-items: center; gap: .8mm; padding: .1mm .8mm; font-size: 7pt; font-weight: 900; line-height: 1.3; border-radius: 1.4mm; }
+.pp-field li.is-champ { background: var(--c-2); }
+.pp-field__rank { font-family: var(--font-en); font-weight: 400; font-size: 7.5pt; text-align: center; }
+.pp-field__rank small { font-family: var(--font-body); font-size: 5.5pt; }
+.pp-field__cls { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.pp-field__val { font-family: var(--font-en); font-weight: 400; font-size: 7.5pt; white-space: nowrap; }
+.pp-field__val small { font-family: var(--font-body); font-size: 5.6pt; font-weight: 900; }
+.pp-field__crown { display: inline-block; width: 3.4mm; margin-right: .4mm; vertical-align: -.4mm; }
+.pp-field__crown svg { display: block; width: 100%; height: auto; }
+.pp-nofields { padding: 2mm 3mm; border: .5mm dashed var(--ink-soft); border-radius: 3mm; font-size: 8pt; font-weight: 900; color: var(--ink-soft); }
+
+/* -------------------------------------------------------------
+   4. PDF 02 RESULT CHECK（共通テスト模試 学習成果・1回分）
+   ------------------------------------------------------------- */
+.pp-exam__no {
+  display: inline-block;
+  padding: .3mm 3mm;
+  background: var(--c, var(--cyan));
+  color: var(--navy);
+  border-radius: 999px;
+  font-family: var(--font-pop);
+  font-weight: 400;
+  font-size: 9pt;
+}
+.pp-exam__name { margin-top: .6mm; font-family: var(--font-pop); font-weight: 400; font-size: 14pt; line-height: 1.2; color: var(--white); }
+.pp-exam__when { margin-top: .4mm; font-size: 8pt; font-weight: 900; color: var(--c-2, #C2F1FC); }
+
+/* 上：学年全体（3つ）＋クラス別の表 */
+.pp-rc-body { display: grid; grid-template-columns: 60mm minmax(0, 1fr); gap: 2.6mm; min-height: 0; }
+.pp-gboard { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 2mm; min-height: 0; }
+.pp-gstat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  padding: 1.2mm 3mm;
+  background: var(--c-2, #fff);
+  border: var(--line) solid var(--navy);
+  border-radius: 3mm;
+  box-shadow: 0 .9mm 0 var(--navy);
+  overflow: hidden;
+}
+.pp-gstat__label { font-size: 8.5pt; font-weight: 900; }
+.pp-gstat__val { font-size: 9pt; font-weight: 900; line-height: 1.1; white-space: nowrap; }
+.pp-gstat__val b { margin-right: .6mm; font-family: var(--font-en); font-weight: 400; font-size: 25pt; }
+.pp-gstat__val small { font-size: 7.5pt; }
+.pp-gstat__chg { display: flex; flex-wrap: wrap; gap: .8mm; margin-top: .4mm; }
+.pp-gstat__sub { margin-top: .3mm; font-size: 6.6pt; font-weight: 800; color: var(--ink-soft); line-height: 1.3; }
+
+/* クラス別の表（PDF 02・PDF 03 の CHECK 04 で共通） */
+.pp-rt__table { display: flex; flex-direction: column; gap: .8mm; flex: 1; min-height: 0; }
+.pp-rt__row {
+  flex: 1 1 0;
+  display: grid;
+  align-items: center;
+  gap: 2mm;
+  min-height: 6mm;
+  max-height: 15mm;
+  padding: 0 2mm;
+  background: #F6F8FF;
+  border: .45mm solid #C3CBEA;
+  border-radius: 2.4mm;
+}
+.pp-rt__row--head {
+  flex: none;
+  min-height: 0;
+  padding-top: .6mm;
+  padding-bottom: .6mm;
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+  font-size: 7.2pt;
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+}
+.pp-rt__row--head span:first-child { text-align: left; }
+.pp-rt__row--head small { display: block; font-size: 6pt; font-weight: 800; opacity: .9; }
+.pp-rt__row.is-grade { background: #FFF7C2; border: .65mm solid var(--navy); }
+.pp-rt__name { font-family: var(--font-pop); font-weight: 400; font-size: 11pt; white-space: nowrap; }
+.pp-rt__num { text-align: center; white-space: nowrap; font-size: 8pt; font-weight: 900; line-height: 1.05; }
+.pp-rt__num b { margin-right: .3mm; font-family: var(--font-en); font-weight: 400; font-size: 13pt; }
+.pp-rt__avg b { font-size: 16pt; }
+.pp-rt__q b { font-size: 12.5pt; }
+.pp-rt__q small { display: block; margin-top: .3mm; font-size: 6.6pt; font-weight: 800; color: var(--ink-soft); }
+.pp-rt__num .pp-chg { font-size: 7.6pt; }
+.pp-rt__span { text-align: left; }
+.pp-hide, .pp-none { font-size: 7.6pt; font-weight: 900; color: var(--ink-soft); white-space: nowrap; }
+.pp-hide { padding: .1mm 1.4mm; border: .35mm dashed var(--ink-soft); border-radius: 999px; }
+.pp-note { margin-top: 1mm; font-size: 6.8pt; font-weight: 800; color: var(--ink-soft); }
+.pp-note--warn { margin: 0 0 1mm; padding: .6mm 2mm; background: #FFF4D6; border-radius: 2mm; color: #6B4700; }
+
+/* 下：大問別の得点率（棒グラフ）＋メッセージ・先生のコメント */
+.pp-rc-low { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 2.6mm; min-height: 0; }
+.pp-qbars .pp-box__head { margin-bottom: 1.2mm; }
+.pp-qbar { display: grid; gap: 1.5mm; }
+.pp-qbar__row { display: grid; grid-template-columns: 19mm minmax(0, 1fr) 30mm; align-items: center; gap: 2.4mm; }
+.pp-qbar__label { font-family: var(--font-pop); font-weight: 400; font-size: 10pt; line-height: 1.1; white-space: nowrap; }
+.pp-qbar__label small { display: block; font-family: var(--font-body); font-weight: 800; font-size: 6.4pt; color: var(--ink-soft); }
+.pp-qbar__track {
+  position: relative;
+  display: block;
+  height: 6.4mm;
+  background: #EEF2FF;
+  border: .5mm solid var(--navy);
+  border-radius: 1.6mm;
+  overflow: hidden;
+}
+.pp-qbar__track i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--qc, var(--yellow)); border-right: .5mm solid var(--navy); }
+.pp-qbar__track em { position: absolute; top: 0; bottom: 0; width: 0; border-left: .3mm dashed rgba(20, 41, 141, .4); }
+.pp-qbar__val { text-align: right; white-space: nowrap; font-size: 8pt; font-weight: 900; line-height: 1.05; }
+.pp-qbar__val b { margin-right: .3mm; font-family: var(--font-en); font-weight: 400; font-size: 15pt; }
+.pp-qbar__val small { display: block; font-size: 6.6pt; font-weight: 800; color: var(--ink-soft); }
+.pp-qbar__row.q1 { --qc: var(--yellow); }
+.pp-qbar__row.q2 { --qc: var(--cyan); }
+.pp-qbar__row.q3 { --qc: var(--green); }
+.pp-qbar__row.q4 { --qc: var(--orange); }
+
+.pp-rc-side { display: grid; grid-auto-rows: auto; align-content: stretch; gap: 2mm; min-width: 0; min-height: 0; }
+.pp-rc-msg {
+  display: grid;
+  align-content: center;
+  gap: .8mm;
+  padding: 1.8mm 3.5mm 2mm;
+  background: var(--white);
+  border: var(--line) solid var(--navy);
+  border-radius: 3.5mm;
+  box-shadow: 0 1mm 0 var(--navy);
+  text-align: center;
+}
+.pp-rc-msg__main { font-family: var(--font-pop); font-weight: 400; font-size: 16pt; line-height: 1.2; color: var(--red); }
+.pp-rc-msg__sub { justify-self: center; padding: 0 1.6mm; font-family: var(--font-pop); font-weight: 400; font-size: 10.5pt; line-height: 1.3; background: linear-gradient(transparent 55%, var(--yellow) 55%); }
+.pp-rc-msg__steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4mm; margin-top: .6mm; counter-reset: pp-step; text-align: left; }
+.pp-rc-msg__steps li { position: relative; padding: .7mm 1.4mm .8mm 6.2mm; background: #F6F8FF; border: .45mm solid var(--navy); border-radius: 2.2mm; font-size: 6.4pt; font-weight: 800; line-height: 1.25; counter-increment: pp-step; }
+.pp-rc-msg__steps li::before { content: counter(pp-step); position: absolute; left: 1.2mm; top: 1mm; width: 4mm; height: 4mm; display: grid; place-items: center; background: var(--navy); color: var(--white); border-radius: 50%; font-family: var(--font-en); font-size: 7pt; line-height: 1; }
+.pp-rc-msg__steps li b { display: block; font-size: 7.4pt; font-weight: 900; }
+/* 先生のコメントがあるときは、4つのステップを省いてコメントの場所を広げる */
+.pp-rc-low.has-comment .pp-rc-msg__steps { display: none; }
+.pp-rc-low.has-comment .pp-rc-msg__main { font-size: 13pt; }
+
+/* 先生からのコメント（PDF 02・03） */
+.pp-comment {
+  min-width: 0;
+  padding: 1.4mm 3mm 1.8mm;
+  background: #FFFDF0;
+  border: .6mm dashed var(--navy);
+  border-radius: 3mm;
+}
+.pp-comment__tag {
+  display: inline-block;
+  padding: .2mm 2.2mm;
+  background: var(--yellow);
+  border: .4mm solid var(--navy);
+  border-radius: 999px;
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 8pt;
+  vertical-align: middle;
+}
+.pp-comment__title { display: inline; margin-left: 2mm; font-family: var(--font-pop); font-weight: 400; font-size: 9pt; vertical-align: middle; }
+.pp-comment__text { margin-top: .8mm; font-size: 9pt; font-weight: 800; line-height: 1.5; overflow-wrap: anywhere; }
+.pp-comment--wide { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1mm 3mm; padding: 1.2mm 3.5mm; }
+.pp-comment--wide .pp-comment__title { display: none; }
+.pp-comment--wide .pp-comment__text { margin-top: 0; }
+
+/* -------------------------------------------------------------
+   5. PDF 03 LEVEL UP REPORT（共通テスト模試の推移）
+   ------------------------------------------------------------- */
+.pp-lv2-body {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2.4mm;
+  min-height: 0;
+}
+.pp-lv-c1 { grid-column: 1 / 13; grid-row: 1; }
+.pp-lv-c2 { grid-column: 13 / 25; grid-row: 1; }
+.pp-lv-c3 { grid-column: 1 / 8; grid-row: 2; }
+.pp-lv-c4 { grid-column: 8 / 17; grid-row: 2; }
+.pp-lv-c5 { grid-column: 17 / 25; grid-row: 2; }
+.pp-box__chg { display: flex; flex-wrap: wrap; gap: .8mm; margin-left: auto; }
+.pp-chart { display: flex; flex-direction: column; min-height: 0; }
+.pp-chart .xh-chart { display: block; flex: 1 1 auto; width: 100%; min-height: 0; max-height: 100%; }
+.pp-chart .xh-legend { display: flex; flex-wrap: wrap; gap: .4mm 2.6mm; margin-top: .6mm; font-size: 7.2pt; font-weight: 900; }
+.pp-chart .xh-legend li { display: inline-flex; align-items: center; gap: .8mm; white-space: nowrap; }
+.pp-chart .xh-legend svg { width: 10mm; height: 3.6mm; }
+.pp-lv-mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 1.4mm 2.4mm; flex: 1; min-height: 0; }
+.pp-lv-mini__box { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: .6mm 1.2mm .4mm; background: #F6FFF8; border: .4mm solid #BFE6CB; border-radius: 2.2mm; }
+.pp-lv-mini__title { font-family: var(--font-pop); font-weight: 400; font-size: 9pt; line-height: 1.15; }
+.pp-lv-mini__title small { margin-left: 1.2mm; font-family: var(--font-body); font-weight: 800; font-size: 6.4pt; color: var(--ink-soft); }
+.pp-lv-mini__box .xh-chart { display: block; flex: 1 1 auto; width: 100%; min-height: 0; }
+
+/* CHECK 04 最新回のクラス別・大問別（小さめの表） */
+.pp-rt--sm .pp-rt__table { gap: .5mm; }
+.pp-rt--sm .pp-rt__row { gap: 1.2mm; min-height: 4.8mm; max-height: 11mm; padding: 0 1.4mm; }
+.pp-rt--sm .pp-rt__row--head { font-size: 6.6pt; }
+.pp-rt--sm .pp-rt__name { font-size: 8.5pt; }
+.pp-rt--sm .pp-rt__num { font-size: 6.8pt; }
+.pp-rt--sm .pp-rt__num b { font-size: 10pt; }
+.pp-rt--sm .pp-rt__avg b { font-size: 11pt; }
+.pp-rt--sm .pp-rt__q b { font-size: 9.5pt; }
+.pp-rt--sm .pp-rt__q small { margin-top: 0; font-size: 5.8pt; }
+.pp-rt--sm .pp-hide, .pp-rt--sm .pp-none { font-size: 6.4pt; }
+
+/* CHECK 05 前回・初回からの変化 */
+.pp-cmp { width: 100%; border-collapse: separate; border-spacing: 0 .5mm; font-size: 8pt; }
+.pp-cmp th, .pp-cmp td { padding: .3mm 1.4mm; text-align: center; white-space: nowrap; vertical-align: middle; }
+.pp-cmp thead th { background: var(--navy); color: var(--white); font-size: 6.8pt; font-weight: 900; }
+.pp-cmp thead th:first-child { border-radius: 1.6mm 0 0 1.6mm; }
+.pp-cmp thead th:last-child { border-radius: 0 1.6mm 1.6mm 0; }
+.pp-cmp tbody th { text-align: left; background: #F6F8FF; font-family: var(--font-pop); font-weight: 400; font-size: 8.5pt; border-radius: 1.6mm 0 0 1.6mm; }
+.pp-cmp tbody th small { margin-left: 1mm; font-family: var(--font-body); font-size: 6pt; font-weight: 800; color: var(--ink-soft); }
+.pp-cmp tbody td { background: #F6F8FF; font-weight: 900; }
+.pp-cmp tbody td:last-child { border-radius: 0 1.6mm 1.6mm 0; }
+.pp-cmp td b { margin-right: .3mm; font-family: var(--font-en); font-weight: 400; font-size: 11pt; }
+.pp-lv-msg { margin-top: auto; padding: .8mm 2.4mm; background: var(--c-2, #FFE5E8); border-radius: 2.4mm; font-family: var(--font-pop); font-weight: 400; font-size: 9.5pt; line-height: 1.2; text-align: center; }
+.pp-lv-msg small { display: block; margin-top: .2mm; font-family: var(--font-body); font-weight: 900; font-size: 7pt; }
+
+/* -------------------------------------------------------------
+   6. 1枚に収めるための縮小（クラスが多いときなど。print.js が自動で付けます）
+   ------------------------------------------------------------- */
+.pp-sheet.is-tight { gap: 1.8mm; padding-top: 5.5mm; }
+.pp-sheet.is-tight .pp-head { min-height: 18mm; padding-top: 1.4mm; padding-bottom: 1.4mm; }
+.pp-sheet.is-tight .pp-head__en { font-size: 21pt; }
+.pp-sheet.is-tight .pp-stat__num b { font-size: 16pt; }
+.pp-sheet.is-tight .pp-mlist li { grid-template-columns: 10mm 16mm minmax(0, 1fr) 19mm 31mm; min-height: 5mm; }
+.pp-sheet.is-tight .pp-mlist .pp-rank b { font-size: 12pt; }
+.pp-sheet.is-tight .pp-mlist__val b { font-size: 12.5pt; }
+.pp-sheet.is-tight .pp-mlist__name { font-size: 9.5pt; }
+.pp-sheet.is-tight .pp-field li { font-size: 6.4pt; line-height: 1.2; }
+.pp-sheet.is-tight .pp-field__name { font-size: 7pt; }
+.pp-sheet.is-tight .pp-gstat__val b { font-size: 20pt; }
+.pp-sheet.is-tight .pp-rt__num b { font-size: 11pt; }
+.pp-sheet.is-tight .pp-rt__avg b { font-size: 13pt; }
+.pp-sheet.is-tight .pp-rt__q b { font-size: 10.5pt; }
+.pp-sheet.is-tight .pp-rt--sm .pp-rt__num b, .pp-sheet.is-tight .pp-rt--sm .pp-rt__q b { font-size: 8.5pt; }
+.pp-sheet.is-tight .pp-qbar { gap: 1mm; }
+.pp-sheet.is-tight .pp-qbar__track { height: 5mm; }
+.pp-sheet.is-tight .pp-qbar__val b { font-size: 12.5pt; }
+.pp-sheet.is-tight .pp-rc-msg__main { font-size: 13pt; }
+.pp-sheet.is-tight .pp-comment__text { font-size: 8pt; line-height: 1.4; }
+.pp-sheet.is-tight .pp-cmp td b { font-size: 9.5pt; }
+/* クラスが7つ以上のとき（print.js が is-many を付けます） */
+.pp-sheet.is-many .pp-plist { gap: .25mm; padding-top: .4mm; }
+.pp-sheet.is-many .pp-plist li { min-height: 0; padding: 0 1mm; grid-template-columns: 8mm 14mm minmax(0, 1fr) 30mm 31mm; gap: 1.2mm; line-height: 1.05; }
+.pp-sheet.is-many .pp-plist__val { line-height: 1; }
+.pp-sheet.is-many .pp-field__name { min-height: 2.3em; font-size: 7pt; }
+.pp-sheet.is-many .pp-field li { padding: 0 .6mm; font-size: 6.2pt; line-height: 1.15; }
+.pp-sheet.is-many .pp-field__rank, .pp-sheet.is-many .pp-field__val { font-size: 6.6pt; }
+.pp-sheet.is-many .pp-plist .pp-rank { line-height: .95; }
+.pp-sheet.is-many .pp-plist .pp-rank b { font-size: 7.5pt; }
+.pp-sheet.is-many .pp-plist .pp-rank small { font-size: 5.5pt; }
+.pp-sheet.is-many .pp-plist .pp-crown { display: none; }
+.pp-sheet.is-many .pp-plist__name { font-size: 7.5pt; }
+.pp-sheet.is-many .pp-plist__val { line-height: .95; }
+.pp-sheet.is-many .pp-plist__val b { font-size: 7.5pt; }
+.pp-sheet.is-many .pp-plist__name { line-height: 1; }
+.pp-sheet.is-many .pp-plist .pp-meter { height: 2.2mm; }
+.pp-sheet.is-many .pp-plist .pp-chg { padding: 0 1.2mm; font-size: 6pt; line-height: 1.1; border-width: .3mm; }
+.pp-sheet.is-many .pp-mlist { gap: .6mm; }
+.pp-sheet.is-many .pp-mlist li { min-height: 4.4mm; }
+.pp-sheet.is-many .pp-mlist .pp-rank b { font-size: 11pt; }
+.pp-sheet.is-many .pp-mlist .pp-crown { top: -2.2mm; width: 4.8mm; }
+.pp-sheet.is-many .pp-mlist__name { font-size: 9pt; }
+.pp-sheet.is-many .pp-mlist__val b { font-size: 11.5pt; }
+.pp-sheet.is-many .pp-mlist .pp-chg small { display: none; }
+.pp-sheet.is-many .pp-mlist__chg { flex-wrap: nowrap; }
+.pp-sheet.is-many .pp-rt__table { gap: .5mm; }
+.pp-sheet.is-many .pp-rt__row { min-height: 4.6mm; }
+.pp-sheet.is-many .pp-rt__name { font-size: 9.5pt; }
+.pp-sheet.is-many .pp-rt__num b { font-size: 11pt; }
+.pp-sheet.is-many .pp-rt__q small { display: inline; margin-left: .8mm; }
+.pp-sheet.is-tighter { font-size: 8pt; }
+.pp-sheet.is-tighter .pp-box__head { margin-bottom: .6mm; }
+.pp-sheet.is-tighter:not(.is-many) .pp-plist__val b { font-size: 9.5pt; }
+.pp-sheet.is-tighter:not(.is-many) .pp-plist .pp-rank b { font-size: 9.5pt; }
+.pp-sheet.is-tighter .pp-plist .pp-crown { display: none; }
+.pp-sheet.is-tighter .pp-field li { font-size: 5.8pt; line-height: 1.15; }
+.pp-sheet.is-tighter .pp-foot__notes { font-size: 6pt; }
+
+/* -------------------------------------------------------------
+   7. 白黒（白黒プリンター用：色の面を減らし、線・模様で区別）
+   ------------------------------------------------------------- */
+.is-mono .pp-sheet {
+  --navy: #111;
+  --navy-deep: #000;
+  --ink-soft: #444;
+  --paper: #fff;
+  --red: #111;
+  --yellow: #fff;
+  --cyan: #fff;
+  --cyan-light: #fff;
+  --green: #fff;
+  --blue: #fff;
+  --orange: #fff;
+  color: #111;
+}
+.is-mono .pp-sheet [class*="c-"],
+.is-mono .pp-sheet.c-yellow { --c: #fff; --c-2: #fff; --c-deep: #111; }
+.is-mono .pp-sheet::before { background: repeating-linear-gradient(90deg, #111 0 6mm, #fff 6mm 9mm); }
+.is-mono .pp-head { background: #fff; color: #111; box-shadow: 0 1.1mm 0 #111; }
+.is-mono .pp-head__en .pop-text { --pt-fill: #fff; --pt-edge: #111; --pt-outer: #fff; --pt-shadow: #111; }
+.is-mono .pp-head__ja, .is-mono .pp-head__ja small, .is-mono .pp-exam__name, .is-mono .pp-exam__when { color: #111; }
+.is-mono .pp-date { border: .5mm solid #111; }
+.is-mono .pp-date span, .is-mono .pp-exam__no, .is-mono .pp-box__tag { background: #fff; border: .45mm solid #111; }
+.is-mono .pp-board__tag { background: #111; color: #fff; }
+.is-mono .pp-mlist li, .is-mono .pp-rt__row, .is-mono .pp-cmp tbody th, .is-mono .pp-cmp tbody td { background: #fff; border-color: #999; }
+.is-mono .pp-rt__row.is-grade { background: #fff; border: .9mm double #111; }
+.is-mono .pp-cmp tbody th, .is-mono .pp-cmp tbody td { box-shadow: inset 0 .3mm 0 #999, inset 0 -.3mm 0 #999; }
+.is-mono .pp-mlist li.is-champ { background: #fff; border: .9mm double #111; }
+.is-mono .pp-field li.is-champ { background: #fff; outline: .35mm solid #111; }
+.is-mono .pp-field { border-top-color: #111; }
+.is-mono .pp-rt__row--head { background: #111; border-color: #111; color: #fff; }
+.is-mono .pp-gstat { background: #fff; }
+.is-mono .pp-qbar__track { background: #fff; border-color: #111; }
+.is-mono .pp-qbar__track em { border-left-color: #999; }
+/* 大問ごとに模様を変える（白黒でも見分けられるように） */
+.is-mono .pp-qbar__row.q1 .pp-qbar__track i { background: #444; }
+.is-mono .pp-qbar__row.q2 .pp-qbar__track i { background: repeating-linear-gradient(45deg, #111 0 .55mm, #fff .55mm 1.4mm); }
+.is-mono .pp-qbar__row.q3 .pp-qbar__track i { background: repeating-linear-gradient(90deg, #111 0 .5mm, #fff .5mm 1.3mm); }
+.is-mono .pp-qbar__row.q4 .pp-qbar__track i { background: repeating-linear-gradient(0deg, #111 0 .5mm, #fff .5mm 1.3mm); }
+.is-mono .pp-rc-msg__main { color: #111; }
+.is-mono .pp-rc-msg__sub { background: none; text-decoration: underline; text-decoration-thickness: .5mm; text-underline-offset: .8mm; }
+.is-mono .pp-rc-msg__steps li, .is-mono .pp-lv-mini__box, .is-mono .pp-comment, .is-mono .pp-lv-msg { background: #fff; }
+.is-mono .pp-rc-msg__steps li::before { background: #111; }
+.is-mono .pp-comment__tag { background: #fff; }
+.is-mono .pp-lv-mini__box { border-color: #999; }
+.is-mono .pp-lv-msg { border: .45mm solid #111; }
+.is-mono .pp-cmp thead th { background: #111; }
+.is-mono .pp-hide { border-color: #444; }
+.is-mono .pp-meter { background: #fff; border-color: #111; }
+.is-mono .pp-meter i { background: #555; border-right-color: #111; }
+.is-mono .pp-meter--rate i { background: repeating-linear-gradient(90deg, #111 0 .5mm, #fff .5mm 1.2mm); }
+.is-mono .pp-meter--avg i { background: #333; }
+.is-mono .pp-meter--q i { background: repeating-linear-gradient(45deg, #111 0 .5mm, #fff .5mm 1.3mm); }
+.is-mono .pp-chg, .is-mono .pp-chg.is-up, .is-mono .pp-chg.is-down, .is-mono .pp-chg.is-new { background: #fff; border-color: #111; color: #111; }
+.is-mono .pp-chg.is-up { border-width: .6mm; }
+.is-mono .pp-msg b { background: none; text-decoration: underline; text-decoration-thickness: .5mm; }
+.is-mono .pp-note--warn { background: #fff; border: .4mm solid #111; color: #111; }
+/* グラフの線は、白黒用に黒〜灰色・線の種類・点の形を変えて描いています（exam-history.js の monoStyle） */
+.is-mono .pp-crown svg, .is-mono .pp-field__crown svg, .is-mono .xh-chart, .is-mono .xh-legend svg { filter: grayscale(1) contrast(1.3); }
+
+/* -------------------------------------------------------------
+   8. テスト用データの印（アドレスに #data= を付けたとき）
+   ------------------------------------------------------------- */
+.pp-sample {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 20;
+  padding: 3mm 10mm;
+  border: 1.6mm solid rgba(238, 52, 69, .55);
+  border-radius: 6mm;
+  color: rgba(238, 52, 69, .55);
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 46pt;
+  line-height: 1.05;
+  text-align: center;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  pointer-events: none;
+}
+.pp-sample small { display: block; font-family: var(--font-body); font-weight: 900; font-size: 15pt; }
+.is-mono .pp-sample { border-color: rgba(0, 0, 0, .45); color: rgba(0, 0, 0, .45); }
+
+/* -------------------------------------------------------------
+   9. 印刷（A4横・余白なし・1ページ）
+   ------------------------------------------------------------- */
+@page { size: A4 landscape; margin: 0; }
+@media print {
+  html, body { margin: 0; padding: 0; background: #fff !important; }
+  .no-print, .pp-toolbar { display: none !important; }
+  .pp-wrap { display: block; padding: 0; overflow: visible; }
+  .pp-sheet { box-shadow: none; zoom: 1 !important; break-after: avoid; page-break-after: avoid; }
+  .pp-page * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+/* 画面がせまいときは用紙を縮小して表示（print.js が --fit を設定） */
+@media screen {
+  .pp-sheet { zoom: var(--fit, 1); }
+}

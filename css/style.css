@@ -1719,6 +1719,55 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 }
 
 /* -------------------------------------------------------------
+   7-5. 共通テスト模試の結果の案内（GUIDE・SCHEDULE・TRAINING BATTLE）
+   ・模試の結果はサイトに公開せず、各クラスに掲示します。文言は js/config.js の exam.messages（data-config）
+   ------------------------------------------------------------- */
+.exam-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 20px;
+  max-width: 1000px;
+  margin: 30px auto 0;
+  padding: 16px 22px;
+  background: var(--white);
+  border: 4px solid var(--navy);
+  border-radius: 22px;
+  box-shadow: 0 6px 0 var(--navy);
+}
+.exam-note__tag {
+  padding: 6px 14px 5px;
+  background: var(--cyan);
+  border: 3px solid var(--navy);
+  border-radius: 14px;
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: .04em;
+  text-align: center;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+.exam-note__tag small { display: block; font-family: var(--font-body); font-weight: 900; font-size: 11px; letter-spacing: 0; }
+.exam-note__keys { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 6px; }
+.exam-note__keys span {
+  padding: 2px 12px;
+  background: var(--c-2);
+  border: 3px solid var(--navy);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+.exam-note__text { font-size: 16px; font-weight: 800; line-height: 1.75; }
+@media (max-width: 699px) {
+  .exam-note { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
+  .exam-note__tag { justify-self: start; }
+  .exam-note__text { font-size: 15px; }
+}
+
+/* -------------------------------------------------------------
    8. フッター / TOPボタン / トースト / スマホ用メニュー
    ------------------------------------------------------------- */
 .site-footer {

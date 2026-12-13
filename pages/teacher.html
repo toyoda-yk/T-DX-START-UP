@@ -26,7 +26,6 @@
   <script src="../js/schedule-data.js" defer></script>
   <script src="../js/plan.js" defer></script>
   <script src="../js/main.js" defer></script>
-  <script src="../js/exam-results.js" defer></script>
   <script src="../js/teacher.js" defer></script>
   <script src="../js/schedule-admin.js" defer></script>
 </head>
@@ -38,7 +37,8 @@
        本格的な認証ではないので、このページには個人情報・機密情報を置かないでください。
      ・ダイジェスト版スライド・配付資料はこのページからだけ開けます（生徒用トップページには出していません）。
      ・個人のデータ（学習状況CSV・共通テスト模試の結果CSV・未提出者の一覧）は、このページでは扱いません。
-       教員のPCの中だけで使う「ローカル教員ツール」（_teacher-local。公開しない）で読み込み・集計します。
+       「04 MANAGEMENT TOOL」から開く教員用 管理ツール（teacher-tool.html）で、ブラウザの中だけで読み込み・集計します
+       （外部と通信できない設定のページ。個人のデータは保存しません）。
      ・EXAM MASTER（模試マスター・配信への割り当て）は日程データ（js/schedule-data.js）の一部なので、ここで編集します。
      ============================================================= -->
 
@@ -98,7 +98,7 @@
       <input id="passcode" class="t-login__input" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20">
       <p class="t-login__error" role="alert" aria-live="assertive"></p>
       <button class="t-btn t-btn--primary t-login__submit" type="submit">ひらく</button>
-      <p class="t-login__note">※ 生徒がうっかり開かないための、簡易的なパスワードです（本格的なログイン機能ではありません）。このページに個人情報・機密情報は置いていません。</p>
+      <p class="t-login__note">※ このパスワードは、生徒がうっかり開かないための、誤操作防止用の<b>簡易ロック</b>です（本格的な認証ではありません）。このサイトに個人情報・機密情報は置いていません（管理ツールで読み込むCSVは、教員のブラウザの中だけで処理します）。</p>
     </form>
     <a class="t-back" href="../index.html">← トップページへもどる</a>
   </section>
@@ -120,7 +120,7 @@
       <a class="c-blue" href="#t-documents">DOCUMENTS</a>
       <a class="c-orange" href="#t-schedule">SCHEDULE MANAGEMENT</a>
       <a class="c-cyan" href="#sa-exams">EXAM MASTER</a>
-      <a class="c-green" href="#t-battle">LOCAL TOOL（BATTLE・模試の集計）</a>
+      <a class="c-green" href="#t-battle">MANAGEMENT TOOL（BATTLE・模試・掲示用PDF）</a>
     </nav>
 
     <!-- ---------- 01 PRESENTATION ---------- -->
@@ -238,8 +238,8 @@
             <li><b>日程を変更する</b><span>下の一覧で変更します。この端末のブラウザに下書きとして自動で保存されます（まだ生徒の画面は変わりません）。</span></li>
             <li><b>プレビューで確認する</b><span>カレンダー・スライド・配付資料を、編集中の日程で確認できます。</span></li>
             <li><b>公開用ファイルを書き出す</b><span><code>schedule-data.js</code> がダウンロードされます。</span></li>
-            <li><b>ファイルを置き換える</b><span>サイトのフォルダの <code>js/schedule-data.js</code> を、書き出したファイルで置き換えます（ファイルの中身を手で直す必要はありません）。</span></li>
-            <li><b>PDFを作り直して、公開し直す</b><span>配付資料のPDFを作り直してから、サイトを公開し直します（GitHub に上げ直す）。ここで初めて生徒の画面に反映されます。</span></li>
+            <li><b>GitHub で上書きする</b><span>下の「GitHub の js フォルダを開く」から、書き出した <code>schedule-data.js</code> をアップロード →「Commit changes」（ファイルの中身を手で直す必要はありません）。</span></li>
+            <li><b>PDFを作り直す</b><span>配付資料に関わる日程を変えたときは、配付資料のPDFも作り直して GitHub で上書きします。1〜数分で生徒の画面に反映されます。</span></li>
           </ol>
         </div>
 
@@ -279,10 +279,10 @@
         </div>
 
         <!-- EXAM MASTER（共通テスト模試の模試マスター・配信への割り当て：js/schedule-admin.js）
-             ※ 結果の集計・未提出者の確認は、ローカル教員ツールの EXAM MANAGEMENT（別のもの） -->
+             ※ 結果の集計・未提出者の確認は、教員用 管理ツールの EXAM MANAGEMENT（別のもの） -->
         <div class="sa-box sa-exams" id="sa-exams" data-sa-exams>
           <h3 class="sa-h">EXAM MASTER <small>共通テスト模試（Life is Tech）の模試マスター・配信</small></h3>
-          <p class="t-note">「配信」は、Life is Tech Lesson で教員が設定する受験期間（配信日〜受験期限）です。どの配信でどの模試を受けるかは、ここで教員が選びます（自動では決めません）。<br>※ このサイトの設定で、Life is Tech Lesson の模試が自動で配信されることはありません。配信の設定は Life is Tech Lesson で行ってください。<br>※ 選んだ模試の正式な名前は、学習カレンダー（SCHEDULE）と RESULT CHECK に表示されます。結果の集計・未提出者の確認は、ローカル教員ツール（04）で行います。</p>
+          <p class="t-note">「配信」は、Life is Tech Lesson で教員が設定する受験期間（配信日〜受験期限）です。どの配信でどの模試を受けるかは、ここで教員が選びます（自動では決めません）。<br>※ このサイトの設定で、Life is Tech Lesson の模試が自動で配信されることはありません。配信の設定は Life is Tech Lesson で行ってください。<br>※ 選んだ模試の正式な名前は、学習カレンダー（SCHEDULE）と、管理ツールの集計・掲示用PDFに使われます。結果の集計・未提出者の確認は、04 MANAGEMENT TOOL の EXAM MANAGEMENT で行います（模試の結果はサイトに公開しません）。</p>
 
           <div class="sa-events-head">
             <h4 class="ba-h4">配信と受ける模試 <small>配信順序は配信日の順に自動で決まります</small></h4>
@@ -290,7 +290,7 @@
           </div>
           <div class="t-table-wrap">
             <table class="t-table sa-dv-table">
-              <thead><tr><th scope="col">配信</th><th scope="col">配信日 → 受験期限</th><th scope="col">この配信で受ける模試（正式な名前）</th><th scope="col">状況</th><th scope="col">結果の登録</th></tr></thead>
+              <thead><tr><th scope="col">配信</th><th scope="col">配信日 → 受験期限</th><th scope="col">この配信で受ける模試（正式な名前）</th><th scope="col">状況</th></tr></thead>
               <tbody data-sa-dv></tbody>
             </table>
           </div>
@@ -305,7 +305,7 @@
               <tbody data-sa-xm></tbody>
             </table>
           </div>
-          <p class="t-note">※「年度」は模試の正式な名前にふくまれる年度です（学校で配信した年度ではありません）。年度・模試回を変えると、名前も自動で合わせます。<br>※ 使わない模試は「使う」のチェックを外すと、配信の選択肢に出なくなります（配信に割り当てている模試・結果を登録した模試は削除できません）。<br>※ 結果の登録：「公開中」＝ js/exam-results.js にある結果、「下書きあり」＝このPCのローカル教員ツールで登録して、まだ公開していない結果です。</p>
+          <p class="t-note">※「年度」は模試の正式な名前にふくまれる年度です（学校で配信した年度ではありません）。年度・模試回を変えると、名前も自動で合わせます。<br>※ 使わない模試は「使う」のチェックを外すと、配信の選択肢に出なくなります（配信に割り当てている模試は削除できません）。<br>※ 分析履歴に入れた模試の名前は、分析履歴ファイルの中に残ります。過去の模試の名前は変えずに、「使う」のチェックを外してください。</p>
         </div>
 
         <!-- プレビュー -->
@@ -335,59 +335,72 @@
           <div class="sa-pdf">
             <p class="sa-pdf__title">日程を変えたら、配付資料のPDFも作り直してください</p>
             <ol>
-              <li><code>js/schedule-data.js</code> を置き換えたあと、DOCUMENTS の「印刷プレビュー」で内容を確認します。</li>
-              <li>印刷画面で「PDFに保存」を選び、<code>assets/documents/today-mission_2026-12-15.pdf</code> を置き換えます（ファイル名を変えるときは <code>js/config.js</code> の <code>teacher.handoutPdf</code> も変更）。</li>
+              <li><code>js/schedule-data.js</code> を GitHub で上書きしたあと、DOCUMENTS の「印刷プレビュー」で内容を確認します。</li>
+              <li>印刷画面で「PDFに保存」を選び、GitHub の <code>assets/documents/today-mission_2026-12-15.pdf</code> を上書きします（ファイル名を変えるときは <code>js/config.js</code> の <code>teacher.handoutPdf</code> も変更）。</li>
               <li>A4縦・1ページに収まっているか確認します。パソコンでは <code>tools/make-handout-pdf.ps1</code> でも作れます。</li>
             </ol>
           </div>
+          <div class="sa-btns tt-gh">
+            <a class="t-btn" href="https://github.com/toyoda-yk/T-DX-START-UP/upload/main/js" target="_blank" rel="noopener noreferrer" data-gh="upload" data-gh-path="js">GitHub の js フォルダを開く（アップロード）</a>
+            <a class="t-btn t-btn--sub" href="https://github.com/toyoda-yk/T-DX-START-UP/blob/main/js/schedule-data.js" target="_blank" rel="noopener noreferrer" data-gh="file" data-gh-path="js/schedule-data.js">公開中の schedule-data.js を見る</a>
+          </div>
+          <p class="t-note">※ 書き出した <code>schedule-data.js</code> を GitHub の <code>js</code> フォルダにアップロードして「Commit changes」を押すと、上書きされます（ファイル名が <code>schedule-data (1).js</code> などになっていたら、名前を直してから）。GitHub へのログインは GitHub の画面で行います（このサイトにはパスワード・トークンを入れていません）。</p>
         </div>
         <p class="t-note">※ ここで扱うのは日程と問題数だけです。個人情報・機密情報は入力しないでください。下書きはこの端末のブラウザにだけ保存され、外部には送信されません。</p>
       </div>
     </section>
 
-    <!-- ---------- 04 LOCAL TOOL（ローカル教員ツール：BATTLE MANAGEMENT・EXAM MANAGEMENT・掲示用PDF） ---------- -->
+    <!-- ---------- 04 MANAGEMENT TOOL（教員用 管理ツール：BATTLE MANAGEMENT・EXAM MANAGEMENT・POSTING PDF） ---------- -->
     <section id="t-battle" class="t-card c-green" aria-labelledby="t-battle-title">
       <header class="t-card__head">
         <span class="t-card__no">04</span>
-        <h2 id="t-battle-title" class="t-card__title">LOCAL TOOL</h2>
-        <p class="t-card__sub">BATTLE・模試の集計（このPCだけ）</p>
+        <h2 id="t-battle-title" class="t-card__title">MANAGEMENT TOOL</h2>
+        <p class="t-card__sub">BATTLE・模試の集計・掲示用PDF</p>
       </header>
       <div class="t-card__body sa">
-        <p class="sa-lead">学習状況CSV（TRAINING BATTLE）と共通テスト模試の結果CSV（RESULT CHECK・未提出者の確認）は、個人のデータを含むため、公開サイトでは扱いません。教員のPCの中だけで使う <b>ローカル教員ツール</b>（サイトのフォルダの <code>_teacher-local</code>）で読み込み・集計し、書き出した <code>js/battle-data.js</code>・<code>js/exam-results.js</code> を置き換えて公開し直します。掲示用PDF（A4横）・教員用の未提出者一覧（A4縦）も、ローカル教員ツールで作ります。</p>
+        <p class="sa-lead">学習状況CSV（TRAINING BATTLE）と共通テスト模試の結果CSV（集計・未提出者の確認）は、<b>教員用 管理ツール</b>で読み込み・集計します。CSVは<b>このブラウザの中（一時メモリ）だけ</b>で処理し、サーバー・外部へは送りません。TRAINING BATTLE は、書き出した <code>battle-data.js</code>（集計だけ）を GitHub にアップロードすると生徒の画面に反映されます。<b>共通テスト模試の結果はサイトに公開しません。</b>掲示用PDFにして各クラスに掲示し、集計は教員用の分析履歴ファイル（非公開）に残します。</p>
 
-        <!-- このPCのプレビューサーバーで開いているときだけ表示（teacher.js） -->
-        <div class="t-actions" data-local-only hidden>
-          <a class="t-action t-action--main" href="../_teacher-local/index.html">
-            <span class="t-action__tag">このPCだけ</span>
-            <span class="t-action__label">ローカル教員ツールを開く</span>
-            <span class="t-action__desc">BATTLE MANAGEMENT・EXAM MANAGEMENT（結果の集計・未提出者）・掲示用PDF</span>
+        <div class="t-actions">
+          <a class="t-action t-action--main" href="teacher-tool.html#t-battle">
+            <span class="t-action__tag">毎週水曜日</span>
+            <span class="t-action__label">BATTLE MANAGEMENT</span>
+            <span class="t-action__desc">AIドリルCSVの読み込み・クラス設定・自動集計・ランキングのプレビュー・前回からの変化・battle-data.js の書き出し・掲示用PDF</span>
+          </a>
+          <a class="t-action" href="teacher-tool.html#t-exam">
+            <span class="t-action__tag">模試のあと</span>
+            <span class="t-action__label">EXAM MANAGEMENT</span>
+            <span class="t-action__desc">模試CSVの読み込み・受験率・総合平均・大問別・前回差・初回差・未提出者一覧（4桁の番号・コピー・PDF）・分析履歴（教員用・非公開）の読み込みと保存</span>
+          </a>
+          <a class="t-action" href="teacher-tool.html#t-posting">
+            <span class="t-action__tag">掲示</span>
+            <span class="t-action__label">POSTING PDF</span>
+            <span class="t-action__desc">掲示用：TRAINING BATTLE／RESULT CHECK／LEVEL UP REPORT（A4横・集計だけ）　教員用：未提出者一覧</span>
           </a>
         </div>
-        <!-- 公開サイト・ファイルで開いているときの案内 -->
-        <p class="t-note" data-public-only>ローカル教員ツールは公開サイトにはありません。教員のPCで <code>tools/preview.bat</code> をダブルクリックしてプレビューを起動し、そこで開いた TEACHER MENU のこの欄から開いてください（アドレス：http://127.0.0.1:8000/_teacher-local/）。</p>
 
         <details class="t-howto" open>
           <summary>毎週水曜日：TRAINING BATTLE（AIドリル 学習量ランキング）の更新</summary>
           <ol>
-            <li>Life is Tech Lesson から、2年生の学習状況CSVをダウンロードします（サイトのフォルダの外に保存）。</li>
-            <li><code>tools/preview.bat</code> をダブルクリック → TEACHER MENU → 「ローカル教員ツールを開く」。</li>
-            <li><b>BATTLE MANAGEMENT</b> で CSV を読み込み、STEP の順に確認 → 「公開用ファイルを書き出す」（<code>battle-data.js</code>）。</li>
-            <li>サイトのフォルダの <code>js/battle-data.js</code> を書き出したファイルで置き換えて、サイトを公開し直します。</li>
+            <li>Life is Tech Lesson から、2年生の学習状況CSVをダウンロードします（GitHub・公開するフォルダには置かない）。</li>
+            <li>この TEACHER MENU の <b>BATTLE MANAGEMENT</b> を開き、CSV を読み込んで STEP の順に確認 → 「公開用ファイルを書き出す」（<code>battle-data.js</code>）。</li>
+            <li>STEP 05 の「GitHub の js フォルダを開く」→ <code>battle-data.js</code> をアップロード →「Commit changes」。1〜数分で生徒の画面に反映されます。</li>
             <li><b>POSTING PDF</b> で「PDF 01 TRAINING BATTLE」を選び、印刷（または PDFに保存）して掲示します。</li>
-            <li>終わったらツールのタブを閉じ、ダウンロードしたCSVは学校の決まりに従って削除・保管します。</li>
+            <li>終わったら「ログアウト」を押してタブを閉じ（読み込んだデータは消えます）、ダウンロードしたCSVは学校の決まりに従って削除・保管します。</li>
           </ol>
         </details>
         <details class="t-howto">
-          <summary>共通テスト模試のあと：RESULT CHECK（学習成果）と未提出者の確認</summary>
+          <summary>共通テスト模試のあと：集計・掲示用PDF（RESULT CHECK・LEVEL UP REPORT）と未提出者の確認</summary>
           <ol>
-            <li>上の SCHEDULE MANAGEMENT の <b>EXAM MASTER</b> で、その配信で受ける模試を選び、<code>schedule-data.js</code> を書き出して置き換えておきます（ローカル教員ツールでは、ここで選んだ模試が最初から選ばれます）。</li>
-            <li>Life is Tech Lesson から、クラスごとの結果CSVをダウンロードします（サイトのフォルダの外に保存）。</li>
-            <li>ローカル教員ツールの <b>EXAM MANAGEMENT</b> で配信を選び、CSV を読み込みます → 未提出者の確認（教員用一覧の印刷・Teams 連絡用のコピー・期限時点のスナップショット保存）。</li>
-            <li>「結果を登録」→「公開用ファイルを書き出す」（<code>exam-results.js</code>）→ <code>js/exam-results.js</code> を置き換えて公開し直します（ほかの回の結果は消えません）。</li>
-            <li><b>POSTING PDF</b> で「PDF 02 RESULT CHECK」（その回）・「PDF 03 LEVEL UP REPORT」（推移）を作って掲示します。</li>
+            <li>上の SCHEDULE MANAGEMENT の <b>EXAM MASTER</b> で、その配信で受ける模試を選び、<code>schedule-data.js</code> を書き出して GitHub で上書きしておきます（管理ツールでは、ここで選んだ模試が最初から選ばれます）。</li>
+            <li>Life is Tech Lesson から、クラスごとの結果CSVをダウンロードします（GitHub・公開するフォルダには置かない）。</li>
+            <li><b>EXAM MANAGEMENT</b> の STEP 01 で配信・模試・集計基準日時を選び、<b>前回までの分析履歴ファイル</b>（<code>80回生_共通テスト模試_分析履歴_….json</code>）を読み込みます（最初の模試は不要）。</li>
+            <li>STEP 02 で CSV を読み込み → STEP 03 で未提出者の確認（未提出者一覧のプレビュー・PDF保存／印刷・4桁番号のコピー・期限時点のスナップショット保存）。</li>
+            <li>STEP 04 で集計（受験率・総合平均・大問別・前回差・初回差）を確認し、「分析履歴に追加する」。</li>
+            <li><b>POSTING PDF</b> で「PDF 02 RESULT CHECK」（その回）・「PDF 03 LEVEL UP REPORT」（推移）を作って各クラスに掲示します（先生のコメントも入れられます）。</li>
+            <li>STEP 05 で<b>「分析履歴を保存」</b>し、ダウンロードした JSON を教員が管理する場所に保管します（GitHub・公開するフォルダには置かない）。GitHub の更新はありません。</li>
           </ol>
         </details>
-        <p class="t-note">※ _teacher-local は GitHub Pages に載せません（.gitignore で除外）。元のCSV・未提出者の一覧・教員用PDFは、サイトのフォルダに置かないでください。</p>
+        <p class="t-note">※ GitHub にアップロードするのは <code>battle-data.js</code>・<code>schedule-data.js</code>（集計・日程だけ）です。模試の結果・分析履歴ファイル・元のCSV・未提出者一覧（PDF・CSV・TXT）・スナップショットは、GitHub・公開するフォルダに置かないでください。<br>※ パスワードは誤操作を防ぐための簡易ロックで、本格的な認証ではありません。管理ツールのプログラムは公開されていますが、教員が読み込んだCSVや集計中のデータは、そのブラウザのタブの中にしかないので、ほかの人からは見えません。</p>
       </div>
     </section>
 

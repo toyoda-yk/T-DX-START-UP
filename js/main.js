@@ -241,6 +241,10 @@
       helpExample: (C.help || {}).example,
       siteUrl: site.url,
       homeName: site.homeName,
+      // 共通テスト模試の案内（模試の結果はサイトに公開せず、各クラスに掲示する）
+      examVolume: ((C.exam || {}).messages || {}).volume,
+      examResult: ((C.exam || {}).messages || {}).result,
+      examPosted: ((C.exam || {}).messages || {}).posted,
     };
     $$("[data-config]").forEach(function (el) {
       var v = values[el.getAttribute("data-config")];

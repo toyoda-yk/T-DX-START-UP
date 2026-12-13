@@ -129,8 +129,8 @@ window.SITE_CONFIG = {
       id: "battle",
       title: "BATTLE",
       sub: "みんなの取り組み",
-      desc: "AIドリルの学習量ランキングと、共通テスト模試の学習成果をチェック！",
-      href: "pages/battle.html",  // BATTLE の入口。TRAINING BATTLE（js/battle-data.js）と RESULT CHECK（js/exam-results.js）を選ぶ
+      desc: "AIドリルの学習量ランキング（クラス対抗）をチェック！",
+      href: "pages/training-battle.html",  // TRAINING BATTLE（AIドリル 学習量ランキング：js/battle-data.js）。模試の結果はサイトに公開しない（各クラスに掲示）
       status: "open",
       color: "green",
       icon: "",
@@ -238,7 +238,7 @@ window.SITE_CONFIG = {
    */
 
   /* ---------- TRAINING BATTLE（AIドリル 学習量ランキング：pages/training-battle.html） ----------
-   * ランキングの数字は js/battle-data.js（ローカル教員ツール _teacher-local の BATTLE MANAGEMENT で書き出す）にあります。
+   * ランキングの数字は js/battle-data.js（教員用 管理ツール pages/teacher-tool.html の BATTLE MANAGEMENT で書き出す）にあります。
    * fields      … 練習問題の6分野の名前。Life is Tech Lesson の CSV の「1.」〜「6.」の順番に対応します
    * metricLabel … 「問題数の定義」の初期値（教員メニューで変更できます）
    */
@@ -257,7 +257,7 @@ window.SITE_CONFIG = {
   /* ---------- 2年生のクラス（BATTLE・共通テスト模試の受験率・未提出者管理で共通の初期設定） ----------
    * grade … 学年（4けたの出席番号「学年1けた＋組1けた＋番号2けた」の先頭）
    * no    … 組の番号（1〜9）
-   * enrolled … 在籍人数。ローカル教員ツール（_teacher-local）の CLASS SETTINGS で変更できます
+   * enrolled … 在籍人数。教員用 管理ツール（pages/teacher-tool.html）の CLASS SETTINGS で変更できます
    * ※ ここに書くのはクラス全体の人数だけです（生徒の名前・番号は書きません）。
    */
   classes: [
@@ -268,12 +268,16 @@ window.SITE_CONFIG = {
     { name: "2年5組", grade: 2, no: 5, enrolled: 41 },
   ],
 
-  /* ---------- 共通テスト模試の結果（RESULT CHECK：pages/result-check.html） ----------
-   * 結果の数字は js/exam-results.js（ローカル教員ツールの EXAM MANAGEMENT で書き出す）にあります。
-   * minCount … 受験者がこの人数より少ないクラス・学年の平均点などは表示しません（個人の得点が分からないように）。
-   *            学校の公開方針に合わせて変更できます（5 より小さくしないことをおすすめします）。
+  /* ---------- 共通テスト模試の集計（教員用 管理ツールの EXAM MANAGEMENT・掲示用PDF） ----------
+   * ※ 模試の結果は、サイトには公開しません。掲示用PDF（RESULT CHECK・LEVEL UP REPORT）にして各クラスに掲示します。
+   *    集計は教員用の「分析履歴」ファイル（非公開。GitHub に置かない）に残します。
+   * cohort    … 分析履歴のファイル名の先頭（例：80回生_共通テスト模試_分析履歴_20270206.json）
+   * minCount  … 受験者がこの人数より少ないクラス・学年の平均点などは、掲示用PDFに出しません（個人の得点が分からないように）。
+   *             学校の方針に合わせて変更できます（5 より小さくしないことをおすすめします）。
+   * full・questions … 満点と大問の配点（CSVの見出しとちがうときは、管理ツールで注意を出します）
    */
   exam: {
+    cohort: "80回生",
     minCount: 5,
     full: 100,
     questions: [
@@ -283,9 +287,11 @@ window.SITE_CONFIG = {
       { label: "第4問", full: 25 },
     ],
     // 生徒用ページ・掲示用PDFに出すメッセージ（指導方針）
+    //   posted … 生徒用ページ（GUIDE・SCHEDULE・TRAINING BATTLE）の「模試の結果の掲示」の案内（data-config="examPosted"）
     messages: {
       volume: "AIドリルは学習量の指標。",
       result: "共通テスト模試は学習成果の指標。",
+      posted: "共通テスト模試は学習成果の指標です。模試の結果は各クラスに掲示します。自分の結果と比較し、今後の学習に活用してください！",
       next: "自分の学習成果を確認し、次の学習につなげよう！",
       advice: "模試は受けて終わりではありません。自分の弱点を確認して、次の学習につなげよう！",
     },

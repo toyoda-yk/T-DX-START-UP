@@ -13,7 +13,7 @@
  * 3. まちがいのチェック（日付の入れ忘れ・終わりの日が前になっている など）
  * 4. 書き出し・読み込み
  *    ・「公開用ファイルを書き出す」で schedule-data.js をダウンロード
- *      → サイトの js/schedule-data.js を置き換えて、公開し直すと生徒の画面に反映されます
+ *      → GitHub の js フォルダにアップロードして js/schedule-data.js を上書きすると、生徒の画面に反映されます
  *    ・バックアップ（JSON）の保存・読み込み（JSON.parse だけで読み、プログラムとしては実行しません）
  * ※ 静的なサイトなので、ここで変更しただけでは生徒の画面は変わりません。
  * ※ 日程と問題数だけを扱います。個人情報・機密情報は入力しないでください。外部には送信しません。
@@ -179,7 +179,7 @@
       el.className = "sa-status is-same";
     } else {
       text = "変更があります" + (hasDraft && savedAt ? "（下書きを保存：" + stamp(savedAt) + "）" : "") +
-        "。まだ生徒の画面には反映されていません。「公開用ファイルを書き出す」→ ファイルの置き換え → 公開し直す、で反映されます。";
+        "。まだ生徒の画面には反映されていません。「公開用ファイルを書き出す」→ GitHub の js/schedule-data.js を上書き、で反映されます。";
       if (basedOn && published.updated && basedOn !== published.updated) {
         text += " ※ この下書きは、いま公開中の日程（" + P.fmtDate(published.updated, "ymd") + " 更新）より前に作られたものです。公開中の内容から始めるときは「公開中の日程にもどす」を押してください。";
       }
@@ -736,11 +736,11 @@
 
   /* -----------------------------------------------------------
    * 3-2. EXAM MASTER（共通テスト模試の模試マスター・配信への割り当て）
-   *   ※ 結果の集計・未提出者の確認は、ローカル教員ツール（_teacher-local）の EXAM MANAGEMENT で行います
+   *   ※ 結果の集計・未提出者の確認は、教員用 管理ツール（pages/teacher-tool.html）の EXAM MANAGEMENT で行います
    *   ・配信＝種類が「共通テスト模試（Life is Tech）」の予定（配信日〜受験期限）。配信順序は配信日の順に自動で決まります
    *   ・どの配信でどの模試を受けるかは、教員がここで選びます（自動では決めません）
    *   ・このサイトの設定で、Life is Tech Lesson の模試が自動で配信されることはありません（配信は教員が Life is Tech Lesson で行います）
-   *   ・結果の登録状況は、公開中の js/exam-results.js（と、この端末にあるローカル教員ツールの下書き）から表示します
+   *   ・模試の結果はサイトに公開しません（集計は管理ツールの分析履歴ファイル・掲示用PDFだけ）。このページでは結果を扱いません
    * ----------------------------------------------------------- */
   var DEFAULT_EXAM_IDS = (P.DEFAULT_EXAMS || []).map(function (x) { return x.id; });
   function examList() { return Array.isArray(draft.exams) ? draft.exams : (draft.exams = []); }
@@ -758,29 +758,6 @@
     return dated.map(function (e, i) { return { no: i + 1, ev: e }; }).concat(rest.map(function (e) { return { no: 0, ev: e }; }));
   }
   function usedBy(examId) { return deliveryList().filter(function (d) { return d.ev.exam === examId; }); }
-  // 結果の登録状況（集計だけのデータ。個人のデータは使いません）
-  function publishedResults() {
-    var d = window.EXAM_RESULTS;
-    return d && Array.isArray(d.results) ? d.results : [];
-  }
-  function localDraftResults() {
-    try {
-      var raw = window.localStorage.getItem("tdx-startup-exam-draft");
-      var obj = raw ? JSON.parse(raw) : null;
-      return obj && Array.isArray(obj.results) ? obj.results : [];
-    } catch (e) { return []; }
-  }
-  function resultOf(list, id) { return list.filter(function (r) { return r && r.delivery === id; })[0] || null; }
-  function resultCell(ev) {
-    var pub = resultOf(publishedResults(), ev.id), loc = resultOf(localDraftResults(), ev.id);
-    var out = [];
-    if (pub) out.push('<span class="sa-tag sa-tag--ok">公開中</span>' + esc((pub.asOf || pub.date || "") + " 時点"));
-    if (loc && (!pub || JSON.stringify(loc) !== JSON.stringify(pub))) out.push('<span class="sa-tag sa-tag--draft">下書きあり</span>' + esc((loc.asOf || "") + " 時点（ローカル教員ツール・未公開）"));
-    if (!out.length) out.push('<span class="sa-tag">未登録</span>');
-    var r = pub || loc;
-    if (r && ev.exam && r.exam && r.exam !== ev.exam) out.push('<span class="sa-ev__warn">登録した結果の模試（' + esc(r.examName || r.exam) + "）と、ここで選んだ模試がちがいます</span>");
-    return out.join("<br>");
-  }
   function statusOf(ev) {
     if (!P.isISO(ev.start)) return "日付が未入力";
     var e = { start: ev.start, end: P.isISO(ev.end) && ev.end > ev.start ? ev.end : "" };
@@ -806,14 +783,12 @@
         "<td>" + esc(whenText(ev)) + '<br><button type="button" class="sa-errors__go" data-go="' + esc(ev.id) + '">日付・内容を変える</button></td>' +
         '<td><select data-exam-for="' + esc(ev.id) + '" aria-label="' + esc((d.no ? "第" + d.no + "回配信" : ev.title) + "で受ける模試") + '">' + examOptions(ev.exam) + "</select>" +
           (errs.length ? '<span class="sa-ev__warn">' + esc(errs.map(function (er) { return er.msg; }).join(" ")) + "</span>" : "") + "</td>" +
-        "<td>" + esc(statusOf(ev)) + "</td>" +
-        "<td>" + resultCell(ev) + "</td></tr>";
-    }).join("") : '<tr><td colspan="5">共通テスト模試（Life is Tech）の配信がありません。「＋ 配信を追加」で追加してください。</td></tr>';
+        "<td>" + esc(statusOf(ev)) + "</td></tr>";
+    }).join("") : '<tr><td colspan="4">共通テスト模試（Life is Tech）の配信がありません。「＋ 配信を追加」で追加してください。</td></tr>';
   }
   function masterRowHTML(x) {
     var used = usedBy(x.id);
-    var inResults = publishedResults().some(function (r) { return r && r.exam === x.id; });
-    var canDelete = !used.length && !inResults && DEFAULT_EXAM_IDS.indexOf(x.id) < 0;
+    var canDelete = !used.length && DEFAULT_EXAM_IDS.indexOf(x.id) < 0;
     var errs = errorsOf("exam:" + x.id);
     return '<tr data-xid="' + esc(x.id) + '"' + (errs.length ? ' class="is-warn"' : "") + ">" +
       '<td><input type="text" maxlength="60" data-x="name" value="' + esc(x.name) + '" aria-label="正式な名前" placeholder="例：2026年度 第1回 共通テスト模試"></td>' +
@@ -952,7 +927,7 @@
   function exportJS() {
     if (blockIfErrors()) return;
     download("schedule-data.js", P.toJS(exportData()), "text/javascript;charset=utf-8");
-    message("schedule-data.js を書き出しました。サイトのフォルダの js/schedule-data.js を、このファイルで置き換えてから、配付資料のPDFを作り直して公開し直してください。");
+    message("schedule-data.js を書き出しました。「GitHub の js フォルダを開く」ボタンから、このファイルをアップロードして上書きしてください（Commit changes）。日程が変わったときは、配付資料のPDFも作り直してください。");
   }
   function exportBackup() {
     download("schedule-data_backup_" + P.today() + ".json", P.toJSON(exportData()) + "\n", "application/json;charset=utf-8");

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja" class="pp-html">
+<head>
+  <meta charset="UTF-8">
+  <!-- 安全のための設定（CSP）：このページは、サイトの外へデータを送る通信ができません。スクリプトはこのサイトのファイルだけを動かします。 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>掲示用PDF｜教員用 管理ツール｜T-DX Lab｜情報Ⅰ START UP</title>
+  <!-- 検索エンジンに載せない（教員用のページ） -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#14298D">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+
+  <!-- フォント：Titan One（英字）／Mochiy Pop One（和文ポップ）／M PLUS Rounded 1c（本文）
+       ※ フォントの読み込みだけ外部（Google Fonts）を使います。集計・個人のデータは送りません。 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Mochiy+Pop+One&family=Titan+One&display=swap">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/teacher-print.css">
+  <script src="../js/teacher-boot.js"></script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/schedule-data.js" defer></script>
+  <script src="../js/plan.js" defer></script>
+  <script src="../js/battle-data.js" defer></script>
+  <script src="../js/battle.js" defer></script>
+  <script src="../js/exam-history.js" defer></script>
+  <script src="../js/teacher-print.js" defer></script>
+</head>
+<body class="pp-page">
+
+<!-- =============================================================
+     掲示用PDF（A4横・1枚・A3に拡大してもOK）… 教員用 管理ツール（teacher-tool.html）の「POSTING PDF」から開きます
+     ・teacher-print.html?doc=training|result|levelup&mode=color|mono(&source=draft|published)(&delivery=配信のid)(&qmode=grade|class)
+       PDF 01 TRAINING BATTLE（AIドリル 学習量ランキング・毎週水曜日の掲示）
+       PDF 02 RESULT CHECK（共通テスト模試 学習成果・1回分）
+       PDF 03 LEVEL UP REPORT（共通テスト模試の結果の推移）
+     ・のせるのは、クラスごと・学年全体の集計だけです（個人の名前・番号・得点・提出状況はのせません）。
+       模試（PDF 02・03）の数字は、このページを開いた管理ツールのタブから直接受け取ります（URL・この端末には残しません）。
+       受け取るのは、少人数・差からの逆算の非表示（js/exam-history.js の forPosting）をすませた集計だけです。
+     ・印刷：Chrome / Edge で「印刷」→ A4・横・倍率100%・余白なし（既定）・背景のグラフィックON → 「PDFに保存」
+     ・動作確認用に、アドレスの最後に #data=（集計だけのテスト用データ）を付けて開くことができます。
+       このときは用紙に「SAMPLE（テスト用データ）」と大きく表示されます（掲示に使わないでください）。
+     ============================================================= -->
+
+<div class="pp-toolbar no-print">
+  <p class="pp-toolbar__title"><span data-pp-title>掲示用PDF</span><small>A4横・1枚</small></p>
+  <a class="pp-tool" href="teacher-tool.html#t-posting" data-pp-back>管理ツールにもどる</a>
+  <a class="pp-tool" href="#" data-pp-mode>白黒にする</a>
+  <button class="pp-tool pp-tool--print" type="button" data-pp-print>印刷する／PDFに保存</button>
+  <p class="pp-toolbar__src" data-pp-src></p>
+  <p class="pp-toolbar__tips">印刷画面で <b>用紙サイズ：A4</b>、<b>レイアウト（向き）：横</b>、<b>倍率：100%（既定）</b>、<b>余白：なし</b>、<b>背景のグラフィック：ON</b>。PDFにするときはプリンターで <b>「PDFに保存」</b> を選びます。</p>
+  <p class="pp-fit-warn" data-pp-warn hidden></p>
+</div>
+
+<div class="pp-wrap">
+  <article class="pp-sheet" data-pp-sheet>
+    <p class="pp-empty">掲示用PDFを作っています…（表示されないときは、管理ツールの POSTING PDF から開き直してください）</p>
+  </article>
+</div>
+
+</body>
+</html>

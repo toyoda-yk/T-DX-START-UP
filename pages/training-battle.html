@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
   <title>TRAINING BATTLE AIドリル 学習量ランキング｜T-DX Lab｜情報Ⅰ START UP</title>
   <meta name="description" content="2年生のクラス対抗 TRAINING BATTLE。AIドリルの1人平均取組問題数・参加率・総取組問題数・6分野別のランキングと、学年全体の取り組み状況。毎週水曜日に更新（予定）。">
   <meta name="theme-color" content="#EE3445">
@@ -33,10 +34,11 @@
 <body class="pg-page" data-page="battle">
 
 <!-- =============================================================
-     TRAINING BATTLE（AIドリル 学習量ランキング：2年生のクラス対抗）… BATTLE の入口（battle.html）の下のページ
+     TRAINING BATTLE（AIドリル 学習量ランキング：2年生のクラス対抗）… トップの BATTLE から直接開くページ
      ・ランキングの数字は js/battle-data.js から js/battle.js が表示します（このページに数字は書きません）。
      ・データがまだないとき（current が null）は、下の「BATTLE START!!」がそのまま表示されます。
-     ・データの更新はローカル教員ツール（_teacher-local）の BATTLE MANAGEMENT で行います（公開用ファイルを書き出して置き換え）。
+     ・データの更新は教員用 管理ツール（pages/teacher-tool.html）の BATTLE MANAGEMENT で行います（公開用ファイルを書き出して GitHub で置き換え）。
+     ・共通テスト模試の結果は、サイトには公開しません（掲示用PDFにして各クラスに掲示）。このページには案内だけをのせます。
      ・ランキング公開日（毎週水曜日）は js/schedule-data.js の定期イベント。「予定」として案内するだけです。
      ・個人の名前・番号・成績はのせません。3年生用サイトの BATTLE には、一切変更を加えていません。
      ============================================================= -->
@@ -95,8 +97,8 @@
 </div>
 
 <!-- パンくずリスト（TOP ▶ このページ） -->
-<nav class="crumb" aria-label="現在の位置" data-render="crumb" data-subpage="TRAINING BATTLE" data-subpage-sub="AIドリル 学習量ランキング">
-  <ol class="crumb__list"><li class="crumb__item"><a class="crumb__top" href="../index.html">TOP</a></li><li class="crumb__item"><a class="crumb__top" href="battle.html">BATTLE</a></li><li class="crumb__item"><span class="crumb__here" aria-current="page"><b>TRAINING BATTLE</b></span></li></ol>
+<nav class="crumb" aria-label="現在の位置" data-render="crumb">
+  <ol class="crumb__list"><li class="crumb__item"><a class="crumb__top" href="../index.html">TOP</a></li><li class="crumb__item"><span class="crumb__here" aria-current="page"><b>BATTLE</b></span></li></ol>
 </nav>
 
 <main id="top">
@@ -162,12 +164,12 @@
 
       <h2 class="pg-h pg-h--sub"><span class="pg-h__en">NOW!</span>今できること</h2>
       <div class="pg-links">
-        <a class="pg-link c-cyan reveal" href="result-check.html">
-          <span class="pg-link__icon" data-icon="check"></span>
+        <a class="pg-link reveal" data-menu="guide" href="guide.html">
+          <span class="pg-link__icon" data-menu-icon></span>
           <span class="pg-link__body">
-            <span class="pg-link__title">RESULT CHECK</span>
-            <span class="pg-link__sub">共通テスト模試 学習成果</span>
-            <span class="pg-link__text">模試の<b>受験状況・平均点</b>を確認して、次の学習につなげよう！</span>
+            <span class="pg-link__title" data-menu-title>START UP GUIDE</span>
+            <span class="pg-link__sub" data-menu-sub>学習の進め方</span>
+            <span class="pg-link__text"><b>学習の進め方</b>と、3月までの方針をチェック！</span>
           </span>
         </a>
         <a class="pg-link reveal" data-menu="study" href="study.html">
@@ -187,6 +189,15 @@
           </span>
         </a>
       </div>
+
+      <!-- 共通テスト模試の結果の案内（文言は js/config.js の exam.messages） -->
+      <aside class="exam-note" aria-label="共通テスト模試の結果について">
+        <p class="exam-note__tag">EXAM<small>共通テスト模試</small></p>
+        <div class="exam-note__body">
+          <p class="exam-note__keys"><span class="c-yellow" data-config="examVolume">AIドリルは学習量の指標。</span><span class="c-cyan" data-config="examResult">共通テスト模試は学習成果の指標。</span></p>
+          <p class="exam-note__text" data-config="examPosted">共通テスト模試は学習成果の指標です。模試の結果は各クラスに掲示します。自分の結果と比較し、今後の学習に活用してください！</p>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -207,6 +218,7 @@
           <div><dt>ランキング公開日</dt><dd>毎週水曜日に、最新のランキングを公開・クラスに掲示する予定です（予定の日は SCHEDULE で確認できます）。実際に更新した日は「最終更新」に表示します。</dd></div>
           <div data-bt-when hidden><dt>問題数</dt><dd data-bt-define></dd></div>
           <div data-bt-when hidden><dt>集計対象期間</dt><dd data-bt-period></dd></div>
+          <div><dt>共通テスト模試<small>学習成果</small></dt><dd>このページのランキングは AIドリルの学習量だけです。共通テスト模試の結果はこのサイトにはのせず、各クラスに掲示します。</dd></div>
         </dl>
         <p class="bt-rules__privacy">このページには、個人の名前・番号・成績はのせていません（クラスごとの集計だけです）。</p>
       </div>
