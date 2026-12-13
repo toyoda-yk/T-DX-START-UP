@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TRAINING BATTLE AIドリル 学習量ランキング｜T-DX Lab｜情報Ⅰ START UP</title>
+  <meta name="description" content="2年生のクラス対抗 TRAINING BATTLE。AIドリルの1人平均取組問題数・参加率・総取組問題数・6分野別のランキングと、学年全体の取り組み状況。毎週水曜日に更新（予定）。">
+  <meta name="theme-color" content="#EE3445">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="情報Ⅰ START UP">
+  <meta name="application-name" content="情報Ⅰ START UP">
+
+  <!-- フォント：Titan One（英字）／Mochiy Pop One（和文ポップ）／M PLUS Rounded 1c（本文） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Mochiy+Pop+One&family=Titan+One&display=swap">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/battle.css">
+  <script>document.documentElement.classList.add('js'); window.SITE_BASE = '../';</script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/schedule-data.js" defer></script>
+  <script src="../js/plan.js" defer></script>
+  <script src="../js/battle-data.js" defer></script>
+  <script src="../js/battle.js" defer></script>
+  <script src="../js/main.js" defer></script>
+
+</head>
+<body class="pg-page" data-page="battle">
+
+<!-- =============================================================
+     TRAINING BATTLE（AIドリル 学習量ランキング：2年生のクラス対抗）… BATTLE の入口（battle.html）の下のページ
+     ・ランキングの数字は js/battle-data.js から js/battle.js が表示します（このページに数字は書きません）。
+     ・データがまだないとき（current が null）は、下の「BATTLE START!!」がそのまま表示されます。
+     ・データの更新はローカル教員ツール（_teacher-local）の BATTLE MANAGEMENT で行います（公開用ファイルを書き出して置き換え）。
+     ・ランキング公開日（毎週水曜日）は js/schedule-data.js の定期イベント。「予定」として案内するだけです。
+     ・個人の名前・番号・成績はのせません。3年生用サイトの BATTLE には、一切変更を加えていません。
+     ============================================================= -->
+
+<!-- 飾りパーツ（トップページと同じSVGスプライトの一部） -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sym-sparkle" viewBox="0 0 100 100">
+      <path d="M50 4C54 36 64 46 96 50C64 54 54 64 50 96C46 64 36 54 4 50C36 46 46 36 50 4Z"
+            style="fill:var(--deco-fill,#C9D6FF)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sym-star" viewBox="0 0 100 100">
+      <path d="M50 6L61 37L95 38L68 58L78 92L50 72L22 92L32 58L5 38L39 37Z"
+            style="fill:var(--deco-fill,#FFE53B)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sym-note" viewBox="0 0 100 100">
+      <path d="M57 72V16Q57 9 64 11Q88 19 90 44Q80 31 68 31V72Z"
+            style="fill:var(--deco-fill,#2F95F2)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="40" cy="72" r="22" style="fill:var(--deco-fill,#2F95F2)" stroke="#14298D" stroke-width="6"/>
+      <circle cx="40" cy="72" r="11" fill="#fff" stroke="#14298D" stroke-width="5"/>
+    </symbol>
+    <symbol id="sym-ring" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="34" fill="none" stroke="#14298D" stroke-width="20"/>
+      <circle cx="50" cy="50" r="34" fill="none" style="stroke:var(--deco-fill,#FF86A8)" stroke-width="10"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#battle">本文へスキップ</a>
+
+<!-- =============================================================
+     ヘッダー（共通）
+     ============================================================= -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="header-logo" href="../index.html" aria-label="T-DX Lab 情報Ⅰ START UP（トップページへ）">
+      <span class="header-logo__lab">T-DX Lab</span>
+      <span class="header-logo__name">情報Ⅰ <b>START UP</b></span>
+    </a>
+    <nav class="gnav" aria-label="メインメニュー">
+      <ul class="gnav__list" data-render="gnav"></ul>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-overlay">
+      <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menu-btn__label">MENU</span>
+    </button>
+  </div>
+</header>
+
+<!-- INFOバー（お知らせは js/config.js の news で変更） -->
+<div class="ticker" role="region" aria-label="お知らせ">
+  <p class="ticker__label">INFO</p>
+  <div class="ticker__viewport">
+    <div class="ticker__track" data-render="ticker"></div>
+  </div>
+</div>
+
+<!-- パンくずリスト（TOP ▶ このページ） -->
+<nav class="crumb" aria-label="現在の位置" data-render="crumb" data-subpage="TRAINING BATTLE" data-subpage-sub="AIドリル 学習量ランキング">
+  <ol class="crumb__list"><li class="crumb__item"><a class="crumb__top" href="../index.html">TOP</a></li><li class="crumb__item"><a class="crumb__top" href="battle.html">BATTLE</a></li><li class="crumb__item"><span class="crumb__here" aria-current="page"><b>TRAINING BATTLE</b></span></li></ol>
+</nav>
+
+<main id="top">
+
+  <!-- ===========================================================
+       見出し
+       =========================================================== -->
+  <section class="section pg-hero pg-hero--battle" aria-labelledby="pg-title">
+    <div class="section__deco" aria-hidden="true">
+      <svg class="deco deco--twinkle" style="--x:5%;--y:16%;--size:44px;--deco-fill:#FFE53B;--delay:-.8s"><use href="#sym-sparkle"/></svg>
+      <svg class="deco deco--float" style="--x:91%;--y:12%;--size:50px;--deco-fill:#2F95F2;--delay:-1.6s"><use href="#sym-note"/></svg>
+      <svg class="deco deco--spin" style="--x:89%;--y:76%;--size:36px;--deco-fill:#FF86A8;--delay:-2s"><use href="#sym-star"/></svg>
+      <svg class="deco deco--float" style="--x:6%;--y:78%;--size:36px;--deco-fill:#FFE53B;--delay:-.4s"><use href="#sym-ring"/></svg>
+    </div>
+    <div class="section__inner">
+      <header class="sec-head">
+        <p class="sec-head__tag sec-head__tag--green">TRAINING BATTLE</p>
+        <h1 id="pg-title" class="sec-head__title"><span class="pop-text pop-text--yellow">CLASS <br class="br-sp">BATTLE!!</span></h1>
+        <p class="sec-head__plate">AIドリル 学習量ランキング</p>
+      </header>
+      <p class="pg-lead">2年生のクラス対抗！ AIドリルの学習量（取り組んだ問題数）で、学年全体の取り組み状況とクラスのランキングを発表します。</p>
+      <p class="bt-updated" data-bt-when hidden><span>最終更新</span><b data-bt-updated></b></p>
+      <p class="bt-updated bt-updated--weekly" hidden><span>ランキング公開日</span><b data-bt-weekly></b></p>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       ランキング（js/battle.js がここに表示します）
+       データがまだないときは、下の「BATTLE START!!」のまま（架空の数字は出しません）
+       =========================================================== -->
+  <div id="battle" data-bt-root>
+    <section class="section bt-sec bt-sec--start" aria-labelledby="bt-start-title">
+      <div class="section__inner">
+        <div class="bt-start reveal">
+          <p class="bt-start__ready" aria-hidden="true">READY?</p>
+          <span class="bt-start__icon" data-icon="battle"></span>
+          <h2 id="bt-start-title" class="bt-start__title"><span class="pop-text pop-text--yellow">BATTLE START!!</span></h2>
+          <p class="bt-start__lead">みんなの取り組み状況を、これから発表します！</p>
+          <p class="bt-start__go">まずは<b>初回診断テスト</b>から<br class="br-sp">スタートしよう！</p>
+          <ul class="bt-start__list" aria-label="発表するランキング">
+            <li class="c-yellow"><b>MAIN BATTLE</b><span>1人平均の問題数</span></li>
+            <li class="c-cyan"><b>TEAM POWER</b><span>参加率</span></li>
+            <li class="c-red"><b>TOTAL POWER</b><span>取り組んだ問題数</span></li>
+            <li class="c-green"><b>FIELD BATTLE</b><span>6分野別</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===========================================================
+       WINTER MISSION（日程・問題数は js/schedule-data.js から）
+       =========================================================== -->
+  <section id="mission" class="section bt-sec bt-sec--mission" aria-labelledby="bt-mission-title">
+    <div class="section__inner">
+      <div class="bt-mission reveal">
+        <p class="bt-mission__tag">WINTER MISSION</p>
+        <h2 id="bt-mission-title" class="bt-mission__title">AIドリル 練習問題<br class="br-sp"> 全<b data-tpl="{num:drillTotal}">897</b>問に挑戦！</h2>
+        <p class="bt-mission__when">目標期限：<b data-tpl="{drill:jmdw}">1月6日（水）</b></p>
+        <p class="bt-mission__text">練習問題に取り組むほど、クラスの<b>MAIN BATTLE（1人平均）</b>も<b>TEAM POWER（参加率）</b>も上がる！ 今日の1問からスタートしよう。</p>
+        <p class="bt-mission__note">※ BATTLE の問題数は、取り組んだ問題数の合計です。897問の課題をどこまで終えたか（達成状況）とは別の数字です。自分の進み具合は、AIドリルの画面で確認しよう。</p>
+      </div>
+
+      <h2 class="pg-h pg-h--sub"><span class="pg-h__en">NOW!</span>今できること</h2>
+      <div class="pg-links">
+        <a class="pg-link c-cyan reveal" href="result-check.html">
+          <span class="pg-link__icon" data-icon="check"></span>
+          <span class="pg-link__body">
+            <span class="pg-link__title">RESULT CHECK</span>
+            <span class="pg-link__sub">共通テスト模試 学習成果</span>
+            <span class="pg-link__text">模試の<b>受験状況・平均点</b>を確認して、次の学習につなげよう！</span>
+          </span>
+        </a>
+        <a class="pg-link reveal" data-menu="study" href="study.html">
+          <span class="pg-link__icon" data-menu-icon></span>
+          <span class="pg-link__body">
+            <span class="pg-link__title" data-menu-title>LET'S STUDY!</span>
+            <span class="pg-link__sub" data-menu-sub>学習スタート</span>
+            <span class="pg-link__text">AIドリルにログインして、<b>練習問題</b>に取り組もう！</span>
+          </span>
+        </a>
+        <a class="pg-link reveal" data-menu="schedule" href="schedule.html#pace">
+          <span class="pg-link__icon" data-menu-icon></span>
+          <span class="pg-link__body">
+            <span class="pg-link__title" data-menu-title>SCHEDULE</span>
+            <span class="pg-link__sub" data-menu-sub>学習カレンダー</span>
+            <span class="pg-link__text">期限までに<b>1日に解く問題数</b>を計算しよう！</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       ランキングのきまり
+       =========================================================== -->
+  <section id="rules" class="section bt-sec bt-sec--rules" aria-labelledby="bt-rules-title">
+    <div class="section__inner">
+      <div class="bt-rules">
+        <h2 id="bt-rules-title" class="bt-rules__title">ランキングのきまり</h2>
+        <dl class="bt-rules__list">
+          <div><dt>MAIN BATTLE<small>1人平均取組問題数</small></dt><dd>クラスの練習問題数の合計 ÷ 在籍人数</dd></div>
+          <div><dt>TEAM POWER<small>参加率</small></dt><dd>練習問題を1問以上解いた人数 ÷ 在籍人数 × 100</dd></div>
+          <div><dt>TOTAL POWER<small>総取組問題数</small></dt><dd>クラス全員の練習問題数の合計</dd></div>
+          <div><dt>FIELD BATTLE<small>6分野別</small></dt><dd>分野ごとの問題数 ÷ 在籍人数</dd></div>
+          <div><dt>同じ数値のとき</dt><dd>表示している数値（小数第1位まで）が同じなら、同じ順位です。次の順位は人数分とばします（例：1位・1位・3位）。</dd></div>
+          <div><dt>前回からの変化</dt><dd>集計のしかた（問題数の決め方・集計を始めた日）が同じ前回の集計があるときだけ表示します。</dd></div>
+          <div><dt>ランキング公開日</dt><dd>毎週水曜日に、最新のランキングを公開・クラスに掲示する予定です（予定の日は SCHEDULE で確認できます）。実際に更新した日は「最終更新」に表示します。</dd></div>
+          <div data-bt-when hidden><dt>問題数</dt><dd data-bt-define></dd></div>
+          <div data-bt-when hidden><dt>集計対象期間</dt><dd data-bt-period></dd></div>
+        </dl>
+        <p class="bt-rules__privacy">このページには、個人の名前・番号・成績はのせていません（クラスごとの集計だけです）。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =============================================================
+     フッター（共通）
+     ============================================================= -->
+<footer class="site-footer">
+  <div class="site-footer__stripe" aria-hidden="true"></div>
+  <div class="site-footer__inner">
+    <nav class="fnav" aria-label="サイトのメニュー"><ul class="fnav__list" data-render="footnav"></ul></nav>
+    <p class="footer-logo">
+      <span class="footer-logo__lab">T-DX Lab</span>
+      <span class="footer-logo__name">情報Ⅰ <b>START UP</b></span>
+    </p>
+    <p class="site-footer__sub" data-config="subtitle">高校2年生から始める情報Ⅰ受験対策</p>
+    <p class="site-footer__note">Life is Tech Lesson は ライフイズテック株式会社 のサービスです。</p>
+    <p class="site-footer__copy">&copy; <span data-config="copyrightYear">2026</span> <span data-config="owner">T-DX Lab</span></p>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" aria-label="ページの先頭へ戻る"><span aria-hidden="true">PAGE<br>TOP</span></a>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<!-- スマホ・iPad縦向き用メニュー -->
+<div id="menu-overlay" class="menu-overlay" role="dialog" aria-modal="true" aria-label="メニュー" hidden>
+  <div class="menu-overlay__panel">
+    <p class="menu-overlay__title"><span class="pop-text pop-text--yellow">MENU</span></p>
+    <ul class="menu-overlay__list" data-render="overlay"></ul>
+    <button class="menu-overlay__close" type="button">とじる <span aria-hidden="true">✕</span></button>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>T-DX Lab｜情報Ⅰ START UP</title>
+  <meta name="description" content="高校2年生から始める情報Ⅰ受験対策。Life is Tech Lessonを活用した学習ポータルサイトです。">
+  <meta name="theme-color" content="#EE3445">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="情報Ⅰ START UP">
+  <meta name="application-name" content="情報Ⅰ START UP">
+
+  <!-- フォント：Titan One（英字ロゴ）／Mochiy Pop One（和文ポップ）／M PLUS Rounded 1c（本文） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Mochiy+Pop+One&family=Titan+One&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    // 以前のページ内リンク（index.html#guide など）で開かれたときは、移動先のページへ（PHASE 4.1 でページを分けました）
+    (function () {
+      var moved = { "#guide": "pages/guide.html", "#study": "pages/study.html", "#help": "pages/help.html" };
+      var to = moved[location.hash];
+      if (to) location.replace(to + location.search);
+    })();
+  </script>
+  <script src="js/config.js" defer></script>
+  <script src="js/schedule-data.js" defer></script>
+  <script src="js/plan.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="top">
+
+<!-- =============================================================
+     トップページ（学習ポータルの入口）
+     ・のせるもの：タイトルロゴ・キャッチコピー・お知らせ（INFO）・メニューカード6種類・フッター（教員メニューの入口）
+     ・くわしい内容は、それぞれのページへ（pages/guide.html・study.html・help.html・battle.html・schedule.html・presentation.html）
+     ・メニューの名前・説明・リンク先は js/config.js の menu で変更します
+     ============================================================= -->
+
+<!-- =============================================================
+     共通の飾りパーツ（SVGスプライト）
+     ============================================================= -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- キラキラ（4点星） -->
+    <symbol id="sym-sparkle" viewBox="0 0 100 100">
+      <path d="M50 4C54 36 64 46 96 50C64 54 54 64 50 96C46 64 36 54 4 50C36 46 46 36 50 4Z"
+            style="fill:var(--deco-fill,#C9D6FF)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 星 -->
+    <symbol id="sym-star" viewBox="0 0 100 100">
+      <path d="M50 6L61 37L95 38L68 58L78 92L50 72L22 92L32 58L5 38L39 37Z"
+            style="fill:var(--deco-fill,#FFE53B)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 音符（二重丸の玉） -->
+    <symbol id="sym-note" viewBox="0 0 100 100">
+      <path d="M57 72V16Q57 9 64 11Q88 19 90 44Q80 31 68 31V72Z"
+            style="fill:var(--deco-fill,#2F95F2)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="40" cy="72" r="22" style="fill:var(--deco-fill,#2F95F2)" stroke="#14298D" stroke-width="6"/>
+      <circle cx="40" cy="72" r="11" fill="#fff" stroke="#14298D" stroke-width="5"/>
+    </symbol>
+    <!-- リング -->
+    <symbol id="sym-ring" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="34" fill="none" stroke="#14298D" stroke-width="20"/>
+      <circle cx="50" cy="50" r="34" fill="none" style="stroke:var(--deco-fill,#FF86A8)" stroke-width="10"/>
+    </symbol>
+    <!-- くり返し矢印 -->
+    <symbol id="sym-loop" viewBox="0 0 100 100">
+      <path d="M78 54A29 29 0 1 1 66 26" fill="none" stroke="#14298D" stroke-width="16" stroke-linecap="round"/>
+      <path d="M78 54A29 29 0 1 1 66 26" fill="none" style="stroke:var(--deco-fill,#FFE53B)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M56 10L84 22L62 42Z" style="fill:var(--deco-fill,#FFE53B)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#menu">メニューへスキップ</a>
+
+<!-- =============================================================
+     ヘッダー（赤帯＋音符柄）
+     ============================================================= -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="header-logo" href="#top" aria-label="T-DX Lab 情報Ⅰ START UP（ページの先頭へ）">
+      <span class="header-logo__lab">T-DX Lab</span>
+      <span class="header-logo__name">情報Ⅰ <b>START UP</b></span>
+    </a>
+
+    <nav class="gnav" aria-label="メインメニュー">
+      <ul class="gnav__list" data-render="gnav"></ul>
+    </nav>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-overlay">
+      <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menu-btn__label">MENU</span>
+    </button>
+  </div>
+</header>
+
+<!-- INFOバー（お知らせは js/config.js の news で変更） -->
+<div class="ticker" role="region" aria-label="お知らせ">
+  <p class="ticker__label">INFO</p>
+  <div class="ticker__viewport">
+    <div class="ticker__track" data-render="ticker"></div>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- ===========================================================
+       ヒーロー（タイトルロゴ）
+       =========================================================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__burst"></div>
+      <div class="hero__tape hero__tape--tl"></div>
+      <div class="hero__tape hero__tape--br"></div>
+
+      <svg class="deco deco--twinkle" style="--x:7%;--y:16%;--size:46px;--deco-fill:#C9D6FF;--delay:-0.4s"><use href="#sym-sparkle"/></svg>
+      <svg class="deco deco--twinkle" style="--x:88%;--y:12%;--size:56px;--deco-fill:#BDEFFC;--delay:-1.2s"><use href="#sym-sparkle"/></svg>
+      <svg class="deco deco--twinkle" style="--x:16%;--y:58%;--size:30px;--deco-fill:#FFE53B;--delay:-2s"><use href="#sym-sparkle"/></svg>
+      <svg class="deco deco--twinkle" style="--x:80%;--y:62%;--size:34px;--deco-fill:#FFB59A;--delay:-0.8s"><use href="#sym-sparkle"/></svg>
+      <svg class="deco deco--float" style="--x:4%;--y:40%;--size:62px;--deco-fill:#2F95F2;--delay:-1s"><use href="#sym-note"/></svg>
+      <svg class="deco deco--float" style="--x:91%;--y:36%;--size:58px;--deco-fill:#4CCF6A;--delay:-2.2s"><use href="#sym-note"/></svg>
+      <svg class="deco deco--spin" style="--x:9%;--y:27%;--size:40px;--deco-fill:#FFE53B;--delay:-3s"><use href="#sym-star"/></svg>
+      <svg class="deco deco--spin" style="--x:87%;--y:24%;--size:32px;--deco-fill:#FF86A8;--delay:-1.4s"><use href="#sym-star"/></svg>
+      <svg class="deco deco--float" style="--x:12%;--y:80%;--size:40px;--deco-fill:#FF86A8;--delay:-0.6s"><use href="#sym-ring"/></svg>
+      <svg class="deco deco--float" style="--x:84%;--y:84%;--size:34px;--deco-fill:#5ED6F5;--delay:-1.8s"><use href="#sym-ring"/></svg>
+    </div>
+
+    <div class="hero__inner">
+      <p class="hero__catch">
+        <span class="hero__catch-line hero__catch-line--1"><span class="pop-text pop-text--navy">ドリルで見つけて、レッスンで克服！</span></span>
+        <span class="hero__catch-line hero__catch-line--2"><span class="pop-text pop-text--yellow">冬休みから 情報Ⅰ攻略スタート!!</span></span>
+      </p>
+
+      <!-- タイトルロゴ（仮）：js/config.js の images.titleLogo に画像パスを書くと差し替わります -->
+      <h1 id="hero-title" class="hero__logo" data-asset="titleLogo" data-alt="T-DX Lab｜情報Ⅰ START UP">
+        <span class="visually-hidden">T-DX Lab｜情報Ⅰ START UP</span>
+        <svg class="title-logo" viewBox="0 8 1000 532" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="lg-yellow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFF7A8"/>
+              <stop offset="0.36" stop-color="#FFE53B"/>
+              <stop offset="0.72" stop-color="#FFC229"/>
+              <stop offset="1" stop-color="#FF9A1F"/>
+            </linearGradient>
+            <!-- 虹色の波しま（START UP!! 用） -->
+            <pattern id="pt-rainbow" patternUnits="userSpaceOnUse" x="0" y="0" width="240" height="640">
+              <rect width="240" height="640" fill="#2F95F2"/>
+              <path d="M0 0V448Q60 436 120 448T240 448V0Z" fill="#4CCF6A"/>
+              <path d="M0 0V420Q60 408 120 420T240 420V0Z" fill="#FFE53B"/>
+              <path d="M0 0V394Q60 382 120 394T240 394V0Z" fill="#FF86A8"/>
+            </pattern>
+
+            <!-- 1段目：情報Ⅰ（A案）… 字間を広げ、傾きを弱めて、少し大きく -->
+            <g id="w-joho-a" font-family="'Mochiy Pop One','Hiragino Maru Gothic ProN','M PLUS Rounded 1c',sans-serif" font-size="206" text-anchor="middle">
+              <text x="319" y="318" transform="rotate(-3 319 232)">情</text>
+              <text x="537" y="320" transform="rotate(2 537 232)">報</text>
+              <path transform="translate(-12 0) rotate(-2 729 237)" d="M685 148H773Q785 148 785 160V172Q785 184 773 184H756V290H773Q785 290 785 302V314Q785 326 773 326H685Q673 326 673 314V302Q673 290 685 290H702V184H685Q673 184 673 172V160Q673 148 685 148Z"/>
+            </g>
+
+            <!-- 1段目：情報Ⅰ（B案）のブロック -->
+            <rect id="tile-face" x="-98" y="-98" width="196" height="196" rx="44"/>
+            <rect id="tile-body" x="-98" y="-98" width="196" height="206" rx="44"/>
+
+            <!-- 2段目：START UP!! -->
+            <g id="w-startup" font-family="'Titan One','Arial Rounded MT Bold','M PLUS Rounded 1c',sans-serif" font-size="138" text-anchor="middle">
+              <text x="168" y="472" transform="rotate(-8 168 422)">S</text>
+              <text x="252" y="460" transform="rotate(4 252 410)">T</text>
+              <text x="342" y="470" transform="rotate(-4 342 420)">A</text>
+              <text x="439" y="458" transform="rotate(6 439 408)">R</text>
+              <text x="527" y="468" transform="rotate(-3 527 418)">T</text>
+              <text x="646" y="458" transform="rotate(-6 646 408)">U</text>
+              <text x="740" y="468" transform="rotate(5 740 418)">P</text>
+              <text x="809" y="452" transform="rotate(10 809 402)">!</text>
+              <text x="852" y="446" transform="rotate(14 852 396)">!</text>
+            </g>
+          </defs>
+
+          <!-- 飾り（ロゴの後ろ） -->
+          <use href="#sym-note" x="20" y="360" width="104" height="104" style="--deco-fill:#2F95F2"/>
+          <use href="#sym-note" x="884" y="250" width="96" height="96" style="--deco-fill:#4CCF6A"/>
+
+          <!-- 情報Ⅰ A案：今のロゴがベース（影 → サーモンフチ → 白フチ → 濃紺フチ → 黄色グラデ）
+               フチを細く（濃紺17→11・白36→26・外34）、影を弱く（ずれ 9,12 → 5,7） -->
+          <g class="title-logo__joho title-logo__joho--a">
+            <use href="#w-joho-a" transform="translate(5 7)" fill="#5ED6F5" stroke="#5ED6F5" stroke-width="34" stroke-linejoin="round"/>
+            <use href="#w-joho-a" fill="#FFB59A" stroke="#FFB59A" stroke-width="34" stroke-linejoin="round"/>
+            <use href="#w-joho-a" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="26" stroke-linejoin="round"/>
+            <use href="#w-joho-a" fill="#14298D" stroke="#14298D" stroke-width="11" stroke-linejoin="round"/>
+            <use href="#w-joho-a" fill="url(#lg-yellow)"/>
+          </g>
+
+          <!-- 情報Ⅰ B案：1文字ずつ色ブロックに乗せる（文字は細めの丸ゴシック＋細い濃紺フチ）
+               images.titleLogoJoho を設定すると、ブロックの代わりに画像（x170〜830, y106〜370）が入ります -->
+          <g class="title-logo__joho title-logo__joho--b">
+            <g class="title-logo__tiles">
+              <g transform="translate(294 230) rotate(-6)">
+                <use href="#tile-body" transform="translate(5 7)" fill="#5ED6F5" stroke="#5ED6F5" stroke-width="30" stroke-linejoin="round"/>
+                <use href="#tile-body" fill="#FFB59A" stroke="#FFB59A" stroke-width="30" stroke-linejoin="round"/>
+                <use href="#tile-body" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round"/>
+                <use href="#tile-face" transform="translate(0 10)" fill="#B51E30" stroke="#14298D" stroke-width="8"/>
+                <use href="#tile-face" fill="#EE3445" stroke="#14298D" stroke-width="8"/>
+                <rect x="-74" y="-84" width="96" height="16" rx="8" fill="#FFFFFF" opacity=".4"/>
+                <text y="54" font-family="'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif" font-weight="900" font-size="150" text-anchor="middle" fill="#FFFFFF" stroke="#14298D" stroke-width="10" stroke-linejoin="round" paint-order="stroke">情</text>
+              </g>
+              <g transform="translate(500 236) rotate(3)">
+                <use href="#tile-body" transform="translate(5 7)" fill="#5ED6F5" stroke="#5ED6F5" stroke-width="30" stroke-linejoin="round"/>
+                <use href="#tile-body" fill="#FFB59A" stroke="#FFB59A" stroke-width="30" stroke-linejoin="round"/>
+                <use href="#tile-body" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round"/>
+                <use href="#tile-face" transform="translate(0 10)" fill="#1B66C2" stroke="#14298D" stroke-width="8"/>
+                <use href="#tile-face" fill="#2F95F2" stroke="#14298D" stroke-width="8"/>
+                <rect x="-74" y="-84" width="96" height="16" rx="8" fill="#FFFFFF" opacity=".4"/>
+                <text y="54" font-family="'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif" font-weight="900" font-size="150" text-anchor="middle" fill="#FFFFFF" stroke="#14298D" stroke-width="10" stroke-linejoin="round" paint-order="stroke">報</text>
+              </g>
+              <g transform="translate(706 226) rotate(-4)">
+                <use href="#tile-body" transform="translate(5 7)" fill="#5ED6F5" stroke="#5ED6F5" stroke-width="30" stroke-linejoin="round"/>
+                <use href="#tile-body" fill="#FFB59A" stroke="#FFB59A" stroke-width="30" stroke-linejoin="round"/>
+                <use href="#tile-body" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round"/>
+                <use href="#tile-face" transform="translate(0 10)" fill="#E0A800" stroke="#14298D" stroke-width="8"/>
+                <use href="#tile-face" fill="#FFE53B" stroke="#14298D" stroke-width="8"/>
+                <rect x="-74" y="-84" width="96" height="16" rx="8" fill="#FFFFFF" opacity=".55"/>
+                <path fill="#14298D" d="M-38 -72H38Q48 -72 48 -62V-52Q48 -42 38 -42H22V42H38Q48 42 48 52V62Q48 72 38 72H-38Q-48 72 -48 62V52Q-48 42 -38 42H-22V-42H-38Q-48 -42 -48 -52V-62Q-48 -72 -38 -72Z"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- START UP!!（虹色の波しま） -->
+          <g class="title-logo__bob">
+            <g class="title-logo__word title-logo__word--startup" transform="rotate(-4 500 430)">
+              <use href="#w-startup" transform="translate(8 11)" fill="#5ED6F5" stroke="#5ED6F5" stroke-width="40" stroke-linejoin="round"/>
+              <use href="#w-startup" fill="#FFB59A" stroke="#FFB59A" stroke-width="40" stroke-linejoin="round"/>
+              <use href="#w-startup" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="31" stroke-linejoin="round"/>
+              <use href="#w-startup" fill="#14298D" stroke="#14298D" stroke-width="15" stroke-linejoin="round"/>
+              <use href="#w-startup" fill="url(#pt-rainbow)"/>
+            </g>
+          </g>
+
+          <!-- T-DX Lab タグ -->
+          <!-- 「情」に重ならないよう、左上へ移動 -->
+          <g class="title-logo__tag" transform="rotate(-6 230 72)">
+            <rect x="105" y="39" width="250" height="66" rx="33" fill="#5ED6F5" transform="translate(5 7)"/>
+            <rect x="105" y="39" width="250" height="66" rx="33" fill="#FFB59A" stroke="#FFB59A" stroke-width="16"/>
+            <rect x="105" y="39" width="250" height="66" rx="33" fill="#14298D" stroke="#FFFFFF" stroke-width="8"/>
+            <text x="230" y="86" fill="#FFFFFF" font-family="'Titan One','Arial Rounded MT Bold',sans-serif" font-size="38" text-anchor="middle" textLength="190" lengthAdjust="spacingAndGlyphs">T-DX Lab</text>
+          </g>
+
+          <!-- 飾り（ロゴの前）… 文字の上には置かない -->
+          <use class="title-logo__star" href="#sym-star" x="812" y="66" width="80" height="80" style="--deco-fill:#FFE53B"/>
+          <use href="#sym-sparkle" x="866" y="160" width="46" height="46" style="--deco-fill:#FFFFFF"/>
+          <use href="#sym-sparkle" x="124" y="214" width="40" height="40" style="--deco-fill:#FFFFFF"/>
+          <use href="#sym-star" x="880" y="452" width="54" height="54" style="--deco-fill:#FF86A8"/>
+        </svg>
+      </h1>
+
+      <p class="hero__ribbon"><span class="hero__ribbon-text" data-config="subtitle">高校2年生から始める情報Ⅰ受験対策</span></p>
+
+      <ul class="hero__labels">
+        <li class="label-pill"><span class="label-pill__tag">FOR</span><span data-config="target">高校2年生</span></li>
+        <li class="label-pill"><span class="label-pill__tag">TERM</span><span data-config="term">2026.12 → 2027.03</span></li>
+      </ul>
+
+      <a class="hero__scroll" href="#menu">
+        <span class="hero__scroll-text">SELECT MENU</span>
+        <span class="hero__scroll-arrow" aria-hidden="true"></span>
+      </a>
+    </div>
+
+    <!-- キャラクター（仮）：js/config.js の images.mascotLeft / mascotRight で差し替え -->
+    <div class="hero__mascot hero__mascot--left" data-asset="mascotLeft" data-placeholder="mascotA" aria-hidden="true"></div>
+    <div class="hero__mascot hero__mascot--right" data-asset="mascotRight" data-placeholder="mascotB" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===========================================================
+       メニュー（6つのページへの入口：js/config.js の menu）
+       =========================================================== -->
+  <section id="menu" class="section section--menu" aria-labelledby="menu-title">
+    <div class="section__deco" aria-hidden="true">
+      <svg class="deco deco--twinkle" style="--x:3%;--y:6%;--size:38px;--deco-fill:#BDEFFC;--delay:-1s"><use href="#sym-sparkle"/></svg>
+      <svg class="deco deco--float" style="--x:93%;--y:4%;--size:48px;--deco-fill:#FF86A8;--delay:-2s"><use href="#sym-note"/></svg>
+      <svg class="deco deco--spin" style="--x:95%;--y:88%;--size:34px;--deco-fill:#FFE53B;--delay:-0.5s"><use href="#sym-star"/></svg>
+    </div>
+    <div class="section__inner">
+      <header class="sec-head">
+        <p class="sec-head__tag">MENU</p>
+        <h2 id="menu-title" class="sec-head__title"><span class="pop-text pop-text--yellow">SELECT MENU</span></h2>
+        <p class="sec-head__plate">コンテンツをえらんでね！</p>
+      </header>
+
+      <div class="menu-grid" data-render="cards"></div>
+      <noscript><p class="noscript">メニューを表示するには JavaScript を有効にしてください。</p></noscript>
+    </div>
+  </section>
+
+</main>
+
+<!-- =============================================================
+     フッター
+     ============================================================= -->
+<footer class="site-footer">
+  <div class="site-footer__stripe" aria-hidden="true"></div>
+  <div class="site-footer__inner">
+    <nav class="fnav" aria-label="サイトのメニュー"><ul class="fnav__list" data-render="footnav"></ul></nav>
+    <p class="footer-logo">
+      <span class="footer-logo__lab">T-DX Lab</span>
+      <span class="footer-logo__name">情報Ⅰ <b>START UP</b></span>
+    </p>
+    <p class="site-footer__sub" data-config="subtitle">高校2年生から始める情報Ⅰ受験対策</p>
+    <p class="site-footer__note">Life is Tech Lesson は ライフイズテック株式会社 のサービスです。</p>
+    <p class="site-footer__copy">&copy; <span data-config="copyrightYear">2026</span> <span data-config="owner">T-DX Lab</span></p>
+    <!-- 教員用メニューへの入口（目立たせない） -->
+    <p class="site-footer__teacher"><a href="pages/teacher.html">TEACHER MENU</a></p>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" aria-label="ページの先頭へ戻る"><span aria-hidden="true">PAGE<br>TOP</span></a>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<!-- スマホ・iPad縦向き用メニュー -->
+<div id="menu-overlay" class="menu-overlay" role="dialog" aria-modal="true" aria-label="メニュー" hidden>
+  <div class="menu-overlay__panel">
+    <p class="menu-overlay__title"><span class="pop-text pop-text--yellow">MENU</span></p>
+    <ul class="menu-overlay__list" data-render="overlay"></ul>
+    <button class="menu-overlay__close" type="button">とじる <span aria-hidden="true">✕</span></button>
+  </div>
+</div>
+
+</body>
+</html>

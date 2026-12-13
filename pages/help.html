@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HELP!! 困ったときは｜T-DX Lab｜情報Ⅰ START UP</title>
+  <meta name="description" content="分からないことや困ったことは、Teams「80回生★情報ⅠSTART UP」チームの「質問（先生へ）」チャネルへ。必ず＠メンションで先生を選んで質問しよう。">
+  <meta name="theme-color" content="#EE3445">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="情報Ⅰ START UP">
+  <meta name="application-name" content="情報Ⅰ START UP">
+
+  <!-- フォント：Titan One（英字）／Mochiy Pop One（和文ポップ）／M PLUS Rounded 1c（本文） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Mochiy+Pop+One&family=Titan+One&display=swap">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script>document.documentElement.classList.add('js'); window.SITE_BASE = '../';</script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/schedule-data.js" defer></script>
+  <script src="../js/plan.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body class="pg-page" data-page="help">
+
+<!-- =============================================================
+     HELP!!（困ったときは）
+     ・質問する場所・先生の名前・投稿例は js/config.js の help から表示します（data-config・data-render="help"）。
+     ・Teams のチームのURLは載せません（提供されていないので、架空のURLは作らない）。
+     ============================================================= -->
+
+<!-- 飾りパーツ（トップページと同じSVGスプライトの一部） -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sym-sparkle" viewBox="0 0 100 100">
+      <path d="M50 4C54 36 64 46 96 50C64 54 54 64 50 96C46 64 36 54 4 50C36 46 46 36 50 4Z"
+            style="fill:var(--deco-fill,#C9D6FF)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sym-star" viewBox="0 0 100 100">
+      <path d="M50 6L61 37L95 38L68 58L78 92L50 72L22 92L32 58L5 38L39 37Z"
+            style="fill:var(--deco-fill,#FFE53B)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sym-note" viewBox="0 0 100 100">
+      <path d="M57 72V16Q57 9 64 11Q88 19 90 44Q80 31 68 31V72Z"
+            style="fill:var(--deco-fill,#2F95F2)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="40" cy="72" r="22" style="fill:var(--deco-fill,#2F95F2)" stroke="#14298D" stroke-width="6"/>
+      <circle cx="40" cy="72" r="11" fill="#fff" stroke="#14298D" stroke-width="5"/>
+    </symbol>
+    <symbol id="sym-ring" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="34" fill="none" stroke="#14298D" stroke-width="20"/>
+      <circle cx="50" cy="50" r="34" fill="none" style="stroke:var(--deco-fill,#FF86A8)" stroke-width="10"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#teams">本文へスキップ</a>
+
+<!-- =============================================================
+     ヘッダー（共通）
+     ============================================================= -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="header-logo" href="../index.html" aria-label="T-DX Lab 情報Ⅰ START UP（トップページへ）">
+      <span class="header-logo__lab">T-DX Lab</span>
+      <span class="header-logo__name">情報Ⅰ <b>START UP</b></span>
+    </a>
+    <nav class="gnav" aria-label="メインメニュー">
+      <ul class="gnav__list" data-render="gnav"></ul>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-overlay">
+      <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menu-btn__label">MENU</span>
+    </button>
+  </div>
+</header>
+
+<!-- INFOバー（お知らせは js/config.js の news で変更） -->
+<div class="ticker" role="region" aria-label="お知らせ">
+  <p class="ticker__label">INFO</p>
+  <div class="ticker__viewport">
+    <div class="ticker__track" data-render="ticker"></div>
+  </div>
+</div>
+
+<!-- パンくずリスト（TOP ▶ このページ） -->
+<nav class="crumb" aria-label="現在の位置" data-render="crumb">
+  <ol class="crumb__list"><li class="crumb__item"><a class="crumb__top" href="../index.html">TOP</a></li><li class="crumb__item"><span class="crumb__here" aria-current="page"><b>HELP!!</b></span></li></ol>
+</nav>
+
+<main id="top">
+
+  <!-- ===========================================================
+       見出し
+       =========================================================== -->
+  <section class="section pg-hero pg-hero--help" aria-labelledby="pg-title">
+    <div class="section__deco" aria-hidden="true">
+      <svg class="deco deco--twinkle" style="--x:5%;--y:16%;--size:44px;--deco-fill:#FFE53B;--delay:-.8s"><use href="#sym-sparkle"/></svg>
+      <svg class="deco deco--float" style="--x:91%;--y:12%;--size:50px;--deco-fill:#FF86A8;--delay:-1.6s"><use href="#sym-note"/></svg>
+      <svg class="deco deco--spin" style="--x:89%;--y:76%;--size:36px;--deco-fill:#5ED6F5;--delay:-2s"><use href="#sym-star"/></svg>
+      <svg class="deco deco--float" style="--x:6%;--y:78%;--size:36px;--deco-fill:#C9CAF0;--delay:-.4s"><use href="#sym-ring"/></svg>
+    </div>
+    <div class="section__inner">
+      <header class="sec-head">
+        <p class="sec-head__tag sec-head__tag--teams">QUESTION</p>
+        <h1 id="pg-title" class="sec-head__title"><span class="pop-text pop-text--yellow">HELP!!</span></h1>
+        <p class="sec-head__plate">困ったときは</p>
+      </header>
+      <p class="pg-lead">分からないことがあったら、ひとりで悩まずに質問しよう！</p>
+      <nav class="pg-jump" aria-label="このページの項目">
+        <a class="c-purple" href="#teams">質問する場所</a>
+        <a class="c-red" href="#mention">＠メンションのしかた</a>
+        <a class="c-yellow" href="#tips">質問のコツ</a>
+        <a class="c-green" href="#home">ホーム画面に追加</a>
+        <a class="c-blue" href="#howto">操作が分からないとき</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       1. どこで、どうやって質問する？（js/config.js の help）
+       =========================================================== -->
+  <section id="teams" class="section section--help" aria-labelledby="help-title">
+    <div class="section__inner">
+      <div data-render="help" data-help="full"></div>
+      <noscript><p class="noscript">困ったときは、Teams「80回生★情報ⅠSTART UP」チームの「質問（先生へ）」チャネルに、必ず＠（メンション機能）で豊田先生を選んで書き込んでください。</p></noscript>
+      <p class="hp-nolink"><span class="hp-nolink__tag">Teams の開き方</span>このサイトには Teams へのリンクはありません。Teams アプリで <b>「<span data-config="helpTeam">80回生★情報ⅠSTART UP</span>」</b>チームを開き、<b>「<span data-config="helpChannel">質問（先生へ）</span>」</b>チャネルに書き込んでください。冬休み中だけでなく、これからの情報Ⅰの質問・連絡・お知らせは、すべてこのチームにまとめます。</p>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       2. ＠メンションのしかた
+       =========================================================== -->
+  <section id="mention" class="section hp-mention-sec" aria-labelledby="mention-title">
+    <div class="section__inner">
+      <h2 id="mention-title" class="pg-h"><span class="pg-h__en">HOW TO MENTION</span><span><span data-config="helpName">豊田先生</span>を＠メンションする方法</span></h2>
+      <ol class="hp-steps">
+        <li class="hp-step reveal">
+          <p class="hp-step__no">1</p>
+          <div class="hp-mock" aria-hidden="true">
+            <p class="hp-mock__input"><span class="hp-mock__at">＠</span><i class="hp-mock__caret"></i></p>
+          </div>
+          <p class="hp-step__text">メッセージを書く欄に、<b>「＠」</b>を入力する</p>
+        </li>
+        <li class="hp-step reveal">
+          <p class="hp-step__no">2</p>
+          <div class="hp-mock" aria-hidden="true">
+            <ul class="hp-mock__list">
+              <li class="is-pick"><span class="hp-mock__avatar">先</span><span data-config="helpName">豊田先生</span></li>
+              <li><span class="hp-mock__avatar hp-mock__avatar--gray">？</span><span class="hp-mock__dummy"></span></li>
+            </ul>
+            <p class="hp-mock__input"><span class="hp-mock__at">＠</span>名前<i class="hp-mock__caret"></i></p>
+          </div>
+          <p class="hp-step__text">続けて名前を入力すると、<b>候補</b>が出てくる</p>
+        </li>
+        <li class="hp-step reveal">
+          <p class="hp-step__no">3</p>
+          <div class="hp-mock" aria-hidden="true">
+            <p class="hp-mock__input"><span class="hp-mock__chip" data-config="helpName">豊田先生</span><i class="hp-mock__caret"></i></p>
+            <p class="hp-mock__ok">OK!</p>
+          </div>
+          <p class="hp-step__text">候補から<b><span data-config="helpName">豊田先生</span></b>をタップ。<br>名前が<b>色つき</b>になればOK！</p>
+        </li>
+        <li class="hp-step reveal">
+          <p class="hp-step__no">4</p>
+          <div class="hp-mock" aria-hidden="true">
+            <p class="hp-mock__input hp-mock__input--send"><span class="hp-mock__chip" data-config="helpName">豊田先生</span><span class="hp-mock__line"></span><span class="hp-mock__line hp-mock__line--short"></span><span class="hp-mock__send">送信 ➤</span></p>
+          </div>
+          <p class="hp-step__text">質問を書いて<b>送信</b>する</p>
+        </li>
+      </ol>
+      <div class="hp-why">
+        <p class="hp-why__icon" aria-hidden="true">!</p>
+        <p class="hp-why__text"><b>＠メンション</b>を付けると、先生に<b>通知</b>が届きます。<br>＠を付けずに書きこむと、先生が質問に気づけないことがあります。<em>必ず＠を使おう！</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       3. 伝わりやすい質問のコツ
+       =========================================================== -->
+  <section id="tips" class="section hp-tips-sec" aria-labelledby="tips-title">
+    <div class="section__inner">
+      <h2 id="tips-title" class="pg-h"><span class="pg-h__en">POINT</span>伝わりやすい質問のコツ</h2>
+      <ol class="hp-tips">
+        <li class="hp-tip c-blue reveal"><span class="hp-tip__no">1</span><span class="hp-tip__q">どの教材？</span><span class="hp-tip__a">AIドリル・レッスンの<br>どちらか</span></li>
+        <li class="hp-tip c-yellow reveal"><span class="hp-tip__no">2</span><span class="hp-tip__q">どの問題？</span><span class="hp-tip__a">分野や問題の<br>種類</span></li>
+        <li class="hp-tip c-red reveal"><span class="hp-tip__no">3</span><span class="hp-tip__q">どこが分からない？</span><span class="hp-tip__a">分からない部分を<br>具体的に</span></li>
+      </ol>
+      <div class="hp-example">
+        <p class="hp-example__cap">投稿例</p>
+        <p class="hp-example__body"><span class="hp-example__mention">@<span data-config="helpName">豊田先生</span></span><span data-config="helpExample">AIドリルのプログラミングの問題で、繰り返し処理の部分が分かりません。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       4. iPad のホーム画面に追加する方法（js/config.js の homescreen。下の文字は JS が動かないときの予備）
+       =========================================================== -->
+  <section id="home" class="section hp-home-sec" aria-labelledby="hs-title">
+    <div class="section__inner">
+      <div data-render="homescreen">
+        <h2 id="hs-title" class="pg-h"><span class="pg-h__en">HOME</span>iPadのホーム画面に追加しよう！</h2>
+        <ol class="hs-fallback">
+          <li>配信されたURLまたはQRコードから、Safariでサイトを開く</li>
+          <li>画面右上の共有アイコン（四角から上向きの矢印が出ているアイコン）を押す</li>
+          <li>「ホーム画面に追加」を選ぶ</li>
+          <li>確認画面で「追加」を押す</li>
+          <li>ホーム画面に追加されたアイコンから、サイトが開けることを確認する</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       5. 操作方法が分からないときは
+       =========================================================== -->
+  <section id="howto" class="section pg-next" aria-labelledby="howto-title">
+    <div class="section__inner">
+      <h2 id="howto-title" class="pg-h"><span class="pg-h__en">HOW TO USE</span>操作方法が分からないときは</h2>
+      <div class="pg-links pg-links--one">
+        <a class="pg-link reveal" data-menu="presentation" href="presentation.html">
+          <span class="pg-link__icon" data-menu-icon></span>
+          <span class="pg-link__body">
+            <span class="pg-link__title" data-menu-title>PRESENTATION</span>
+            <span class="pg-link__sub" data-menu-sub>学年集会スライド</span>
+            <span class="pg-link__text">ログインのしかた・AIドリルやレッスンの操作方法は、<b>完全版スライド</b>で確認できます。</span>
+          </span>
+        </a>
+      </div>
+      <p class="hp-last">スライドを見ても分からないときは、Teams「<span data-config="helpTeam">80回生★情報ⅠSTART UP</span>」の「<span data-config="helpChannel">質問（先生へ）</span>」で <b>＠<span data-config="helpName">豊田先生</span></b> に質問しよう！</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- =============================================================
+     フッター（共通）
+     ============================================================= -->
+<footer class="site-footer">
+  <div class="site-footer__stripe" aria-hidden="true"></div>
+  <div class="site-footer__inner">
+    <nav class="fnav" aria-label="サイトのメニュー"><ul class="fnav__list" data-render="footnav"></ul></nav>
+    <p class="footer-logo">
+      <span class="footer-logo__lab">T-DX Lab</span>
+      <span class="footer-logo__name">情報Ⅰ <b>START UP</b></span>
+    </p>
+    <p class="site-footer__sub" data-config="subtitle">高校2年生から始める情報Ⅰ受験対策</p>
+    <p class="site-footer__note">Life is Tech Lesson は ライフイズテック株式会社 のサービスです。</p>
+    <p class="site-footer__copy">&copy; <span data-config="copyrightYear">2026</span> <span data-config="owner">T-DX Lab</span></p>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" aria-label="ページの先頭へ戻る"><span aria-hidden="true">PAGE<br>TOP</span></a>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<!-- スマホ・iPad縦向き用メニュー -->
+<div id="menu-overlay" class="menu-overlay" role="dialog" aria-modal="true" aria-label="メニュー" hidden>
+  <div class="menu-overlay__panel">
+    <p class="menu-overlay__title"><span class="pop-text pop-text--yellow">MENU</span></p>
+    <ul class="menu-overlay__list" data-render="overlay"></ul>
+    <button class="menu-overlay__close" type="button">とじる <span aria-hidden="true">✕</span></button>
+  </div>
+</div>
+
+</body>
+</html>

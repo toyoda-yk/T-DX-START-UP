@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja" class="ho-html">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>配付資料「今日やること!!」｜T-DX Lab｜情報Ⅰ START UP</title>
+  <!-- 検索エンジンに載せない（教員メニューから開く印刷用ページ） -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14298D">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="情報Ⅰ START UP">
+  <meta name="application-name" content="情報Ⅰ START UP">
+
+  <!-- フォント：Titan One（英字）／Mochiy Pop One（和文ポップ）／M PLUS Rounded 1c（本文） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Mochiy+Pop+One&family=Titan+One&display=swap">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/handout.css">
+  <script>
+    document.documentElement.classList.add('js');
+    window.SITE_BASE = '../';
+    // 教員メニューの縮小プレビュー（?embed=1）では、操作バーを出さない
+    if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add('is-embed');
+  </script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/schedule-data.js" defer></script>
+  <script src="../js/plan.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/qr.js" defer></script>
+  <script src="../js/handout.js" defer></script>
+</head>
+<body class="ho-page">
+
+<!-- =============================================================
+     配付資料「今日やること!!」（A4縦・片面1枚）
+     ・日付・問題数・予定は js/schedule-data.js から自動で入ります（下の文字は予備）。
+       日程を変えたら、教員メニューの「印刷プレビュー」で確認して、PDFを作り直してください。
+     ・HELP!!（Teamsでの質問）の先生の名前は js/config.js の help（TeamsのURLは載せません）。
+     ・START UPサイトのQRコードは config.js の site.url（または images.siteQR）から作られます。
+     ・印刷：Chrome / Edge で「印刷」→ A4・縦・倍率100%・余白なし（既定）・背景のグラフィックON
+     ・パスワードを書く欄は作らない（変更したパスワードは生徒が自分で管理する）
+     ============================================================= -->
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sym-sparkle" viewBox="0 0 100 100">
+      <path d="M50 4C54 36 64 46 96 50C64 54 54 64 50 96C46 64 36 54 4 50C36 46 46 36 50 4Z"
+            style="fill:var(--deco-fill,#C9D6FF)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sym-star" viewBox="0 0 100 100">
+      <path d="M50 6L61 37L95 38L68 58L78 92L50 72L22 92L32 58L5 38L39 37Z"
+            style="fill:var(--deco-fill,#FFE53B)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sym-note" viewBox="0 0 100 100">
+      <path d="M57 72V16Q57 9 64 11Q88 19 90 44Q80 31 68 31V72Z"
+            style="fill:var(--deco-fill,#2F95F2)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="40" cy="72" r="22" style="fill:var(--deco-fill,#2F95F2)" stroke="#14298D" stroke-width="6"/>
+      <circle cx="40" cy="72" r="11" fill="#fff" stroke="#14298D" stroke-width="5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 操作バー（印刷されません） -->
+<div class="ho-toolbar no-print">
+  <a class="ho-tool" href="teacher.html">← 教員メニューへ</a>
+  <p class="ho-toolbar__title">配付資料「今日やること!!」<small>A4縦・片面1枚</small></p>
+  <button class="ho-tool ho-tool--print" type="button" data-print>印刷する／PDFに保存</button>
+  <p class="ho-toolbar__tips">印刷画面で <b>用紙：A4</b>／<b>向き：縦</b>／<b>倍率：100%</b>／<b>余白：なし（または既定）</b>／<b>背景のグラフィック：ON</b>　PDFにするときはプリンターで「PDFに保存」を選びます。</p>
+</div>
+
+<main class="ho-wrap">
+  <article class="sheet" aria-label="配付資料 今日やること!!">
+    <div class="sheet__stripe" aria-hidden="true"></div>
+
+    <!-- ===== 見出し ===== -->
+    <header class="ho-head">
+      <div class="ho-logo" data-asset="titleLogo" data-alt="T-DX Lab｜情報Ⅰ START UP">
+        <svg class="ho-logo__svg" viewBox="0 8 1000 532" role="img" aria-label="T-DX Lab｜情報Ⅰ START UP">
+          <defs>
+            <pattern id="ho-rainbow" patternUnits="userSpaceOnUse" x="0" y="0" width="240" height="640">
+              <rect width="240" height="640" fill="#2F95F2"/>
+              <path d="M0 0V448Q60 436 120 448T240 448V0Z" fill="#4CCF6A"/>
+              <path d="M0 0V420Q60 408 120 420T240 420V0Z" fill="#FFE53B"/>
+              <path d="M0 0V394Q60 382 120 394T240 394V0Z" fill="#FF86A8"/>
+            </pattern>
+            <rect id="ho-tile-face" x="-98" y="-98" width="196" height="196" rx="44"/>
+            <rect id="ho-tile-body" x="-98" y="-98" width="196" height="206" rx="44"/>
+            <g id="ho-startup" font-family="'Titan One','Arial Rounded MT Bold','M PLUS Rounded 1c',sans-serif" font-size="138" text-anchor="middle">
+              <text x="168" y="472" transform="rotate(-8 168 422)">S</text>
+              <text x="252" y="460" transform="rotate(4 252 410)">T</text>
+              <text x="342" y="470" transform="rotate(-4 342 420)">A</text>
+              <text x="439" y="458" transform="rotate(6 439 408)">R</text>
+              <text x="527" y="468" transform="rotate(-3 527 418)">T</text>
+              <text x="646" y="458" transform="rotate(-6 646 408)">U</text>
+              <text x="740" y="468" transform="rotate(5 740 418)">P</text>
+              <text x="809" y="452" transform="rotate(10 809 402)">!</text>
+              <text x="852" y="446" transform="rotate(14 852 396)">!</text>
+            </g>
+          </defs>
+          <use href="#sym-note" x="20" y="360" width="104" height="104" style="--deco-fill:#2F95F2"/>
+          <use href="#sym-note" x="884" y="250" width="96" height="96" style="--deco-fill:#4CCF6A"/>
+          <!-- 情報Ⅰ（B案：色ブロック） -->
+          <g transform="translate(294 230) rotate(-6)">
+            <use href="#ho-tile-body" transform="translate(5 7)" fill="#5ED6F5" stroke="#5ED6F5" stroke-width="30" stroke-linejoin="round"/>
+            <use href="#ho-tile-body" fill="#FFB59A" stroke="#FFB59A" stroke-width="30" stroke-linejoin="round"/>
+            <use href="#ho-tile-body" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round"/>
+            <use href="#ho-tile-face" transform="translate(0 10)" fill="#B51E30" stroke="#14298D" stroke-width="8"/>
+            <use href="#ho-tile-face" fill="#EE3445" stroke="#14298D" stroke-width="8"/>
+            <text y="54" font-family="'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif" font-weight="900" font-size="150" text-anchor="middle" fill="#FFFFFF" stroke="#14298D" stroke-width="10" stroke-linejoin="round" paint-order="stroke">情</text>
+          </g>
+          <g transform="translate(500 236) rotate(3)">
+            <use href="#ho-tile-body" transform="translate(5 7)" fill="#5ED6F5" stroke="#5ED6F5" stroke-width="30" stroke-linejoin="round"/>
+            <use href="#ho-tile-body" fill="#FFB59A" stroke="#FFB59A" stroke-width="30" stroke-linejoin="round"/>
+            <use href="#ho-tile-body" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round"/>
+            <use href="#ho-tile-face" transform="translate(0 10)" fill="#1B66C2" stroke="#14298D" stroke-width="8"/>
+            <use href="#ho-tile-face" fill="#2F95F2" stroke="#14298D" stroke-width="8"/>
+            <text y="54" font-family="'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif" font-weight="900" font-size="150" text-anchor="middle" fill="#FFFFFF" stroke="#14298D" stroke-width="10" stroke-linejoin="round" paint-order="stroke">報</text>
+          </g>
+          <g transform="translate(706 226) rotate(-4)">
+            <use href="#ho-tile-body" transform="translate(5 7)" fill="#5ED6F5" stroke="#5ED6F5" stroke-width="30" stroke-linejoin="round"/>
+            <use href="#ho-tile-body" fill="#FFB59A" stroke="#FFB59A" stroke-width="30" stroke-linejoin="round"/>
+            <use href="#ho-tile-body" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round"/>
+            <use href="#ho-tile-face" transform="translate(0 10)" fill="#E0A800" stroke="#14298D" stroke-width="8"/>
+            <use href="#ho-tile-face" fill="#FFE53B" stroke="#14298D" stroke-width="8"/>
+            <path fill="#14298D" d="M-38 -72H38Q48 -72 48 -62V-52Q48 -42 38 -42H22V42H38Q48 42 48 52V62Q48 72 38 72H-38Q-48 72 -48 62V52Q-48 42 -38 42H-22V-42H-38Q-48 -42 -48 -52V-62Q-48 -72 -38 -72Z"/>
+          </g>
+          <!-- START UP!! -->
+          <g transform="rotate(-4 500 430)">
+            <use href="#ho-startup" transform="translate(8 11)" fill="#5ED6F5" stroke="#5ED6F5" stroke-width="40" stroke-linejoin="round"/>
+            <use href="#ho-startup" fill="#FFB59A" stroke="#FFB59A" stroke-width="40" stroke-linejoin="round"/>
+            <use href="#ho-startup" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="31" stroke-linejoin="round"/>
+            <use href="#ho-startup" fill="#14298D" stroke="#14298D" stroke-width="15" stroke-linejoin="round"/>
+            <use href="#ho-startup" fill="url(#ho-rainbow)"/>
+          </g>
+          <!-- T-DX Lab タグ -->
+          <g transform="rotate(-6 230 72)">
+            <rect x="105" y="39" width="250" height="66" rx="33" fill="#5ED6F5" transform="translate(5 7)"/>
+            <rect x="105" y="39" width="250" height="66" rx="33" fill="#FFB59A" stroke="#FFB59A" stroke-width="16"/>
+            <rect x="105" y="39" width="250" height="66" rx="33" fill="#14298D" stroke="#FFFFFF" stroke-width="8"/>
+            <text x="230" y="86" fill="#FFFFFF" font-family="'Titan One','Arial Rounded MT Bold',sans-serif" font-size="38" text-anchor="middle" textLength="190" lengthAdjust="spacingAndGlyphs">T-DX Lab</text>
+          </g>
+          <use href="#sym-star" x="812" y="66" width="80" height="80" style="--deco-fill:#FFE53B"/>
+          <use href="#sym-sparkle" x="866" y="160" width="46" height="46" style="--deco-fill:#FFFFFF"/>
+          <use href="#sym-sparkle" x="124" y="214" width="40" height="40" style="--deco-fill:#FFFFFF"/>
+          <use href="#sym-star" x="880" y="452" width="54" height="54" style="--deco-fill:#FF86A8"/>
+        </svg>
+      </div>
+      <div class="ho-head__text">
+        <p class="ho-head__site">T-DX Lab｜情報Ⅰ START UP</p>
+        <p class="ho-head__sub">高校2年生から始める情報Ⅰ受験対策</p>
+        <h1 class="ho-title"><span class="pop-text">今日やること!!</span></h1>
+        <p class="ho-head__date"><span data-plan-date="assemblyDate">2026年12月15日（火）</span><span class="ho-head__event">2年生 学年集会</span></p>
+      </div>
+      <p class="ho-head__tag" aria-hidden="true">MISSION<br>SHEET</p>
+    </header>
+
+    <!-- ===== MISSION 01 / 02 ===== -->
+    <div class="ho-missions">
+
+      <section class="ho-box ho-box--m1">
+        <header class="ho-box__head">
+          <span class="ho-box__no">MISSION 01</span>
+          <h2 class="ho-box__title">学年集会でやること！</h2>
+        </header>
+        <ol class="ho-check">
+          <li><span class="ho-cb"></span><span class="ho-n">1</span><span>配付された <b>QRコード</b> を読み取る</span></li>
+          <li><span class="ho-cb"></span><span class="ho-n">2</span><span>配付された <b>ID</b> と<br><b>初期パスワード</b> を入力する</span></li>
+          <li><span class="ho-cb"></span><span class="ho-n">3</span><span><b>自分のパスワード</b> に変更する<small>変更したパスワードは、自分で管理しよう</small></span></li>
+          <li class="is-hot"><span class="ho-cb"></span><span class="ho-n">4</span><span>ニックネームを<br><b>漢字のフルネーム</b> にする<small>例：情報 太郎</small></span><span class="ho-must">必ず！</span></li>
+          <li><span class="ho-cb"></span><span class="ho-n">5</span><span>好きな <b>アイコン</b> を選択する</span></li>
+          <li><span class="ho-cb"></span><span class="ho-n">6</span><span>AIドリルの <b>ホーム画面</b> が<br>表示されることを確認する</span></li>
+        </ol>
+        <p class="ho-done">ここまでできれば <b>初期設定完了！</b></p>
+        <p class="ho-warn"><span class="ho-warn__icon" aria-hidden="true">!</span>初回診断テストは、学年集会中には行いません。</p>
+        <p class="ho-url">QRコードが読めないときは<br><span data-link-text="drillLogin">https://member-drill.lifeistech-lesson.jp/login</span></p>
+      </section>
+
+      <section class="ho-box ho-box--m2">
+        <header class="ho-box__head">
+          <span class="ho-box__no">MISSION 02</span>
+          <h2 class="ho-box__title">家に帰ってやること！</h2>
+        </header>
+        <div class="ho-qr">
+          <p class="ho-qr__label">START UP サイト</p>
+          <div class="ho-qr__code" data-qr="startupSite" data-asset="siteQR" data-alt="START UPサイトのQRコード">
+            <p class="ho-qr__wait">START UPサイトの<br>QRコード</p>
+          </div>
+        </div>
+        <p class="ho-first">まずはここから！</p>
+        <ol class="ho-check ho-check--home">
+          <li class="is-first"><span class="ho-cb"></span><span class="ho-n">1</span><span><b>START UPサイト</b> に<br>アクセスする</span></li>
+          <li class="is-first"><span class="ho-cb"></span><span class="ho-n">2</span><span>iPadの<b>ホーム画面</b>に<br><b>追加</b> する</span></li>
+          <li class="is-first"><span class="ho-cb"></span><span class="ho-n">3</span><span><b>PRESENTATION</b> から<br><b>完全版スライド</b> を見る</span></li>
+          <li><span class="ho-cb"></span><span class="ho-n">4</span><span>今日の内容をふり返る</span></li>
+          <li><span class="ho-cb"></span><span class="ho-n">5</span><span><b>AIドリル・共通テスト模試</b> に<br>ログインする</span></li>
+          <li><span class="ho-cb"></span><span class="ho-n">6</span><span><b>初回診断テスト</b>（<span data-plan-num="diagnosticTotal">20</span>問）を受ける</span></li>
+          <li><span class="ho-cb"></span><span class="ho-n">7</span><span>結果を見て、自分の <b>弱点</b> を把握する</span></li>
+          <li><span class="ho-cb"></span><span class="ho-n">8</span><span><b>苦手分野のドリル</b> から学習を始める</span></li>
+        </ol>
+        <!-- config.js の site.url から表示されます -->
+        <p class="ho-url" data-site-url-line hidden>START UPサイトのURL<br><span data-site-url>https://toyoda-yk.github.io/T-DX-START-UP/</span></p>
+      </section>
+
+    </div>
+
+    <!-- ===== WINTER MISSION ===== -->
+    <section class="ho-winter">
+      <header class="ho-band">
+        <span class="ho-band__en">WINTER MISSION</span>
+        <h2 class="ho-band__title">冬休みの2大ミッション</h2>
+      </header>
+      <div class="ho-winter__grid">
+        <div class="ho-mcard">
+          <p class="ho-mcard__tag">MISSION 01</p>
+          <h3 class="ho-mcard__title">AIドリル練習問題完全制覇！！</h3>
+          <p class="ho-mcard__fact"><span class="ho-big">全<b data-plan-num="drillTotal">897</b>問</span><span class="ho-mcard__when"><span data-tpl="{drill:mdw}">1/6（水）</span>まで</span></p>
+          <p class="ho-mcard__note">目的は全問正解ではなく、<br><b>弱点を見つけること！</b></p>
+        </div>
+        <div class="ho-mcard">
+          <p class="ho-mcard__tag">MISSION 02</p>
+          <h3 class="ho-mcard__title">共通テスト模試に挑戦！！</h3>
+          <p class="ho-mcard__fact"><span class="ho-big">全<b data-plan-num="mockCount">2</b>回分</span><span class="ho-mcard__note ho-mcard__note--in">共通テストと同じ形式</span></p>
+          <ul class="ho-mock">
+            <li><b>第1回</b><span data-tpl="{mock1:md}配信 → {mock1.end:md}まで">12/28配信 → 12/31まで</span></li>
+            <li><b>第2回</b><span data-tpl="{mock2:md}配信 → {mock2.end:md}まで">1/4配信 → 1/7まで</span></li>
+          </ul>
+        </div>
+        <div class="ho-perday">
+          <p class="ho-perday__lead">今日から始めれば</p>
+          <p class="ho-perday__num">1日<b data-plan-perday="assemblyDate">39</b>問！！</p>
+          <p class="ho-perday__vs">冬休みから始めると1日<b data-plan-perday="winterStart">69</b>問。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== IMPORTANT（今後の予定：重要日程の抜粋。js/schedule-data.js の handout が true の予定） ===== -->
+    <section class="ho-plan">
+      <header class="ho-band ho-band--red">
+        <span class="ho-band__en">IMPORTANT</span>
+        <h2 class="ho-band__title">今後の予定<small>（重要日程の抜粋）</small></h2>
+        <p class="ho-band__more">くわしい学習日程は START UPサイトの <b>SCHEDULE</b> で確認！</p>
+      </header>
+      <ol class="ho-timeline" data-plan-events style="grid-template-columns: minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr) minmax(0,1fr)">
+        <li class="ho-ev"><p class="ho-ev__date">1/6（水）</p><p class="ho-ev__title">練習問題<span class="ho-nw">897問</span></p><p class="ho-ev__note">目標期限</p></li>
+        <li class="ho-ev is-important"><p class="ho-ev__date">1/12（火）6限</p><p class="ho-ev__title">情報Ⅰ 実力考査</p><p class="ho-ev__note">共通テストと同じ問題構成で出題！</p></li>
+        <li class="ho-ev is-important"><span class="ho-ev__badge">TARGET!!</span><p class="ho-ev__date">2/6（土）・7（日）</p><p class="ho-ev__title">情報Ⅰ 共通テスト模試</p><p class="ho-ev__note">情報Ⅰ受験対策の大きな目標！</p></li>
+        <li class="ho-ev"><p class="ho-ev__date">3/24（水）</p><p class="ho-ev__title">3学期修了式</p><p class="ho-ev__note">NEXT STAGE!! 受験生へ</p></li>
+      </ol>
+      <!-- 毎週の予定（js/schedule-data.js の定期イベントで「配付資料に載せる」もの） -->
+      <p class="ho-weekly" data-plan-weekly><span class="ho-weekly__item"><span class="ho-weekly__tag">毎週水曜日</span><b>BATTLEランキング公開日</b>最新の学習状況ランキングを公開・クラスに掲示します。</span></p>
+    </section>
+
+    <!-- ===== HELP!!（困ったときの質問方法） ===== -->
+    <section class="ho-help" aria-label="困ったときの質問方法">
+      <p class="ho-help__badge">HELP!!</p>
+      <div class="ho-help__body">
+        <p class="ho-help__main">質問は Teams<b>「<span data-config="helpTeam">80回生★情報ⅠSTART UP</span>」</b>の<b>「<span data-config="helpChannel">質問（先生へ）</span>」</b>チャネルへ！<br>必ず<em>＠メンション</em>で<span data-config="helpName">豊田先生</span>を選択。一人で悩まず、積極的に質問しよう！！</p>
+        <p class="ho-help__ex"><span class="ho-help__ex-tag">投稿例</span><span class="ho-help__mention">@<span data-config="helpName">豊田先生</span></span><span data-config="helpExample">AIドリルのプログラミングの問題で、繰り返し処理の部分が分かりません。</span></p>
+      </div>
+    </section>
+
+    <!-- ===== フッター ===== -->
+    <footer class="ho-foot">
+      <p class="ho-foot__slogan">3年生になってからではなく、<b>今日から始めよう！！</b></p>
+      <p class="ho-foot__site"><span>T-DX Lab｜情報Ⅰ START UP</span>くわしくは START UPサイトの PRESENTATION（完全版）で！</p>
+    </footer>
+  </article>
+</main>
+
+</body>
+</html>

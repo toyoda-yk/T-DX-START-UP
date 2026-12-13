@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>START UP GUIDE 学習の進め方｜T-DX Lab｜情報Ⅰ START UP</title>
+  <meta name="description" content="はじめての人はここから。最初にやること・学習の進め方・情報Ⅰ攻略サイクル・冬休みの2大ミッション・2月の共通テスト模試に向けた3月までの学習方針。">
+  <meta name="theme-color" content="#EE3445">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="情報Ⅰ START UP">
+  <meta name="application-name" content="情報Ⅰ START UP">
+
+  <!-- フォント：Titan One（英字）／Mochiy Pop One（和文ポップ）／M PLUS Rounded 1c（本文） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Mochiy+Pop+One&family=Titan+One&display=swap">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script>document.documentElement.classList.add('js'); window.SITE_BASE = '../';</script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/schedule-data.js" defer></script>
+  <script src="../js/plan.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body class="pg-page" data-page="guide">
+
+<!-- =============================================================
+     START UP GUIDE（学習の進め方）… はじめての人が最初に開くページ
+     ・日付・問題数は js/schedule-data.js から自動で表示されます（data-tpl。HTMLの数字は予備）。
+     ・「○○のページへ」のカード（data-menu）は、名前・色・リンク先を js/config.js の menu から表示します。
+     ============================================================= -->
+
+<!-- 飾りパーツ（トップページと同じSVGスプライトの一部） -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sym-sparkle" viewBox="0 0 100 100">
+      <path d="M50 4C54 36 64 46 96 50C64 54 54 64 50 96C46 64 36 54 4 50C36 46 46 36 50 4Z"
+            style="fill:var(--deco-fill,#C9D6FF)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sym-star" viewBox="0 0 100 100">
+      <path d="M50 6L61 37L95 38L68 58L78 92L50 72L22 92L32 58L5 38L39 37Z"
+            style="fill:var(--deco-fill,#FFE53B)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sym-note" viewBox="0 0 100 100">
+      <path d="M57 72V16Q57 9 64 11Q88 19 90 44Q80 31 68 31V72Z"
+            style="fill:var(--deco-fill,#2F95F2)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="40" cy="72" r="22" style="fill:var(--deco-fill,#2F95F2)" stroke="#14298D" stroke-width="6"/>
+      <circle cx="40" cy="72" r="11" fill="#fff" stroke="#14298D" stroke-width="5"/>
+    </symbol>
+    <symbol id="sym-ring" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="34" fill="none" stroke="#14298D" stroke-width="20"/>
+      <circle cx="50" cy="50" r="34" fill="none" style="stroke:var(--deco-fill,#FF86A8)" stroke-width="10"/>
+    </symbol>
+    <symbol id="sym-loop" viewBox="0 0 100 100">
+      <path d="M78 54A29 29 0 1 1 66 26" fill="none" stroke="#14298D" stroke-width="16" stroke-linecap="round"/>
+      <path d="M78 54A29 29 0 1 1 66 26" fill="none" style="stroke:var(--deco-fill,#FFE53B)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M56 10L84 22L62 42Z" style="fill:var(--deco-fill,#FFE53B)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#first">本文へスキップ</a>
+
+<!-- =============================================================
+     ヘッダー（共通）
+     ============================================================= -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="header-logo" href="../index.html" aria-label="T-DX Lab 情報Ⅰ START UP（トップページへ）">
+      <span class="header-logo__lab">T-DX Lab</span>
+      <span class="header-logo__name">情報Ⅰ <b>START UP</b></span>
+    </a>
+    <nav class="gnav" aria-label="メインメニュー">
+      <ul class="gnav__list" data-render="gnav"></ul>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-overlay">
+      <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menu-btn__label">MENU</span>
+    </button>
+  </div>
+</header>
+
+<!-- INFOバー（お知らせは js/config.js の news で変更） -->
+<div class="ticker" role="region" aria-label="お知らせ">
+  <p class="ticker__label">INFO</p>
+  <div class="ticker__viewport">
+    <div class="ticker__track" data-render="ticker"></div>
+  </div>
+</div>
+
+<!-- パンくずリスト（TOP ▶ このページ） -->
+<nav class="crumb" aria-label="現在の位置" data-render="crumb">
+  <ol class="crumb__list"><li class="crumb__item"><a class="crumb__top" href="../index.html">TOP</a></li><li class="crumb__item"><span class="crumb__here" aria-current="page"><b>START UP GUIDE</b></span></li></ol>
+</nav>
+
+<main id="top">
+
+  <!-- ===========================================================
+       見出し
+       =========================================================== -->
+  <section class="section pg-hero pg-hero--guide" aria-labelledby="pg-title">
+    <div class="section__deco" aria-hidden="true">
+      <svg class="deco deco--float" style="--x:4%;--y:14%;--size:50px;--deco-fill:#2F95F2;--delay:-1.5s"><use href="#sym-note"/></svg>
+      <svg class="deco deco--twinkle" style="--x:91%;--y:12%;--size:46px;--deco-fill:#FFFFFF;--delay:-.3s"><use href="#sym-sparkle"/></svg>
+      <svg class="deco deco--spin" style="--x:88%;--y:74%;--size:38px;--deco-fill:#FF86A8;--delay:-2s"><use href="#sym-star"/></svg>
+      <svg class="deco deco--float" style="--x:7%;--y:76%;--size:36px;--deco-fill:#5ED6F5;--delay:-.8s"><use href="#sym-ring"/></svg>
+    </div>
+    <div class="section__inner">
+      <header class="sec-head">
+        <p class="sec-head__tag sec-head__tag--blue">START UP GUIDE</p>
+        <h1 id="pg-title" class="sec-head__title"><span class="pop-text pop-text--cyan">HOW TO STUDY</span></h1>
+        <p class="sec-head__plate">学習の進め方</p>
+      </header>
+
+      <p class="pg-first"><span class="pg-first__badge">はじめての人へ</span><span>START UPサイトを初めて使う人は、<b>まずこのページ</b>を上から順に読もう！</span></p>
+
+      <nav class="pg-jump" aria-label="このページの項目">
+        <a class="c-yellow" href="#first">最初にやること</a>
+        <a class="c-green" href="#home">ホーム画面に追加</a>
+        <a class="c-blue" href="#how">学習の進め方</a>
+        <a class="c-red" href="#cycle">攻略サイクル</a>
+        <a class="c-orange" href="#winter">冬休みのミッション</a>
+        <a class="c-cyan" href="#march">3月までの方針</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section--guide pg-guide" aria-label="学習の進め方">
+    <div class="section__deco" aria-hidden="true">
+      <svg class="deco deco--float" style="--x:4%;--y:6%;--size:44px;--deco-fill:#2F95F2;--delay:-1.5s"><use href="#sym-note"/></svg>
+      <svg class="deco deco--twinkle" style="--x:92%;--y:30%;--size:40px;--deco-fill:#FFFFFF;--delay:-.3s"><use href="#sym-sparkle"/></svg>
+      <svg class="deco deco--float" style="--x:90%;--y:92%;--size:36px;--deco-fill:#FF86A8;--delay:-2.4s"><use href="#sym-ring"/></svg>
+    </div>
+    <div class="section__inner">
+
+      <!-- 1. 最初にやること（6ステップ） -->
+      <div id="first" class="guide-block">
+        <h2 class="guide-h"><span class="guide-h__en">FIRST STEP</span>最初にやること</h2>
+        <ol class="first-steps">
+          <li class="first-step c-yellow reveal"><span class="first-step__no">1</span><p>START UPサイトを iPadの<b>ホーム画面に追加</b>する<a class="first-step__link" href="#home">追加のしかた</a></p></li>
+          <li class="first-step c-red reveal"><span class="first-step__no">2</span><p><a href="presentation.html">PRESENTATION</a> から<b>完全版スライド</b>を見る</p></li>
+          <li class="first-step c-blue reveal"><span class="first-step__no">3</span><p>Life is Tech Lesson の<b>AIドリル・共通テスト模試</b>にログインする<a class="first-step__link" href="study.html">ログインはこちら</a></p></li>
+          <li class="first-step c-cyan reveal"><span class="first-step__no">4</span><p><b>初回診断テスト</b>（<span data-tpl="{num:diagnosticTotal}">20</span>問）を受ける</p></li>
+          <li class="first-step c-green reveal"><span class="first-step__no">5</span><p>自分の<b>弱点</b>を確認する</p></li>
+          <li class="first-step c-yellow reveal"><span class="first-step__no">6</span><p><b>苦手な分野のドリル</b>から学習を始める</p></li>
+        </ol>
+      </div>
+
+      <!-- 1-2. iPad のホーム画面に追加（手順は js/config.js の homescreen から表示。下の文字は JS が動かないときの予備） -->
+      <div id="home" class="guide-block">
+        <div data-render="homescreen">
+          <h2 class="guide-h"><span class="guide-h__en">HOME</span>iPadのホーム画面に追加しよう！</h2>
+          <ol class="hs-fallback">
+            <li>配信されたURLまたはQRコードから、Safariでサイトを開く</li>
+            <li>画面右上の共有アイコン（四角から上向きの矢印が出ているアイコン）を押す</li>
+            <li>「ホーム画面に追加」を選ぶ</li>
+            <li>確認画面で「追加」を押す</li>
+            <li>ホーム画面に追加されたアイコンから、サイトが開けることを確認する</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 2. 学習の進め方（AIドリルとレッスンの使い分け） -->
+      <div id="how" class="guide-block">
+        <h2 class="guide-h"><span class="guide-h__en">HOW TO STUDY</span>学習の進め方</h2>
+        <p class="g-how__lead">2年生は情報Ⅰの授業がありません。<br class="br-sp">冬休みから3月まで、<b>Life is Tech Lesson</b> で各自で学習を進めます。</p>
+        <div class="g-how">
+          <div class="g-tool c-blue reveal">
+            <span class="g-tool__icon" data-icon="find"></span>
+            <div class="g-tool__body">
+              <p class="g-tool__tag">まずはこちら</p>
+              <h3 class="g-tool__name">AIドリル</h3>
+              <p class="g-tool__role">問題演習・弱点発見</p>
+              <p class="g-tool__text">練習問題を解いて、自分の弱点を見つける。<br>確認テスト・共通テスト模試もここで受けます。</p>
+            </div>
+          </div>
+          <p class="g-how__arrow" aria-hidden="true"><span>分からない<br>ときは</span></p>
+          <div class="g-tool c-red reveal">
+            <span class="g-tool__icon" data-icon="learn"></span>
+            <div class="g-tool__body">
+              <p class="g-tool__tag g-tool__tag--opt">必要に応じて</p>
+              <h3 class="g-tool__name">レッスン</h3>
+              <p class="g-tool__role">基礎からの学び直し</p>
+              <p class="g-tool__text">ドリルだけでは理解できないときは、<br>レッスンで基礎から学び直します。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 情報Ⅰ攻略サイクル -->
+      <div id="cycle" class="guide-block">
+        <h2 class="guide-h"><span class="guide-h__en">CYCLE</span>情報Ⅰ攻略サイクル</h2>
+        <div class="cycle">
+          <ol class="cycle__steps">
+            <li class="cycle__step c-blue reveal">
+              <span class="cycle__num">STEP <b>1</b></span>
+              <span class="cycle__icon" data-icon="find"></span>
+              <span class="cycle__en"><span class="pop-text pop-text--card">FIND!</span></span>
+              <span class="cycle__mode">ドリルモード</span>
+              <span class="cycle__text">ドリルで<br>弱点発見！</span>
+            </li>
+            <li class="cycle__step c-red reveal">
+              <span class="cycle__num">STEP <b>2</b></span>
+              <span class="cycle__icon" data-icon="learn"></span>
+              <span class="cycle__en"><span class="pop-text pop-text--card">LEARN!</span></span>
+              <span class="cycle__mode">レッスンモード</span>
+              <span class="cycle__text"><small class="cycle__opt">必要に応じて</small>レッスンで<br>弱点克服！</span>
+            </li>
+            <li class="cycle__step c-green reveal">
+              <span class="cycle__num">STEP <b>3</b></span>
+              <span class="cycle__icon" data-icon="check"></span>
+              <span class="cycle__en"><span class="pop-text pop-text--card">CHECK!</span></span>
+              <span class="cycle__mode">ドリルモード</span>
+              <span class="cycle__text">再びドリルで<br>理解度確認！</span>
+            </li>
+          </ol>
+          <div class="cycle__loop" aria-hidden="true"><span class="cycle__loop-head"></span></div>
+          <p class="cycle__repeat">
+            <svg class="cycle__repeat-icon" aria-hidden="true"><use href="#sym-loop"/></svg>
+            <span><b>REPEAT!!</b> STEP 1 にもどって、繰り返す！</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 4. 冬休みの2大ミッション（日程は js/schedule-data.js から） -->
+      <div id="winter" class="guide-block">
+        <h2 class="guide-h"><span class="guide-h__en">WINTER MISSION</span>冬休みの2大ミッション</h2>
+        <div class="g-missions">
+          <div class="g-mission c-red reveal">
+            <p class="g-mission__tag">MISSION 01</p>
+            <p class="g-mission__name">AIドリル 練習問題</p>
+            <p class="g-mission__goal">全<b data-tpl="{num:drillTotal}">897</b>問</p>
+            <p class="g-mission__when">目標期限：<span data-tpl="{drill:jmdw}">1月6日（水）</span></p>
+          </div>
+          <div class="g-mission c-orange reveal">
+            <p class="g-mission__tag">MISSION 02</p>
+            <p class="g-mission__name">共通テスト模試</p>
+            <p class="g-mission__goal">全<b data-tpl="{num:mockCount}">2</b>回分</p>
+            <p class="g-mission__where">受験は「AIドリル・共通テスト模試」から</p>
+            <p class="g-mission__when">第1回 <span data-tpl="{mock1:flow}">12/28配信→12/31まで</span><br>第2回 <span data-tpl="{mock2:flow}">1/4配信→1/7まで</span></p>
+          </div>
+          <a class="g-go c-cyan reveal" href="schedule.html">
+            <span class="g-go__icon" data-icon="schedule"></span>
+            <span class="g-go__text">くわしい日程・1日の問題数は<b>SCHEDULE</b></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 5. 3月までの学習方針（ロードマップ。日付は js/schedule-data.js から） -->
+      <div id="march" class="guide-block">
+        <h2 class="guide-h"><span class="guide-h__en">ROAD TO NEXT STAGE</span>3月までの学習方針</h2>
+        <ol class="g-phases g-phases--road">
+          <li class="g-phase c-cyan reveal"><span class="g-phase__when">冬休み</span><span class="g-phase__icon" data-icon="find"></span><b class="g-phase__what">弱点発見</b><span class="g-phase__note">AIドリル・共通テスト模試で<br>苦手を見つける</span></li>
+          <li class="g-phase c-yellow reveal"><span class="g-phase__when">1月</span><span class="g-phase__icon" data-icon="learn"></span><b class="g-phase__what">弱点克服</b><span class="g-phase__note"><span data-tpl="{test:md}">1/12</span> 情報Ⅰ実力考査で<br>実力を確認</span></li>
+          <li class="g-phase c-red is-target reveal"><span class="g-phase__when">2月</span><span class="g-phase__icon" data-icon="check"></span><b class="g-phase__what">共通テスト模試</b><span class="g-phase__note"><b data-tpl="{kyotsu-feb:pair-md}">2/6・7</b> に挑戦！<br>結果を分析する</span></li>
+          <li class="g-phase c-green reveal"><span class="g-phase__when">3月</span><span class="g-phase__icon" data-icon="learn"></span><b class="g-phase__what">弱点克服を継続</b><span class="g-phase__note">受験生になる準備</span></li>
+          <li class="g-phase c-orange reveal"><span class="g-phase__when">4月</span><span class="g-phase__icon" data-icon="guide"></span><b class="g-phase__what">3年生スタート</b><span class="g-phase__note">受験生として<br>NEXT STAGE!!</span></li>
+        </ol>
+        <div class="g-target reveal">
+          <p class="g-target__tag">TARGET!!</p>
+          <div class="g-target__body">
+            <p class="g-target__name">情報Ⅰ 共通テスト模試</p>
+            <p class="g-target__date" data-tpl="{kyotsu-feb:pair-jmdw}">2月6日（土）・7日（日）</p>
+          </div>
+          <p class="g-target__text">冬休みの AIドリル・共通テスト模試（Life is Tech）と、<span data-tpl="{test:jmdw}">1月12日（火）</span>の情報Ⅰ実力考査は、ここに向けた準備です。<br>結果に一喜一憂せず、<b>3月まで弱点克服を続けよう！</b></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       次に見るページ（PRESENTATION・SCHEDULE・LET'S STUDY!）
+       =========================================================== -->
+  <section class="section pg-next" aria-labelledby="next-title">
+    <div class="section__inner">
+      <h2 id="next-title" class="pg-h"><span class="pg-h__en">NEXT!</span>次は、このページへ</h2>
+      <div class="pg-links">
+        <a class="pg-link reveal" data-menu="presentation" href="presentation.html">
+          <span class="pg-link__icon" data-menu-icon></span>
+          <span class="pg-link__body">
+            <span class="pg-link__title" data-menu-title>PRESENTATION</span>
+            <span class="pg-link__sub" data-menu-sub>学年集会スライド</span>
+            <span class="pg-link__text">ログインのしかた・くわしい操作方法は<b>完全版スライド</b>で確認！</span>
+          </span>
+        </a>
+        <a class="pg-link reveal" data-menu="schedule" href="schedule.html">
+          <span class="pg-link__icon" data-menu-icon></span>
+          <span class="pg-link__body">
+            <span class="pg-link__title" data-menu-title>SCHEDULE</span>
+            <span class="pg-link__sub" data-menu-sub>学習カレンダー</span>
+            <span class="pg-link__text">模試の配信日・受験期限と、<b>1日に解く問題数</b>をチェック！</span>
+          </span>
+        </a>
+        <a class="pg-link reveal" data-menu="study" href="study.html">
+          <span class="pg-link__icon" data-menu-icon></span>
+          <span class="pg-link__body">
+            <span class="pg-link__title" data-menu-title>LET'S STUDY!</span>
+            <span class="pg-link__sub" data-menu-sub>学習スタート</span>
+            <span class="pg-link__text">AIドリル・共通テスト模試／レッスンに<b>ログイン</b>して、学習スタート！</span>
+          </span>
+        </a>
+      </div>
+      <div class="pg-help" data-render="help" data-help="mini"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =============================================================
+     フッター（共通）
+     ============================================================= -->
+<footer class="site-footer">
+  <div class="site-footer__stripe" aria-hidden="true"></div>
+  <div class="site-footer__inner">
+    <nav class="fnav" aria-label="サイトのメニュー"><ul class="fnav__list" data-render="footnav"></ul></nav>
+    <p class="footer-logo">
+      <span class="footer-logo__lab">T-DX Lab</span>
+      <span class="footer-logo__name">情報Ⅰ <b>START UP</b></span>
+    </p>
+    <p class="site-footer__sub" data-config="subtitle">高校2年生から始める情報Ⅰ受験対策</p>
+    <p class="site-footer__note">Life is Tech Lesson は ライフイズテック株式会社 のサービスです。</p>
+    <p class="site-footer__copy">&copy; <span data-config="copyrightYear">2026</span> <span data-config="owner">T-DX Lab</span></p>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" aria-label="ページの先頭へ戻る"><span aria-hidden="true">PAGE<br>TOP</span></a>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<!-- スマホ・iPad縦向き用メニュー -->
+<div id="menu-overlay" class="menu-overlay" role="dialog" aria-modal="true" aria-label="メニュー" hidden>
+  <div class="menu-overlay__panel">
+    <p class="menu-overlay__title"><span class="pop-text pop-text--yellow">MENU</span></p>
+    <ul class="menu-overlay__list" data-render="overlay"></ul>
+    <button class="menu-overlay__close" type="button">とじる <span aria-hidden="true">✕</span></button>
+  </div>
+</div>
+
+</body>
+</html>

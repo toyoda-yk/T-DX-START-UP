@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SCHEDULE 学習カレンダー｜T-DX Lab｜情報Ⅰ START UP</title>
+  <meta name="description" content="冬休みから3月までの学習予定（共通テスト模試・AIドリルの期限・情報Ⅰ実力考査・2月の情報Ⅰ共通テスト模試・BATTLE公開日・修了式までのカウントダウン）と、1日に解く問題数の計算。">
+  <meta name="theme-color" content="#EE3445">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="情報Ⅰ START UP">
+  <meta name="application-name" content="情報Ⅰ START UP">
+
+  <!-- フォント：Titan One（英字）／Mochiy Pop One（和文ポップ）／M PLUS Rounded 1c（本文） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Mochiy+Pop+One&family=Titan+One&display=swap">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/schedule.css">
+  <script>document.documentElement.classList.add('js'); window.SITE_BASE = '../';</script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/schedule-data.js" defer></script>
+  <script src="../js/plan.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/schedule.js" defer></script>
+</head>
+<body class="sc-page" data-page="schedule">
+
+<!-- =============================================================
+     学習カレンダー（SCHEDULE）
+     ・予定の日付・名前・問題数は js/schedule-data.js から自動で表示されます（このファイルに日付は書きません）。
+     ・日程の変更は、教員メニューの「SCHEDULE MANAGEMENT」で行います。
+     ============================================================= -->
+
+<!-- 飾りパーツ（トップページと同じSVGスプライトの一部） -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sym-sparkle" viewBox="0 0 100 100">
+      <path d="M50 4C54 36 64 46 96 50C64 54 54 64 50 96C46 64 36 54 4 50C36 46 46 36 50 4Z"
+            style="fill:var(--deco-fill,#C9D6FF)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sym-star" viewBox="0 0 100 100">
+      <path d="M50 6L61 37L95 38L68 58L78 92L50 72L22 92L32 58L5 38L39 37Z"
+            style="fill:var(--deco-fill,#FFE53B)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sym-note" viewBox="0 0 100 100">
+      <path d="M57 72V16Q57 9 64 11Q88 19 90 44Q80 31 68 31V72Z"
+            style="fill:var(--deco-fill,#2F95F2)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="40" cy="72" r="22" style="fill:var(--deco-fill,#2F95F2)" stroke="#14298D" stroke-width="6"/>
+      <circle cx="40" cy="72" r="11" fill="#fff" stroke="#14298D" stroke-width="5"/>
+    </symbol>
+    <symbol id="sym-ring" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="34" fill="none" stroke="#14298D" stroke-width="20"/>
+      <circle cx="50" cy="50" r="34" fill="none" style="stroke:var(--deco-fill,#FF86A8)" stroke-width="10"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#calendar">カレンダーへスキップ</a>
+
+<!-- =============================================================
+     ヘッダー
+     ============================================================= -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="header-logo" href="../index.html" aria-label="T-DX Lab 情報Ⅰ START UP（トップページへ）">
+      <span class="header-logo__lab">T-DX Lab</span>
+      <span class="header-logo__name">情報Ⅰ <b>START UP</b></span>
+    </a>
+
+    <nav class="gnav" aria-label="メインメニュー">
+      <ul class="gnav__list" data-render="gnav"></ul>
+    </nav>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-overlay">
+      <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menu-btn__label">MENU</span>
+    </button>
+  </div>
+</header>
+
+<!-- INFOバー（お知らせは js/config.js の news で変更） -->
+<div class="ticker" role="region" aria-label="お知らせ">
+  <p class="ticker__label">INFO</p>
+  <div class="ticker__viewport">
+    <div class="ticker__track" data-render="ticker"></div>
+  </div>
+</div>
+
+<!-- パンくずリスト（TOP ▶ このページ） -->
+<nav class="crumb" aria-label="現在の位置" data-render="crumb">
+  <ol class="crumb__list"><li class="crumb__item"><a class="crumb__top" href="../index.html">TOP</a></li><li class="crumb__item"><span class="crumb__here" aria-current="page"><b>SCHEDULE</b></span></li></ol>
+</nav>
+
+<main id="top">
+
+  <!-- ===========================================================
+       見出し・次の予定
+       =========================================================== -->
+  <section class="section sc-hero" aria-labelledby="sc-title">
+    <div class="section__deco" aria-hidden="true">
+      <svg class="deco deco--twinkle" style="--x:5%;--y:16%;--size:46px;--deco-fill:#FFE53B;--delay:-.4s"><use href="#sym-sparkle"/></svg>
+      <svg class="deco deco--float" style="--x:92%;--y:12%;--size:54px;--deco-fill:#5ED6F5;--delay:-1.2s"><use href="#sym-note"/></svg>
+      <svg class="deco deco--spin" style="--x:88%;--y:78%;--size:40px;--deco-fill:#FF86A8;--delay:-2s"><use href="#sym-ring"/></svg>
+      <svg class="deco deco--twinkle" style="--x:8%;--y:82%;--size:34px;--deco-fill:#FFFFFF;--delay:-1.6s"><use href="#sym-star"/></svg>
+    </div>
+    <div class="section__inner">
+      <header class="sec-head">
+        <p class="sec-head__tag">STUDY CALENDAR</p>
+        <h1 id="sc-title" class="sec-head__title"><span class="pop-text pop-text--yellow">SCHEDULE</span></h1>
+        <p class="sec-head__plate">学習カレンダー</p>
+      </header>
+      <p class="sc-lead">冬休みから3月までの予定をチェック！<br>日付や予定をタップすると、くわしい内容が見られます。</p>
+
+      <div class="sc-next" aria-labelledby="sc-next-title">
+        <div class="sc-next__head">
+          <h2 id="sc-next-title" class="sc-next__title">NEXT!</h2>
+          <p class="sc-next__today">今日は <b data-sc-today>—</b></p>
+        </div>
+        <ol class="sc-next__list" data-sc-next>
+          <li class="sc-next__empty">予定を読み込んでいます…</li>
+        </ol>
+      </div>
+
+      <nav class="sc-jump" aria-label="このページの項目">
+        <a class="c-red" href="#calendar">カレンダー</a>
+        <a class="c-blue" href="#list">今月の予定</a>
+        <a class="c-yellow" href="#pace">1日の問題数</a>
+        <a class="c-purple sc-jump__page" href="help.html">質問のしかた（HELP!!）</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       カレンダー（12月〜3月）
+       =========================================================== -->
+  <section id="calendar" class="section sc-cal-sec" aria-label="学習カレンダー">
+    <div class="section__inner">
+      <div class="sc-cal" data-sc-cal>
+        <div class="sc-cal__bar">
+          <button class="sc-cal__nav sc-cal__nav--prev" type="button" data-sc-prev aria-label="前の月">
+            <span aria-hidden="true">◀</span><span class="sc-cal__nav-text">前の月</span>
+          </button>
+          <h2 class="sc-cal__month" aria-live="polite" data-sc-month>—</h2>
+          <button class="sc-cal__nav sc-cal__nav--next" type="button" data-sc-nextmonth aria-label="次の月">
+            <span class="sc-cal__nav-text">次の月</span><span aria-hidden="true">▶</span>
+          </button>
+        </div>
+        <div class="sc-tabs" role="group" aria-label="表示する月" data-sc-tabs></div>
+        <div class="sc-cal__notes" data-sc-notes></div>
+        <div class="sc-grid" data-sc-grid>
+          <noscript><p class="noscript">カレンダーを表示するには JavaScript を有効にしてください。</p></noscript>
+        </div>
+        <ul class="sc-legend" aria-label="色の見かた" data-sc-legend></ul>
+        <p class="sc-cal__hint">日付をタップすると、その日の予定がくわしく見られます。（祝日は表示していません）</p>
+      </div>
+
+      <!-- その月の重要な予定（スマホではこちらが見やすい） -->
+      <div id="list" class="sc-list">
+        <h2 class="sc-list__title"><span data-sc-list-month>この月</span>の重要な予定</h2>
+        <ol class="sc-list__items" data-sc-list></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       1日に解く問題数（ペース計算）
+       =========================================================== -->
+  <section id="pace" class="section sc-pace-sec" aria-labelledby="pace-title">
+    <div class="section__deco" aria-hidden="true">
+      <svg class="deco deco--float" style="--x:6%;--y:14%;--size:44px;--deco-fill:#FF86A8;--delay:-.6s"><use href="#sym-note"/></svg>
+      <svg class="deco deco--twinkle" style="--x:93%;--y:20%;--size:40px;--deco-fill:#FFE53B;--delay:-1.4s"><use href="#sym-sparkle"/></svg>
+    </div>
+    <div class="section__inner">
+      <header class="sec-head">
+        <p class="sec-head__tag sec-head__tag--blue">MISSION 01</p>
+        <h2 id="pace-title" class="sec-head__title"><span class="pop-text pop-text--yellow">PACE CHECK</span></h2>
+        <p class="sec-head__plate">1日に解く問題数を計算しよう</p>
+      </header>
+
+      <div class="pace" data-pace>
+        <dl class="pace__goal">
+          <div class="pace__goal-item">
+            <dt>目標</dt>
+            <dd>AIドリル 練習問題 <b class="pace__big" data-tpl="{num:drillTotal}">897</b>問</dd>
+          </div>
+          <div class="pace__goal-item">
+            <dt>目標期限</dt>
+            <dd><b data-tpl="{drill:ymdw}">2027年1月6日（水）</b></dd>
+          </div>
+        </dl>
+
+        <div class="pace__input">
+          <label class="pace__label" for="pace-done">今までに解いた練習問題の数</label>
+          <div class="pace__field">
+            <input id="pace-done" class="pace__num" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="5" placeholder="0" aria-describedby="pace-error pace-rule">
+            <span class="pace__unit">問</span>
+            <button class="pace__reset" type="button" data-pace-reset>0にもどす</button>
+          </div>
+          <p id="pace-error" class="pace__error" role="alert" aria-live="assertive" data-pace-error></p>
+        </div>
+
+        <div class="pace__result" aria-live="polite">
+          <div class="pace__cell">
+            <p class="pace__cell-label">残りの問題数</p>
+            <p class="pace__cell-val"><b data-pace-rest>897</b>問</p>
+          </div>
+          <div class="pace__cell">
+            <p class="pace__cell-label">期限までの日数<small>（今日をふくむ）</small></p>
+            <p class="pace__cell-val"><b data-pace-days>—</b>日</p>
+          </div>
+          <div class="pace__cell pace__cell--main">
+            <p class="pace__cell-label">1日に解く問題数</p>
+            <p class="pace__cell-val"><b data-pace-per>—</b><span data-pace-per-unit>問</span></p>
+          </div>
+        </div>
+
+        <div class="pace__exp" aria-hidden="true">
+          <span class="pace__exp-label">EXP</span>
+          <span class="pace__exp-track"><span class="pace__exp-bar" data-pace-bar></span></span>
+          <span class="pace__exp-val" data-pace-pct>0%</span>
+        </div>
+
+        <p class="pace__msg" data-pace-msg>解いた問題の数を入れると、1日に解く問題数を計算します。</p>
+
+        <p class="pace__example">例：<span class="pace__ex"><span data-tpl="{assembly:jmd}">12月15日</span>から始めると 1日<b data-tpl="{perday:assembly}">39</b>問、</span><span class="pace__ex"><span data-tpl="{winter:jmd}">12月25日</span>から始めると 1日<b data-tpl="{perday:winter}">69</b>問</span></p>
+
+        <div id="pace-rule" class="pace__rules">
+          <p class="pace__rules-title">数える問題・数えない問題</p>
+          <ul>
+            <li class="is-ok"><b>数える</b>：用語理解・基礎・応用の<b>練習問題</b>（同じ問題を何回解いても<b>1問</b>として数える）</li>
+            <li class="is-ng"><b>数えない</b>：初回診断テスト・確認テスト・実践問題・共通テスト模試</li>
+          </ul>
+        </div>
+        <p class="pace__note">※ 入力した数は、この端末のブラウザの中にだけ保存されます（どこにも送信されません）。BATTLE のランキングとは関係ありません。<br>※ 1日に解く問題数は「残りの問題数 ÷ 期限までの日数（今日と期限の日をふくむ）」で、小数点以下を切り上げています。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       HELP!!（短い案内：くわしい質問方法は HELP!! のページ pages/help.html）
+       =========================================================== -->
+  <section id="help" class="section section--help sc-help" aria-label="困ったときの質問方法">
+    <div class="section__inner">
+      <div class="sc-help__mini" data-render="help" data-help="mini"></div>
+      <noscript><p class="noscript">困ったときは、Teams「80回生★情報ⅠSTART UP」チームの「質問（先生へ）」チャネルに、必ず＠（メンション機能）で豊田先生を選んで書き込んでください。</p></noscript>
+      <p class="sc-back"><a class="sc-back__btn" href="../index.html">トップページへもどる</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- =============================================================
+     フッター
+     ============================================================= -->
+<footer class="site-footer">
+  <div class="site-footer__stripe" aria-hidden="true"></div>
+  <div class="site-footer__inner">
+    <nav class="fnav" aria-label="サイトのメニュー"><ul class="fnav__list" data-render="footnav"></ul></nav>
+    <p class="footer-logo">
+      <span class="footer-logo__lab">T-DX Lab</span>
+      <span class="footer-logo__name">情報Ⅰ <b>START UP</b></span>
+    </p>
+    <p class="site-footer__sub" data-config="subtitle">高校2年生から始める情報Ⅰ受験対策</p>
+    <p class="site-footer__note">Life is Tech Lesson は ライフイズテック株式会社 のサービスです。</p>
+    <p class="site-footer__copy">&copy; <span data-config="copyrightYear">2026</span> <span data-config="owner">T-DX Lab</span></p>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" aria-label="ページの先頭へ戻る"><span aria-hidden="true">PAGE<br>TOP</span></a>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<!-- スマホ・iPad縦向き用メニュー -->
+<div id="menu-overlay" class="menu-overlay" role="dialog" aria-modal="true" aria-label="メニュー" hidden>
+  <div class="menu-overlay__panel">
+    <p class="menu-overlay__title"><span class="pop-text pop-text--yellow">MENU</span></p>
+    <ul class="menu-overlay__list" data-render="overlay"></ul>
+    <button class="menu-overlay__close" type="button">とじる <span aria-hidden="true">✕</span></button>
+  </div>
+</div>
+
+<!-- 予定のくわしい内容（日付・予定をタップすると表示） -->
+<div class="sc-modal" data-sc-modal hidden>
+  <div class="sc-modal__backdrop" data-sc-close></div>
+  <div class="sc-modal__panel" role="dialog" aria-modal="true" aria-labelledby="sc-modal-title" tabindex="-1">
+    <div class="sc-modal__head">
+      <h2 id="sc-modal-title" class="sc-modal__title" data-sc-modal-title>予定</h2>
+      <button class="sc-modal__close" type="button" data-sc-close>とじる <span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="sc-modal__body" data-sc-modal-body></div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="ja" class="deck-html">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>学年集会スライド｜T-DX Lab｜情報Ⅰ START UP</title>
+  <meta name="description" content="高校2年生 学年集会スライド「情報Ⅰ START UP」。冬休みからの情報Ⅰ学習の進め方を説明します。">
+  <meta name="theme-color" content="#0B1A66">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="情報Ⅰ START UP">
+  <meta name="application-name" content="情報Ⅰ START UP">
+
+  <!-- フォント：Titan One（英字）／Mochiy Pop One（和文ポップ）／M PLUS Rounded 1c（本文） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Mochiy+Pop+One&family=Titan+One&display=swap">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/slides.css">
+  <script>document.documentElement.classList.add('js'); window.SITE_BASE = '../';</script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/schedule-data.js" defer></script>
+  <script src="../js/plan.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/qr.js" defer></script>
+  <script src="../js/slides.js" defer></script>
+</head>
+<body class="deck-page">
+
+<!-- =============================================================
+     共通の飾りパーツ（トップページと同じSVGスプライト）
+     ============================================================= -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sym-sparkle" viewBox="0 0 100 100">
+      <path d="M50 4C54 36 64 46 96 50C64 54 54 64 50 96C46 64 36 54 4 50C36 46 46 36 50 4Z"
+            style="fill:var(--deco-fill,#C9D6FF)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sym-star" viewBox="0 0 100 100">
+      <path d="M50 6L61 37L95 38L68 58L78 92L50 72L22 92L32 58L5 38L39 37Z"
+            style="fill:var(--deco-fill,#FFE53B)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sym-note" viewBox="0 0 100 100">
+      <path d="M57 72V16Q57 9 64 11Q88 19 90 44Q80 31 68 31V72Z"
+            style="fill:var(--deco-fill,#2F95F2)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="40" cy="72" r="22" style="fill:var(--deco-fill,#2F95F2)" stroke="#14298D" stroke-width="6"/>
+      <circle cx="40" cy="72" r="11" fill="#fff" stroke="#14298D" stroke-width="5"/>
+    </symbol>
+    <symbol id="sym-ring" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="34" fill="none" stroke="#14298D" stroke-width="20"/>
+      <circle cx="50" cy="50" r="34" fill="none" style="stroke:var(--deco-fill,#FF86A8)" stroke-width="10"/>
+    </symbol>
+    <symbol id="sym-loop" viewBox="0 0 100 100">
+      <path d="M78 54A29 29 0 1 1 66 26" fill="none" stroke="#14298D" stroke-width="16" stroke-linecap="round"/>
+      <path d="M78 54A29 29 0 1 1 66 26" fill="none" style="stroke:var(--deco-fill,#FFE53B)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M56 10L84 22L62 42Z" style="fill:var(--deco-fill,#FFE53B)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <!-- スライド用：iPad -->
+    <symbol id="sym-ipad" viewBox="0 0 100 100">
+      <rect x="18" y="6" width="64" height="88" rx="10" fill="#fff" stroke="#14298D" stroke-width="6"/>
+      <rect x="26" y="15" width="48" height="66" rx="4" style="fill:var(--deco-fill,#BDEFFC)" stroke="#14298D" stroke-width="4"/>
+      <circle cx="50" cy="87.5" r="3" fill="#14298D"/>
+    </symbol>
+    <!-- スライド用：かぎ -->
+    <symbol id="sym-lock" viewBox="0 0 100 100">
+      <path d="M30 46V32a20 20 0 0 1 40 0v14" fill="none" stroke="#14298D" stroke-width="16" stroke-linecap="round"/>
+      <path d="M30 46V32a20 20 0 0 1 40 0v14" fill="none" stroke="#DDE6FF" stroke-width="7" stroke-linecap="round"/>
+      <rect x="16" y="44" width="68" height="50" rx="12" style="fill:var(--deco-fill,#FFE53B)" stroke="#14298D" stroke-width="6"/>
+      <circle cx="50" cy="64" r="7" fill="#14298D"/>
+      <path d="M50 66V80" stroke="#14298D" stroke-width="7" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="deck" role="region" aria-roledescription="スライドショー" aria-label="学年集会スライド">
+  <div class="deck__frame">
+    <div class="deck__canvas" data-shot-base="../assets/slides/screens/">
+
+<!-- ███████████████████████████████████████████████████████████
+     OPENING
+     ███████████████████████████████████████████████████████████ -->
+
+      <!-- 1. タイトル -->
+      <section class="slide bg-burst lay-center" data-slide="title" data-part="00" data-title="タイトル">
+        <div class="slide-deco" aria-hidden="true">
+          <svg class="deco deco--twinkle" style="--x:9%;--y:12%;--size:80px;--deco-fill:#C9D6FF;--delay:-.4s"><use href="#sym-sparkle"/></svg>
+          <svg class="deco deco--twinkle" style="--x:86%;--y:10%;--size:96px;--deco-fill:#BDEFFC;--delay:-1.2s"><use href="#sym-sparkle"/></svg>
+          <svg class="deco deco--spin" style="--x:16%;--y:30%;--size:70px;--deco-fill:#FFE53B;--delay:-3s"><use href="#sym-star"/></svg>
+          <svg class="deco deco--spin" style="--x:81%;--y:30%;--size:60px;--deco-fill:#FF86A8;--delay:-1.4s"><use href="#sym-star"/></svg>
+          <svg class="deco" style="--x:5%;--y:46%;--size:100px;--deco-fill:#2F95F2;--delay:-1s"><use href="#sym-note"/></svg>
+          <svg class="deco" style="--x:90%;--y:44%;--size:96px;--deco-fill:#4CCF6A;--delay:-2.2s"><use href="#sym-note"/></svg>
+          <svg class="deco" style="--x:22%;--y:84%;--size:60px;--deco-fill:#FF86A8;--delay:-.6s"><use href="#sym-ring"/></svg>
+          <svg class="deco" style="--x:75%;--y:86%;--size:56px;--deco-fill:#5ED6F5;--delay:-1.8s"><use href="#sym-ring"/></svg>
+        </div>
+
+        <!-- タイトルロゴ（トップページと同じ仮ロゴ）：js/config.js の images.titleLogo で差し替え -->
+        <h1 class="open-logo" data-asset="titleLogo" data-alt="T-DX Lab｜情報Ⅰ START UP" data-logo-source>
+          <span class="visually-hidden">T-DX Lab｜情報Ⅰ START UP</span>
+          <svg class="title-logo" viewBox="0 8 1000 532" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="lg-yellow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFF7A8"/>
+                <stop offset="0.36" stop-color="#FFE53B"/>
+                <stop offset="0.72" stop-color="#FFC229"/>
+                <stop offset="1" stop-color="#FF9A1F"/>
+              </linearGradient>
+              <pattern id="pt-rainbow" patternUnits="userSpaceOnUse" x="0" y="0" width="240" height="640">
+                <rect width="240" height="640" fill="#2F95F2"/>
+                <path d="M0 0V448Q60 436 120 448T240 448V0Z" fill="#4CCF6A"/>
+                <path d="M0 0V420Q60 408 120 420T240 420V0Z" fill="#FFE53B"/>
+                <path d="M0 0V394Q60 382 120 394T240 394V0Z" fill="#FF86A8"/>
+              </pattern>
+              <g id="w-joho-a" font-family="'Mochiy Pop One','Hiragino Maru Gothic ProN','M PLUS Rounded 1c',sans-serif" font-size="206" text-anchor="middle">
+                <text x="319" y="318" transform="rotate(-3 319 232)">情</text>
+                <text x="537" y="320" transform="rotate(2 537 232)">報</text>
+                <path transform="translate(-12 0) rotate(-2 729 237)" d="M685 148H773Q785 148 785 160V172Q785 184 773 184H756V290H773Q785 290 785 302V314Q785 326 773 326H685Q673 326 673 314V302Q673 290 685 290H702V184H685Q673 184 673 172V160Q673 148 685 148Z"/>
+              </g>
+              <rect id="tile-face" x="-98" y="-98" width="196" height="196" rx="44"/>
+              <rect id="tile-body" x="-98" y="-98" width="196" height="206" rx="44"/>
+              <g id="w-startup" font-family="'Titan One','Arial Rounded MT Bold','M PLUS Rounded 1c',sans-serif" font-size="138" text-anchor="middle">
+                <text x="168" y="472" transform="rotate(-8 168 422)">S</text>
+                <text x="252" y="460" transform="rotate(4 252 410)">T</text>
+                <text x="342" y="470" transform="rotate(-4 342 420)">A</text>
+                <text x="439" y="458" transform="rotate(6 439 408)">R</text>
+                <text x="527" y="468" transform="rotate(-3 527 418)">T</text>
+                <text x="646" y="458" transform="rotate(-6 646 408)">U</text>
+                <text x="740" y="468" transform="rotate(5 740 418)">P</text>
+                <text x="809" y="452" transform="rotate(10 809 402)">!</text>
+                <text x="852" y="446" transform="rotate(14 852 396)">!</text>
+              </g>
+            </defs>
+            <use href="#sym-note" x="20" y="360" width="104" height="104" style="--deco-fill:#2F95F2"/>
+            <use href="#sym-note" x="884" y="250" width="96" height="96" style="--deco-fill:#4CCF6A"/>
+            <g class="title-logo__joho title-logo__joho--a">
+              <use href="#w-joho-a" transform="translate(5 7)" fill="#5ED6F5" stroke="#5ED6F5" stroke-width="34" stroke-linejoin="round"/>
+              <use href="#w-joho-a" fill="#FFB59A" stroke="#FFB59A" stroke-width="34" stroke-linejoin="round"/>
+              <use href="#w-joho-a" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="26" stroke-linejoin="round"/>
+              <use href="#w-joho-a" fill="#14298D" stroke="#14298D" stroke-width="11" stroke-linejoin="round"/>
+              <use href="#w-joho-a" fill="url(#lg-yellow)"/>
+            </g>
+            <g class="title-logo__joho title-logo__joho--b">
+              <g class="title-logo__tiles">
+                <g transform="translate(294 230) rotate(-6)">
+                  <use href="#tile-body" transform="translate(5 7)" fill="#5ED6F5" stroke="#5ED6F5" stroke-width="30" stroke-linejoin="round"/>
+                  <use href="#tile-body" fill="#FFB59A" stroke="#FFB59A" stroke-width="30" stroke-linejoin="round"/>
+                  <use href="#tile-body" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round"/>
+                  <use href="#tile-face" transform="translate(0 10)" fill="#B51E30" stroke="#14298D" stroke-width="8"/>
+                  <use href="#tile-face" fill="#EE3445" stroke="#14298D" stroke-width="8"/>
+                  <rect x="-74" y="-84" width="96" height="16" rx="8" fill="#FFFFFF" opacity=".4"/>
+                  <text y="54" font-family="'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif" font-weight="900" font-size="150" text-anchor="middle" fill="#FFFFFF" stroke="#14298D" stroke-width="10" stroke-linejoin="round" paint-order="stroke">情</text>
+                </g>
+                <g transform="translate(500 236) rotate(3)">
+                  <use href="#tile-body" transform="translate(5 7)" fill="#5ED6F5" stroke="#5ED6F5" stroke-width="30" stroke-linejoin="round"/>
+                  <use href="#tile-body" fill="#FFB59A" stroke="#FFB59A" stroke-width="30" stroke-linejoin="round"/>
+                  <use href="#tile-body" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round"/>
+                  <use href="#tile-face" transform="translate(0 10)" fill="#1B66C2" stroke="#14298D" stroke-width="8"/>
+                  <use href="#tile-face" fill="#2F95F2" stroke="#14298D" stroke-width="8"/>
+                  <rect x="-74" y="-84" width="96" height="16" rx="8" fill="#FFFFFF" opacity=".4"/>
+                  <text y="54" font-family="'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif" font-weight="900" font-size="150" text-anchor="middle" fill="#FFFFFF" stroke="#14298D" stroke-width="10" stroke-linejoin="round" paint-order="stroke">報</text>
+                </g>
+                <g transform="translate(706 226) rotate(-4)">
+                  <use href="#tile-body" transform="translate(5 7)" fill="#5ED6F5" stroke="#5ED6F5" stroke-width="30" stroke-linejoin="round"/>
+                  <use href="#tile-body" fill="#FFB59A" stroke="#FFB59A" stroke-width="30" stroke-linejoin="round"/>
+                  <use href="#tile-body" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round"/>
+                  <use href="#tile-face" transform="translate(0 10)" fill="#E0A800" stroke="#14298D" stroke-width="8"/>
+                  <use href="#tile-face" fill="#FFE53B" stroke="#14298D" stroke-width="8"/>
+                  <rect x="-74" y="-84" width="96" height="16" rx="8" fill="#FFFFFF" opacity=".55"/>
+                  <path fill="#14298D" d="M-38 -72H38Q48 -72 48 -62V-52Q48 -42 38 -42H22V42H38Q48 42 48 52V62Q48 72 38 72H-38Q-48 72 -48 62V52Q-48 42 -38 42H-22V-42H-38Q-48 -42 -48 -52V-62Q-48 -72 -38 -72Z"/>
+                </g>
+              </g>
+            </g>
+            <g class="title-logo__bob">
+              <g class="title-logo__word title-logo__word--startup" transform="rotate(-4 500 430)">
+                <use href="#w-startup" transform="translate(8 11)" fill="#5ED6F5" stroke="#5ED6F5" stroke-width="40" stroke-linejoin="round"/>
+                <use href="#w-startup" fill="#FFB59A" stroke="#FFB59A" stroke-width="40" stroke-linejoin="round"/>
+                <use href="#w-startup" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="31" stroke-linejoin="round"/>
+                <use href="#w-startup" fill="#14298D" stroke="#14298D" stroke-width="15" stroke-linejoin="round"/>
+                <use href="#w-startup" fill="url(#pt-rainbow)"/>
+              </g>
+            </g>
+            <g class="title-logo__tag" transform="rotate(-6 230 72)">
+              <rect x="105" y="39" width="250" height="66" rx="33" fill="#5ED6F5" transform="translate(5 7)"/>
+              <rect x="105" y="39" width="250" height="66" rx="33" fill="#FFB59A" stroke="#FFB59A" stroke-width="16"/>
+              <rect x="105" y="39" width="250" height="66" rx="33" fill="#14298D" stroke="#FFFFFF" stroke-width="8"/>
+              <text x="230" y="86" fill="#FFFFFF" font-family="'Titan One','Arial Rounded MT Bold',sans-serif" font-size="38" text-anchor="middle" textLength="190" lengthAdjust="spacingAndGlyphs">T-DX Lab</text>
+            </g>
+            <use class="title-logo__star" href="#sym-star" x="812" y="66" width="80" height="80" style="--deco-fill:#FFE53B"/>
+            <use href="#sym-sparkle" x="866" y="160" width="46" height="46" style="--deco-fill:#FFFFFF"/>
+            <use href="#sym-sparkle" x="124" y="214" width="40" height="40" style="--deco-fill:#FFFFFF"/>
+            <use href="#sym-star" x="880" y="452" width="54" height="54" style="--deco-fill:#FF86A8"/>
+          </svg>
+        </h1>
+
+        <p class="s-ribbon anim" style="--d:.6s"><span class="s-ribbon__text" data-config="subtitle">高校2年生から始める情報Ⅰ受験対策</span></p>
+        <ul class="pills anim" style="--d:.8s">
+          <li class="pill"><span class="pill__tag">FOR</span>高校2年生</li>
+          <li class="pill"><span class="pill__tag">DATE</span><span data-tpl="{assembly:dot}">2026.12.15</span> 学年集会</li>
+        </ul>
+
+        <div class="slide-mascot" style="left:70px;bottom:50px;width:300px" data-asset="mascotLeft" data-placeholder="mascotA" aria-hidden="true"></div>
+        <div class="slide-mascot" style="right:70px;bottom:50px;width:300px;animation-delay:-1.2s" data-asset="mascotRight" data-placeholder="mascotB" aria-hidden="true"></div>
+      </section>
+
+      <!-- 2. もくじ -->
+      <section class="slide bg-dots lay-top" data-part="00" data-title="もくじ（今日のながれ）">
+        <div class="slide-deco" aria-hidden="true">
+          <svg class="deco deco--twinkle" style="--x:90%;--y:6%;--size:80px;--deco-fill:#FFE53B"><use href="#sym-sparkle"/></svg>
+          <svg class="deco" style="--x:94%;--y:84%;--size:70px;--deco-fill:#FF86A8;--delay:-1s"><use href="#sym-note"/></svg>
+        </div>
+        <header class="s-head">
+          <p class="s-tag">CONTENTS</p>
+          <h2 class="s-title">今日のながれ</h2>
+        </header>
+        <div class="toc">
+          <button type="button" class="toc__btn c-yellow anim" style="--d:.05s" data-goto="p1"><span class="toc__no">PART<b>01</b></span>あの日の質問</button>
+          <button type="button" class="toc__btn c-red anim" style="--d:.1s" data-goto="p2"><span class="toc__no">PART<b>02</b></span>1月・2月、実力が試される</button>
+          <button type="button" class="toc__btn c-cyan anim" style="--d:.15s" data-goto="p3"><span class="toc__no">PART<b>03</b></span>AIドリルの初期設定（iPad）</button>
+          <button type="button" class="toc__btn c-green anim" style="--d:.2s" data-goto="p4"><span class="toc__no">PART<b>04</b></span>AIドリル・レッスンの使い方</button>
+          <button type="button" class="toc__btn c-yellow anim" style="--d:.25s;--c:#FF9A1F" data-goto="p5"><span class="toc__no">PART<b>05</b></span>共通テスト模試の受け方</button>
+          <button type="button" class="toc__btn c-blue anim" style="--d:.3s" data-goto="p6"><span class="toc__no">PART<b>06</b></span>冬休みの2大ミッション</button>
+          <button type="button" class="toc__btn c-red anim" style="--d:.35s;--c:#FF86A8" data-goto="p7"><span class="toc__no">PART<b>07</b></span>みんなで情報Ⅰ BATTLE</button>
+          <button type="button" class="toc__btn c-blue anim" style="--d:.4s;--c:#5ED6F5" data-goto="p8"><span class="toc__no">PART<b>08</b></span>3月までのロードマップ</button>
+        </div>
+      </section>
+
+<!-- ███████████████████████████████████████████████████████████
+     PART 01  あの日の質問
+     ███████████████████████████████████████████████████████████ -->
+
+      <section class="slide part bg-navy" id="p1" data-part="01" data-part-title="あの日の質問" data-part-color="#FFE53B" data-title="PART 01 扉">
+        <div class="slide-deco" aria-hidden="true">
+          <svg class="deco deco--twinkle" style="--x:6%;--y:10%;--size:70px;--deco-fill:#FFE53B"><use href="#sym-sparkle"/></svg>
+          <svg class="deco deco--twinkle" style="--x:90%;--y:80%;--size:90px;--deco-fill:#BDEFFC;--delay:-1s"><use href="#sym-sparkle"/></svg>
+        </div>
+        <div class="part__no anim anim--pop" style="--tile:var(--yellow)"><span class="part__tile"></span><span class="part__label">PART</span><span class="part__num">01</span></div>
+        <div class="part__body">
+          <p class="part__en anim anim--right" style="--d:.2s">OPENING QUESTION</p>
+          <h2 class="part__title anim anim--right" style="--d:.35s">あの日の質問</h2>
+        </div>
+      </section>
+
+      <section class="slide bg-paper lay-center" data-slide="q-intro" data-part="01" data-title="1年生最後の授業で、ある質問をしました">
+        <p class="chip chip--blue anim">1年生 最後の 情報Ⅰの授業</p>
+        <p class="t-l f-pop anim" style="--d:.2s">1年生最後の情報Ⅰの授業で、<br>みなさんに <span class="mark">ある質問</span> をしました。</p>
+        <p class="t-s anim" style="--d:.5s">覚えていますか？</p>
+        <div class="slide-mascot" style="right:110px;bottom:70px" data-asset="mascotLeft" data-placeholder="mascotA" aria-hidden="true"></div>
+      </section>
+
+      <section class="slide bg-navy lay-center" data-slide="q-board" data-part="01" data-title="空白の1年を、あなたはどう過ごしますか？">
+        <div class="board anim anim--zoom">
+          <p class="board__q">Q.</p>
+          <p class="board__text">空白の1年を、<br>あなたはどう過ごしますか？</p>
+          <span class="board__chalk" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section class="slide bg-cyan lay-center" data-slide="q-answers" data-part="01" data-title="みなさんの回答（例）">
+        <p class="chip chip--white anim">みなさんの回答（例）</p>
+        <div class="row row--center" style="--gap:80px;margin-top:20px">
+          <p class="sticky anim anim--drop" style="--r:-4deg;--d:.2s">1週間に一度は<br>情報の勉強をする！</p>
+          <p class="sticky anim anim--drop" style="--r:3deg;--d:.45s;--paper-c:#FFDDE6">1年生の授業で<br>分からなかったところを<br>勉強し直す！</p>
+        </div>
+        <p class="t-m f-pop" data-step="1" data-fx="fade" style="margin-top:30px">などなど、立派なことを書いていましたが……</p>
+      </section>
+
+      <!-- あえてシンプルに（2秒間は次へ進まない） -->
+      <section class="slide bg-white lay-center" data-slide="q-really" data-part="01" data-title="本当にやってますか？" data-hold="2000">
+        <p class="really anim anim--fade" style="--d:.5s">本当にやってますか？</p>
+      </section>
+
+      <section class="slide bg-burst--pink lay-center" data-slide="q-result" data-part="01" data-title="その成果が試される時が来ましたね">
+        <div class="confetti" aria-hidden="true" data-step="1" data-fx="fade">
+          <i style="--l:6%;--cc:#FFE53B;--t:3.4s;--dl:-.2s"></i><i style="--l:14%;--cc:#2F95F2;--t:2.8s;--dl:-1.4s"></i>
+          <i style="--l:22%;--cc:#EE3445;--t:3.1s;--dl:-2.1s"></i><i style="--l:31%;--cc:#4CCF6A;--t:3.6s;--dl:-.8s"></i>
+          <i style="--l:42%;--cc:#FF86A8;--t:2.9s;--dl:-2.6s"></i><i style="--l:55%;--cc:#5ED6F5;--t:3.3s;--dl:-1.1s"></i>
+          <i style="--l:64%;--cc:#FFE53B;--t:3s;--dl:-.4s"></i><i style="--l:73%;--cc:#EE3445;--t:3.5s;--dl:-1.9s"></i>
+          <i style="--l:82%;--cc:#2F95F2;--t:2.7s;--dl:-.9s"></i><i style="--l:91%;--cc:#4CCF6A;--t:3.2s;--dl:-2.4s"></i>
+        </div>
+        <p class="t-l f-pop anim">その成果が試される時が<br>来ましたね。</p>
+        <p class="t-xxl f-pop" data-step="1" data-fx="pop"><span class="pop-text pop-text--yellow">楽しみです！</span></p>
+        <div class="slide-mascot" style="right:120px;bottom:60px;width:300px" data-asset="mascotHappy" data-placeholder="mascotHappy" aria-hidden="true" data-step="1" data-fx="pop"></div>
+      </section>
+
+<!-- ███████████████████████████████████████████████████████████
+     PART 02  1月・2月、実力が試される
+     ・1/12 情報Ⅰ実力考査（今の実力を確認）→ 2/6・7 情報Ⅰ共通テスト模試（大きな目標）
+     ・1/16・17 はベネッセ総合学力テスト（記述模試）。情報Ⅰの共通テスト模試ではない
+     ███████████████████████████████████████████████████████████ -->
+
+      <section class="slide part bg-red" id="p2" data-part="02" data-part-title="1月・2月、実力が試される" data-part-color="#EE3445" data-title="PART 02 扉">
+        <div class="part__no anim anim--pop" style="--tile:var(--yellow)"><span class="part__tile"></span><span class="part__label">PART</span><span class="part__num">02</span></div>
+        <div class="part__body">
+          <p class="part__en anim anim--right" style="--d:.2s">CHALLENGE! JAN &amp; FEB</p>
+          <h2 class="part__title anim anim--right" style="--d:.35s">1月・2月、<br>実力が試される</h2>
+        </div>
+      </section>
+
+      <section class="slide bg-paper lay-split" style="--cols:420px 1fr" data-slide="exam-test" data-part="02" data-title="情報Ⅰ 実力考査（1/12）" data-title-tpl="情報Ⅰ 実力考査（{test:md}）">
+        <div class="stack" style="align-items:center;--gap:34px">
+          <div class="date-card anim anim--drop" style="--r:-4deg"><span class="date-card__m" data-tpl="{test:mon}">JAN</span><span class="date-card__d" data-tpl="{test:d}">12</span><span class="date-card__w" data-tpl="{test:w}">火</span></div>
+          <p class="chip chip--red anim" style="--d:.3s;font-size:44px" data-tpl="{test:time}">6限</p>
+        </div>
+        <div class="stack" style="--gap:40px">
+          <header class="s-head" style="margin:0">
+            <p class="s-tag">TEST 01</p>
+            <h2 class="s-title">情報Ⅰ 実力考査</h2>
+          </header>
+          <p class="t-s anim" style="--d:.2s" data-tpl="{test:ymdw}{test:time}">2027年1月12日（火）6限</p>
+          <div class="warn anim anim--pop" style="--d:.4s">
+            <p class="t-l f-pop">共通テストと<br>同じ問題構成で出題します！</p>
+          </div>
+          <p class="t-s anim" style="--d:.7s">→ <span class="mark">2月の共通テスト模試</span>に向けて、今の実力を確認！</p>
+        </div>
+      </section>
+
+      <section class="slide bg-cyan lay-split" style="--cols:1fr 760px" data-slide="exam-mock" data-part="02" data-title="情報Ⅰ 共通テスト模試（2/6・7）" data-title-tpl="情報Ⅰ 共通テスト模試（{kyotsu-feb:pair-md}）">
+        <div class="stack" style="--gap:36px">
+          <header class="s-head" style="margin:0">
+            <p class="s-tag s-tag--blue">TARGET!!</p>
+            <h2 class="s-title nowrap" style="font-size:68px">情報Ⅰ 共通テスト模試</h2>
+          </header>
+          <p class="t-s anim" style="--d:.2s" data-tpl="{kyotsu-feb:pair-ymdw}">2027年2月6日（土）・7日（日）</p>
+          <p class="bubble anim anim--pop" style="--d:.4s;--tail-x:auto">情報Ⅰ受験対策の<br><span class="mark">大きな目標</span>です！</p>
+          <p class="t-xs anim" style="--d:.6s;font-size:26px">※ <span data-tpl="{benesse-jan:pair-md}">1/16・17</span> の「ベネッセ総合学力テスト（記述模試）」は、<br>情報Ⅰの共通テスト模試ではありません。</p>
+        </div>
+        <div class="row row--center" style="--gap:50px">
+          <div class="date-card anim anim--drop" style="--r:-5deg;--d:.1s;--dc:var(--red)"><span class="date-card__m" data-tpl="{kyotsu-feb:mon}">FEB</span><span class="date-card__d" data-tpl="{kyotsu-feb:d}">6</span><span class="date-card__w" data-tpl="{kyotsu-feb:w}">土</span></div>
+          <div class="date-card anim anim--drop" style="--r:4deg;--d:.3s;--dc:var(--red)"><span class="date-card__m" data-tpl="{kyotsu-feb.end:mon}">FEB</span><span class="date-card__d" data-tpl="{kyotsu-feb.end:d}">7</span><span class="date-card__w" data-tpl="{kyotsu-feb.end:w}">日</span></div>
+        </div>
+      </section>
+
+      <section class="slide bg-yellow lay-split" style="--cols:1fr 760px" data-slide="no-class" data-part="02" data-title="2年生は情報Ⅰの授業がない！">
+        <div class="stack" style="--gap:40px">
+          <p class="t-m anim">でも……</p>
+          <p class="t-xl f-pop anim" style="--d:.2s">2年生は<br><span class="mark--pink mark">情報Ⅰの授業</span>が<br>ない！</p>
+        </div>
+        <div class="abs-wrap anim anim--pop" style="--d:.4s">
+          <div class="timetable" aria-hidden="true">
+            <span class="timetable__head">月</span><span class="timetable__head">火</span><span class="timetable__head">水</span><span class="timetable__head">木</span><span class="timetable__head">金</span>
+            <i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i>
+            <i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i>
+            <i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i>
+            <i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i>
+            <i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i>
+            <i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i><i class="timetable__cell"></i>
+          </div>
+          <p class="stamp timetable-stamp" data-step="1" data-fx="stamp" style="--r:-12deg">情報Ⅰ<br>0コマ</p>
+        </div>
+      </section>
+
+      <section class="slide bg-white lay-center" data-part="02" data-title="自分で学習するしかない！">
+        <div class="slide-deco" aria-hidden="true">
+          <svg class="deco deco--spin" style="--x:12%;--y:18%;--size:80px;--deco-fill:#FFE53B"><use href="#sym-star"/></svg>
+          <svg class="deco deco--twinkle" style="--x:84%;--y:70%;--size:90px;--deco-fill:#BDEFFC;--delay:-1s"><use href="#sym-sparkle"/></svg>
+        </div>
+        <p class="t-m anim">授業がないなら……</p>
+        <p class="t-xxl f-pop anim anim--pop" style="--d:.25s"><span class="pop-text pop-text--yellow">自分で学習する！</span></p>
+        <p class="t-m" data-step="1">そこで使うのが……</p>
+      </section>
+
+      <section class="slide bg-burst--cyan lay-split" style="--cols:1fr 980px" data-slide="lesson-intro" data-part="02" data-title="Life is Tech ! Lesson">
+        <div class="stack" style="--gap:36px">
+          <p class="chip chip--red anim">学校で使える学習サービス</p>
+          <h2 class="f-en anim anim--zoom" style="--d:.15s;font-size:118px;line-height:1.05"><span class="pop-text pop-text--cyan">Life is Tech !</span><br><span class="pop-text pop-text--yellow">Lesson</span></h2>
+          <div class="row anim" style="--d:.5s;--gap:22px">
+            <span class="chip chip--blue" style="font-size:42px">AIドリル</span>
+            <span class="t-s">と</span>
+            <span class="chip chip--red" style="font-size:42px">レッスン</span>
+          </div>
+          <p class="t-s anim" style="--d:.7s">冬休みから、これで情報Ⅰを攻略！</p>
+        </div>
+        <figure class="shot shot--tilt-r anim anim--right" style="--d:.3s" data-vendor data-src="lit-site-top.jpg" data-space="1600 779" data-fit="980 640" data-alt="Life is Tech Lesson 公式サイトのトップページ"></figure>
+      </section>
+
+<!-- ███████████████████████████████████████████████████████████
+     PART 03  AIドリルの初期設定（iPad）
+     ███████████████████████████████████████████████████████████ -->
+
+      <section class="slide part bg-cyan" id="p3" data-part="03" data-part-title="AIドリルの初期設定（iPad）" data-part-color="#5ED6F5" data-title="PART 03 扉">
+        <div class="part__no anim anim--pop" style="--tile:#fff"><span class="part__tile"></span><span class="part__label">PART</span><span class="part__num">03</span></div>
+        <div class="part__body">
+          <p class="part__en anim anim--right" style="--d:.2s">LET'S SET UP!</p>
+          <h2 class="part__title anim anim--right" style="--d:.35s">AIドリルを<br>はじめよう</h2>
+          <p class="part__sub part__sub--pill anim anim--right" style="--d:.55s"><svg width="84" height="84" aria-hidden="true" style="--deco-fill:#FFE53B"><use href="#sym-ipad"/></svg>iPad を用意してください！</p>
+        </div>
+      </section>
+
+      <section class="slide bg-white lay-split" style="--cols:560px 1fr" data-part="03" data-title="STEP 1 QRコードからログインページへ">
+        <div class="qr-card anim anim--pop">
+          <div class="qr" data-qr="drillLogin" data-asset="drillQR" data-alt="AIドリル・共通テスト模試 ログインページのQRコード"><p class="qr__wait">QRコード</p></div>
+          <p class="qr-card__cap">iPad のカメラで読み取ろう</p>
+        </div>
+        <div class="stack" style="--gap:34px">
+          <header class="s-head" style="margin:0">
+            <p class="s-tag s-tag--blue">STEP 1</p>
+            <h2 class="s-title" style="font-size:62px">AIドリル・共通テスト模試に<br>ログイン</h2>
+          </header>
+          <p class="t-m anim" style="--d:.2s">まずは <span class="mark">AIドリル・共通テスト模試</span> の<br>ログインページを開こう！</p>
+          <p class="url-plate anim" style="--d:.35s" data-link-text="drillLogin">member-drill.lifeistech-lesson.jp/login</p>
+          <a class="btn-go anim" style="--d:.5s" href="https://member-drill.lifeistech-lesson.jp/login" data-link="drillLogin">ログインページを開く</a>
+          <p class="t-xs anim" style="--d:.6s">※ あとでこのスライドを見返すときは、ボタンからも開けます</p>
+        </div>
+      </section>
+
+      <section class="slide bg-dots lay-split" style="--cols:1fr 1000px" data-part="03" data-title="QRコードが読めないとき">
+        <div class="stack" style="--gap:34px">
+          <header class="s-head" style="margin:0">
+            <p class="s-tag s-tag--yellow">HELP</p>
+            <h2 class="s-title" style="font-size:66px">QRコードが<br>読めないとき</h2>
+          </header>
+          <ol class="how">
+            <li class="how__item anim" style="--d:.2s"><span class="num-circle">1</span><span>公式サイトを開く<small>ライフイズテック レッスン</small></span></li>
+            <li class="how__item anim" style="--d:.35s"><span class="num-circle">2</span><span>右上の「情報Ⅰ・AIドリルのログインはこちら」をタップ</span></li>
+          </ol>
+          <a class="btn-go btn-go--white anim" style="--d:.5s;font-size:40px" href="https://lifeistech-lesson.jp/" data-link="lessonSite">公式サイトを開く</a>
+        </div>
+        <figure class="shot anim anim--right" style="--d:.2s" data-vendor data-src="lit-site-top.jpg" data-space="1600 779" data-crop="830 0 770 400" data-fit="1000 620" data-alt="公式サイトの右上：情報Ⅰ・AIドリルのログインリンク">
+          <span class="hl hl--tap" data-box="1240 320 290 44" data-no="2" data-label="ここをタップ！" data-label-pos="bottom"></span>
+        </figure>
+      </section>
+
+      <section class="slide bg-white lay-split" style="--cols:900px 1fr;gap:60px" data-part="03" data-title="STEP 2 IDと初期パスワードを入力">
+        <figure class="shot anim anim--left" data-vendor data-src="lit-login.jpg" data-space="828 606" data-crop="20 40 788 425" data-fit="900 760" data-alt="AIドリルのログイン画面">
+          <span class="hl" data-box="122 157 582 59" data-no="1" data-no-pos="l"></span>
+          <span class="hl" data-box="122 256 582 59" data-no="2" data-no-pos="l"></span>
+          <span class="hl hl--tap" data-box="122 395 582 54" data-no="3" data-no-pos="l"></span>
+        </figure>
+        <div class="stack" style="--gap:30px">
+          <header class="s-head" style="margin:0">
+            <p class="s-tag s-tag--blue">STEP 2</p>
+            <h2 class="s-title" style="font-size:64px">IDと<br>初期パスワード</h2>
+          </header>
+          <ol class="how">
+            <li class="how__item anim" style="--d:.2s"><span class="num-circle">1</span><span>ID を入力</span></li>
+            <li class="how__item anim" style="--d:.3s"><span class="num-circle">2</span><span>初期パスワード を入力</span></li>
+            <li class="how__item anim" style="--d:.4s"><span class="num-circle">3</span><span>ログイン をタップ</span></li>
+          </ol>
+          <div class="id-card anim anim--pop" style="--d:.55s">
+            <p class="id-card__title">配付した「ログイン情報」（見本）</p>
+            <dl class="id-card__list">
+              <dt>ID</dt><dd>●●●●●●●●</dd>
+              <dt>初期パスワード</dt><dd>●●●●●●</dd>
+            </dl>
+          </div>
+          <p class="t-xs anim" style="--d:.7s">※ ログイン情報の紙は、ほかの人に見せない！</p>
+        </div>
+      </section>
+
+      <section class="slide bg-paper lay-split" style="--cols:700px 1fr" data-part="03" data-title="STEP 3 パスワードを変更">
+        <div class="pw-visual anim anim--pop" aria-hidden="true">
+          <svg class="pw-visual__lock" style="--deco-fill:#FFE53B"><use href="#sym-lock"/></svg>
+          <p class="pw-field pw-field--old">初期パスワード</p>
+          <p class="pw-arrow">▼</p>
+          <p class="pw-field pw-field--new">自分だけのパスワード</p>
+        </div>
+        <div class="stack" style="--gap:36px">
+          <header class="s-head" style="margin:0">
+            <p class="s-tag s-tag--blue">STEP 3</p>
+            <h2 class="s-title" style="font-size:66px">パスワードを変更</h2>
+          </header>
+          <p class="t-m anim" style="--d:.2s">初期パスワードから、<br>自分で決めたパスワードに変更しよう。</p>
+          <ul class="check-list">
+            <li class="anim" style="--d:.4s"><span class="c-red">絶対に忘れない！</span></li>
+            <li class="anim" style="--d:.55s">ほかの人に教えない</li>
+          </ul>
+          <p class="t-xs anim" style="--d:.7s">※ 画面の案内にしたがって変更してください</p>
+        </div>
+      </section>
+
+      <section class="slide bg-yellow lay-center" data-part="03" data-title="STEP 4 ニックネームは漢字のフルネーム">
+        <header class="s-head" style="margin:0">
+          <p class="s-tag s-tag--blue">STEP 4</p>
+          <h2 class="s-title">ニックネームの設定</h2>
+        </header>
+        <div class="warn anim anim--pop" style="--d:.2s">
+          <p class="t-xl f-pop">ニックネームは<br><span class="c-red">漢字のフルネーム</span>！</p>
+        </div>
+        <div class="name-ex anim" style="--d:.5s">
+          <p class="name-ex__ok"><span class="name-ex__mark">OK</span>情報 太郎</p>
+          <p class="name-ex__ng"><span class="name-ex__mark">NG</span>たろう</p>
+          <p class="name-ex__ng"><span class="name-ex__mark">NG</span>Taro</p>
+          <p class="name-ex__ng"><span class="name-ex__mark">NG</span>じょうほうマスター</p>
+        </div>
+        <p class="t-s anim" style="--d:.7s">自由な名前はNG！ 先生が学習の記録を確認できるようにするためです。</p>
+      </section>
+
+      <section class="slide bg-white lay-top" data-part="03" data-title="STEP 4 アイコンは好きなものでOK">
+        <header class="s-head">
+          <p class="s-tag s-tag--blue">STEP 4</p>
+          <h2 class="s-title">ニックネームとアイコン</h2>
+        </header>
+        <figure class="shot anim anim--zoom" style="align-self:center" data-vendor data-edited data-src="lit-drill-home.jpg" data-space="1302 741" data-crop="40 52 620 106" data-fit="1500 300" data-alt="AIドリルのホーム画面のニックネーム表示（名前は加工済み）">
+          <span class="hl" data-box="72 64 82 82" data-no="2" data-no-pos="bl"></span>
+          <span class="hl" data-box="152 80 304 56" data-no="1" data-no-pos="tr"></span>
+        </figure>
+        <div class="row row--center" style="--gap:60px;margin-top:50px">
+          <div class="info-card anim" style="--d:.3s"><span class="num-circle">1</span><p><small>ニックネーム</small>漢字のフルネーム</p></div>
+          <div class="info-card anim" style="--d:.45s"><span class="num-circle">2</span><p><small>アイコン</small>好きなものでOK！</p></div>
+        </div>
+        <p class="t-s center anim" style="--d:.6s">設定したニックネームとアイコンは、ホーム画面の左上に表示されます。</p>
+      </section>
+
+      <section class="slide bg-white lay-top" data-part="03" data-title="STEP 5 初回診断テスト（20問・家に帰ってから）">
+        <header class="s-head" style="margin-bottom:10px">
+          <p class="s-tag s-tag--blue">STEP 5</p>
+          <h2 class="s-title nowrap" style="font-size:66px">初回診断テストに挑戦！</h2>
+          <p class="chip chip--blue anim nowrap" style="--d:.2s;font-size:36px;margin-left:auto">家に帰ってから・各自で</p>
+          <p class="chip chip--red anim nowrap" style="--d:.3s;font-size:40px">全20問</p>
+        </header>
+        <figure class="shot anim anim--zoom" style="align-self:center;--d:.1s" data-vendor data-edited data-src="lit-drill-home.jpg" data-space="1302 741" data-crop="40 48 1240 346" data-fit="1680 480" data-alt="AIドリルのホーム画面（名前は加工済み）">
+          <span class="hl hl--tap" data-box="990 304 232 52" data-label="ここからスタート！" data-label-pos="bottom"></span>
+        </figure>
+        <p class="t-m center anim" style="--d:.4s;margin-top:60px">家に帰ったら、ホーム画面の <span class="mark">「初回診断テストを開始」</span> をタップ！</p>
+        <p class="t-xs center anim" style="--d:.5s;margin-top:-14px">※ 初回診断テストは、学年集会中には行いません。学年集会では STEP 4 までを行います。</p>
+      </section>
+
+      <section class="slide bg-cyan lay-top" data-part="03" data-title="ここまでできたかな？（チェック）">
+        <header class="s-head" style="margin:0">
+          <p class="s-tag s-tag--navy">CHECK!</p>
+          <h2 class="s-title">ここまでできたかな？</h2>
+        </header>
+        <div class="check-cols">
+          <div class="check-col">
+            <p class="check-col__head anim"><span class="chip chip--red">学年集会で</span>STEP 1〜4</p>
+            <ul class="check-list">
+              <li class="anim" style="--d:.1s">AIドリル・共通テスト模試にログインした</li>
+              <li class="anim" style="--d:.2s">パスワードを変更した（忘れない！）</li>
+              <li class="anim" style="--d:.3s">ニックネーム＝漢字のフルネーム<br>アイコンを設定した</li>
+              <li class="anim" style="--d:.4s">ホーム画面が表示された</li>
+            </ul>
+            <p class="check-col__done anim" style="--d:.5s">ここまでできたら初期設定完了！</p>
+          </div>
+          <div class="check-col">
+            <p class="check-col__head anim" style="--d:.6s"><span class="chip chip--blue">家に帰ってから</span>STEP 5</p>
+            <ul class="check-list">
+              <li class="anim" style="--d:.7s">初回診断テスト（20問）を受けた</li>
+            </ul>
+            <p class="t-xs anim" style="--d:.8s">→ 結果の見方は、次の PART 04 で！</p>
+            <div class="slide-mascot" style="position:relative;width:280px;margin:10px auto 0" data-asset="mascotHappy" data-placeholder="mascotHappy" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+<!-- ███████████████████████████████████████████████████████████
+     PART 04  AIドリル・レッスンの使い方
+     ███████████████████████████████████████████████████████████ -->
+
+      <section class="slide part bg-green" id="p4" data-part="04" data-part-title="AIドリル・レッスンの使い方" data-part-color="#4CCF6A" data-title="PART 04 扉">
+        <div class="part__no anim anim--pop" style="--tile:var(--yellow)"><span class="part__tile"></span><span class="part__label">PART</span><span class="part__num">04</span></div>
+        <div class="part__body">
+          <p class="part__en anim anim--right" style="--d:.2s">HOW TO USE</p>
+          <h2 class="part__title anim anim--right" style="--d:.35s">AIドリル・レッスン<br>の使い方</h2>
+        </div>
+      </section>
+
+      <section class="slide bg-white lay-split" style="--cols:960px 1fr;gap:60px" data-part="04" data-title="初回診断テストの結果を確認">
+        <figure class="shot anim anim--left" data-vendor data-src="lit-drill-home-result.jpg" data-space="1560 1610" data-crop="20 236 1520 1060" data-fit="960 800" data-alt="初回診断テスト後のAIドリル ホーム画面">
+          <span class="hl" data-box="40 255 1480 185" data-no="1"></span>
+          <span class="hl hl--tap" data-box="1296 450 198 64" data-no="2" data-no-pos="l"></span>
+          <span class="hl hl--soft" data-box="72 722 1416 560" data-no="3"></span>
+        </figure>
+        <div class="stack" style="--gap:30px">
+          <header class="s-head" style="margin:0">
+            <p class="s-tag s-tag--green">RESULT</p>
+            <h2 class="s-title" style="font-size:62px">診断結果を<br>確認しよう</h2>
+          </header>
+          <ol class="how">
+            <li class="how__item anim" style="--d:.2s"><span class="num-circle">1</span><span>おすすめ分野<small>次に解くとよい分野</small></span></li>
+            <li class="how__item anim" style="--d:.3s"><span class="num-circle">2</span><span>結果を確認<small>得意・不得意が分かる</small></span></li>
+            <li class="how__item anim" style="--d:.4s"><span class="num-circle">3</span><span>分野ごとの到達度</span></li>
+          </ol>
+          <p class="bubble anim anim--pop" style="--d:.6s;font-size:46px;--tail-x:60px">苦手な分野から<br>始めよう！</p>
+        </div>
+      </section>
+
+      <section class="slide bg-dots lay-split" style="--cols:900px 1fr;gap:60px" data-part="04" data-title="練習問題（分野→単元→難易度）">
+        <figure class="shot anim anim--left" data-vendor data-src="lit-drill-practice.jpg" data-space="1536 2130" data-crop="0 130 1536 1260" data-fit="900 900" data-alt="練習問題の単元選択画面">
+          <span class="hl" data-box="120 843 1180 69" data-no="1" data-label="用語理解・基礎・応用" data-label-pos="bottom"></span>
+          <span class="hl hl--tap" data-box="1240 1290 151 76" data-no="2" data-no-pos="l"></span>
+        </figure>
+        <div class="stack" style="--gap:30px">
+          <header class="s-head" style="margin:0">
+            <p class="s-tag s-tag--green">DRILL</p>
+            <h2 class="s-title">練習問題</h2>
+          </header>
+          <ol class="flow anim" style="--d:.2s">
+            <li class="flow__item">分野を選ぶ</li>
+            <li class="flow__item">単元を選ぶ</li>
+            <li class="flow__item flow__item--hot"><span>難易度を選ぶ</span><small>用語理解・基礎・応用</small></li>
+            <li class="flow__item">開始！</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="slide bg-white lay-split" style="--cols:960px 1fr;gap:60px" data-part="04" data-title="間違えた問題は解説をチェック">
+        <figure class="shot anim anim--left" data-vendor data-src="lit-drill-question.jpg" data-space="1200 1467" data-crop="0 190 1200 780" data-fit="960 800" data-alt="練習問題の解答画面">
+          <span class="hl" data-box="25 673 1150 175" data-no="1"></span>
+          <span class="hl hl--tap" data-box="25 880 1150 68" data-no="2" data-no-pos="bl"></span>
+        </figure>
+        <div class="stack" style="--gap:34px">
+          <ol class="how">
+            <li class="how__item anim" style="--d:.1s"><span class="num-circle">1</span><span>答えを選ぶ</span></li>
+            <li class="how__item anim" style="--d:.2s"><span class="num-circle">2</span><span>解答を送信</span></li>
+          </ol>
+          <div class="warn anim anim--pop" style="--d:.4s;margin:20px 0 40px">
+            <p class="t-m f-pop">間違えた問題は<br><span class="c-red">解説</span>を必ずチェック！</p>
+          </div>
+          <p class="t-s anim" style="--d:.6s">「なぜ間違えたか」が分かると、<br>同じミスをしなくなる！</p>
+        </div>
+      </section>
+
+      <section class="slide bg-paper lay-top" data-part="04" data-title="確認テスト（20問）">
+        <header class="s-head" style="margin-bottom:20px">
+          <p class="s-tag s-tag--green">TEST</p>
+          <h2 class="s-title">確認テスト</h2>
+          <p class="chip chip--red anim" style="--d:.2s;font-size:42px">分野ごとに 20問</p>
+        </header>
+        <div class="lay-split" style="--cols:1080px 1fr;gap:50px">
+          <figure class="shot anim anim--left" style="--d:.1s" data-vendor data-src="lit-drill-check-test.jpg" data-space="1536 255" data-fit="1080 200" data-alt="確認テストの開始ボタン">
+            <span class="hl hl--tap" data-box="1148 146 320 79" data-no="1" data-no-pos="l"></span>
+          </figure>
+          <p class="t-m anim" style="--d:.25s"><span class="num-circle" style="width:70px;height:70px;font-size:40px;vertical-align:middle">1</span> 練習問題のあとに<br>挑戦しよう</p>
+        </div>
+        <div class="lay-split" style="--cols:1fr 860px;gap:50px;margin-top:30px">
+          <p class="t-m anim" style="--d:.45s"><span class="num-circle" style="width:70px;height:70px;font-size:40px;vertical-align:middle">2</span> 結果で <span class="mark">理解度・到達度</span><br>が分かる！</p>
+          <figure class="shot anim anim--right" style="--d:.35s" data-vendor data-src="lit-drill-check-result.jpg" data-space="1200 1333" data-crop="0 290 1200 680" data-fit="860 480" data-alt="確認テストの結果画面">
+            <span class="hl" data-box="18 322 314 110" data-no="2" data-no-pos="tr" data-label="学習到達度" data-label-pos="right"></span>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide bg-white lay-split" style="--cols:1000px 1fr;gap:60px" data-part="04" data-title="弱点対策問題">
+        <figure class="shot anim anim--left" data-vendor data-src="lit-drill-weak.jpg" data-space="1300 1238" data-crop="0 200 1300 720" data-fit="1000 720" data-alt="弱点対策問題の画面">
+          <span class="hl hl--soft" data-box="27 450 1246 346" data-no="1"></span>
+          <span class="hl hl--tap" data-box="27 823 1246 73" data-no="2" data-no-pos="bl"></span>
+        </figure>
+        <div class="stack" style="--gap:32px">
+          <header class="s-head" style="margin:0">
+            <p class="s-tag s-tag--green">WEAK POINT</p>
+          </header>
+          <h2 class="s-title" style="font-size:72px">弱点対策問題</h2>
+          <p class="t-s anim" style="--d:.2s">確認テストや模試の結果から、<br><span class="mark">苦手な単元</span>をまとめて出題。</p>
+          <p class="bubble anim anim--pop" style="--d:.45s;font-size:44px">分野をまたいで<br>弱点を復習できる！</p>
+        </div>
+      </section>
+
+      <section class="slide bg-cyan lay-split" style="--cols:1fr 1060px;gap:40px" data-part="04" data-title="実践問題（共通テスト形式）">
+        <div class="stack" style="--gap:30px">
+          <header class="s-head" style="margin:0">
+            <p class="s-tag s-tag--orange">ADVANCED</p>
+          </header>
+          <h2 class="s-title" style="font-size:76px">実践問題</h2>
+          <p class="t-m anim" style="--d:.2s"><span class="mark">共通テスト</span>と<br>同じ形式の問題</p>
+          <p class="chip chip--white anim" style="--d:.35s">全40問（練習問題とは別）</p>
+          <p class="bubble anim anim--pop" style="--d:.5s;font-size:42px">余裕がある人は<br>チャレンジ！</p>
+        </div>
+        <div class="shot-pile">
+          <figure class="shot shot--tilt-l anim anim--right" style="--d:.2s" data-vendor data-src="lit-drill-jissen-problem.jpg" data-space="2000 1458" data-crop="200 66 1600 1086" data-fit="1000 680" data-alt="実践問題の問題画面"></figure>
+          <figure class="shot shot--small shot--tilt-r anim anim--drop" style="--d:.5s" data-vendor data-src="lit-drill-jissen-list.jpg" data-space="1100 1686" data-crop="0 70 1100 560" data-fit="460 300" data-alt="実践問題の一覧画面"></figure>
+        </div>
+      </section>
+
+      <section class="slide bg-pink lay-center" data-part="04" data-title="こんなときは…レッスン！">
+        <div class="worries">
+          <p class="worry anim anim--pop" style="--d:.1s;--r:-3deg">ドリルだけでは<br>理解できない。</p>
+          <p class="worry anim anim--pop" style="--d:.3s;--r:2deg">もっと詳しく<br>学習したい。</p>
+          <p class="worry anim anim--pop" style="--d:.5s;--r:-2deg">最初から<br>やり直したい。</p>
+        </div>
+        <p class="t-xl f-pop" data-step="1" data-fx="pop">そんなときは <span class="pop-text pop-text--yellow">レッスン！</span></p>
+      </section>
+
+      <section class="slide bg-white lay-top" data-part="04" data-title="レッスン（教科書に対応）">
+        <header class="s-head" style="margin-bottom:20px">
+          <p class="s-tag s-tag--pink">LESSON</p>
+          <h2 class="s-title" style="font-size:66px">教科書に対応したレッスン</h2>
+        </header>
+        <div class="row" style="--gap:30px;margin-bottom:24px">
+          <p class="chip chip--blue anim" style="--d:.1s;font-size:38px">実教出版「最新情報Ⅰ」に対応</p>
+          <a class="btn-go btn-go--white anim" style="--d:.25s;font-size:34px;padding:12px 30px 12px 40px" href="https://member.lifeistech-lesson.jp/login" data-link="lessonLogin">レッスンにログイン</a>
+        </div>
+        <figure class="shot anim anim--zoom" style="align-self:center;--d:.15s" data-vendor data-edited data-src="lit-lesson.jpg" data-space="2153 2131" data-crop="0 420 2153 880" data-fit="1680 560" data-alt="レッスンの学習画面（アカウント名は加工済み）">
+          <span class="hl" data-box="1255 922 290 58" data-no="1" data-label="教科書のページ" data-label-pos="bottom"></span>
+          <span class="hl hl--tap" data-box="1578 1172 360 92" data-no="2" data-no-pos="tr"></span>
+        </figure>
+      </section>
+
+      <section class="slide bg-cyan lay-split" style="--cols:560px 1fr;gap:20px" data-part="04" data-title="攻略サイクル">
+        <div class="stack" style="--gap:34px">
+          <p class="s-tag s-tag--navy" style="align-self:flex-start">CYCLE</p>
+          <h2 class="s-title" style="font-size:84px">攻略<br>サイクル</h2>
+          <p class="t-m anim" style="--d:.3s">この流れを<br><span class="mark">くり返す</span>のが、<br>情報Ⅰ攻略のコツ！</p>
+        </div>
+        <div class="cyc" aria-label="ドリルで弱点発見、必要に応じてレッスンで弱点克服、再びドリルに挑戦、をくり返す">
+          <div class="cyc__ring anim anim--fade"></div>
+          <div class="cyc__orbit" aria-hidden="true"></div>
+          <span class="cyc__arrow" style="--ax:81.2%;--ay:32%;--ar:60deg" aria-hidden="true"></span>
+          <span class="cyc__arrow" style="--ax:50%;--ay:86%;--ar:180deg" aria-hidden="true"></span>
+          <span class="cyc__arrow" style="--ax:18.8%;--ay:32%;--ar:300deg" aria-hidden="true"></span>
+          <p class="cyc__center anim anim--pop" style="--d:1.2s"><svg width="120" height="120" aria-hidden="true" style="--deco-fill:#FFE53B"><use href="#sym-loop"/></svg><span>繰り返す！</span></p>
+          <div class="cyc__node c-blue anim anim--pop" style="--nx:50%;--ny:14%;--d:.2s;--gd:-.64s"><span class="cyc__icon" data-icon="find"></span><p><small>STEP 1</small>ドリルで<br>弱点発見！</p></div>
+          <div class="cyc__node c-red anim anim--pop" style="--nx:81%;--ny:68%;--d:.5s;--gd:2.03s"><span class="cyc__icon" data-icon="learn"></span><p><small>STEP 2</small>必要に応じて<br>レッスンで<br>弱点克服！</p></div>
+          <div class="cyc__node c-green anim anim--pop" style="--nx:19%;--ny:68%;--d:.8s;--gd:4.69s"><span class="cyc__icon" data-icon="check"></span><p><small>STEP 3</small>再びドリルに<br>挑戦！</p></div>
+        </div>
+      </section>
+
+<!-- ███████████████████████████████████████████████████████████
+     PART 05  共通テスト模試の受け方
+     ███████████████████████████████████████████████████████████ -->
+
+      <section class="slide part bg-orange" id="p5" data-part="05" data-part-title="共通テスト模試の受け方" data-part-color="#FF9A1F" data-title="PART 05 扉">
+        <div class="part__no anim anim--pop" style="--tile:#fff"><span class="part__tile"></span><span class="part__label">PART</span><span class="part__num">05</span></div>
+        <div class="part__body">
+          <p class="part__en anim anim--right" style="--d:.2s">MOCK EXAM</p>
+          <h2 class="part__title anim anim--right" style="--d:.35s">共通テスト模試<br>の受け方</h2>
+        </div>
+      </section>
+
+      <section class="slide bg-burst lay-center" data-slide="mock-intro" data-part="05" data-title="共通テスト模試を2回分配信">
+        <p class="t-m anim"><span data-tpl="{test:md}">1/12</span> の実力考査、<span data-tpl="{kyotsu-feb:pair-md}">2/6・7</span> の <span class="mark">共通テスト模試</span> に向けて……</p>
+        <p class="t-xl f-pop anim anim--pop" style="--d:.25s">共通テスト模試を<br><span class="pop-text pop-text--yellow">2回分</span> 配信します！</p>
+        <div class="row row--center" style="--gap:90px;align-items:flex-start">
+          <div class="exam-set">
+            <p class="exam-paper exam-paper--sm anim anim--drop" style="--d:.5s;--r:-6deg">第<b>1</b>回</p>
+            <div class="exam-date anim anim--pop" style="--d:.9s">
+              <p class="exam-date__start"><b>配信</b><span data-tpl="{mock1:mdw}">12/28（月）</span></p>
+              <p class="exam-date__due"><b>期限</b><span data-tpl="{mock1.end:mdw}">12/31（木）</span>まで</p>
+            </div>
+          </div>
+          <div class="exam-set">
+            <p class="exam-paper exam-paper--sm anim anim--drop" style="--d:.7s;--r:5deg">第<b>2</b>回</p>
+            <div class="exam-date anim anim--pop" style="--d:1.1s">
+              <p class="exam-date__start"><b>配信</b><span data-tpl="{mock2:mdw}">1/4（月）</span></p>
+              <p class="exam-date__due"><b>期限</b><span data-tpl="{mock2.end:mdw}">1/7（木）</span>まで</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide bg-white mock" data-part="05" data-title="模試 手順1・2 メニュー→共通テスト模試">
+        <figure class="shot anim anim--left" data-vendor data-src="lit-mock-menu.jpg" data-space="1590 1102" data-fit="1150 860" data-alt="AIドリルのメニュー（共通テスト模試）">
+          <span class="hl hl--tap" data-box="1488 2 100 86" data-no="1" data-no-pos="bl"></span>
+          <span class="hl" data-box="1090 456 496 100" data-no="2" data-no-pos="l"></span>
+        </figure>
+        <ol class="rail">
+          <li class="is-now"><b>1</b>ホーム右上の<br>メニューを開く</li>
+          <li class="is-now"><b>2</b>「共通テスト模試」<br>を選ぶ</li>
+          <li><b>3</b>「模擬試験を受ける」</li>
+          <li><b>4</b>マークシートに解答</li>
+          <li><b>5</b>結果・解答・解説</li>
+          <li><b>6</b>分野ごとの分析</li>
+          <li><b>7</b>弱点はAIドリルへ</li>
+        </ol>
+      </section>
+
+      <section class="slide bg-white mock" data-part="05" data-title="模試 手順3 模擬試験を受ける">
+        <figure class="shot anim anim--left" data-vendor data-src="lit-mock-home.jpg" data-space="1536 850" data-fit="1150 860" data-alt="共通テスト模試のホーム画面">
+          <span class="hl hl--tap" data-box="1026 388 444 80" data-no="3" data-label="模擬試験を受ける" data-label-pos="bottom"></span>
+        </figure>
+        <ol class="rail">
+          <li class="is-done"><b>1</b>ホーム右上の<br>メニューを開く</li>
+          <li class="is-done"><b>2</b>「共通テスト模試」<br>を選ぶ</li>
+          <li class="is-now"><b>3</b>「模擬試験を受ける」<br>を選ぶ</li>
+          <li><b>4</b>マークシートに解答</li>
+          <li><b>5</b>結果・解答・解説</li>
+          <li><b>6</b>分野ごとの分析</li>
+          <li><b>7</b>弱点はAIドリルへ</li>
+        </ol>
+      </section>
+
+      <section class="slide bg-white mock" data-part="05" data-title="模試 手順4 マークシートに解答">
+        <figure class="shot anim anim--left" data-vendor data-src="lit-mock-answer.jpg" data-space="2000 1200" data-fit="1150 860" data-alt="共通テスト模試の解答画面（マークシート）">
+          <span class="hl hl--soft" data-box="1270 125 730 875" data-label="マークシート" data-label-pos="left"></span>
+          <span class="hl hl--tap" data-box="1498 1020 476 78" data-no="4" data-no-pos="l"></span>
+        </figure>
+        <ol class="rail">
+          <li class="is-done"><b>1</b>メニューを開く</li>
+          <li class="is-done"><b>2</b>「共通テスト模試」</li>
+          <li class="is-done"><b>3</b>「模擬試験を受ける」</li>
+          <li class="is-now"><b>4</b>マークシートに<br>解答して送信</li>
+          <li><b>5</b>結果・解答・解説</li>
+          <li><b>6</b>分野ごとの分析</li>
+          <li><b>7</b>弱点はAIドリルへ</li>
+        </ol>
+      </section>
+
+      <section class="slide bg-white mock" data-part="05" data-title="模試 手順5 結果・解答・解説">
+        <figure class="shot anim anim--left" data-vendor data-src="lit-mock-result.jpg" data-space="2000 1200" data-fit="1150 860" data-alt="共通テスト模試の結果と解説の画面">
+          <span class="hl" data-box="1266 180 734 820" data-no="5" data-no-pos="tr" data-label="採点結果・解答" data-label-pos="bottom"></span>
+          <span class="hl hl--soft" data-box="240 580 830 170" data-label="解説" data-label-pos="bottom"></span>
+        </figure>
+        <ol class="rail">
+          <li class="is-done"><b>1</b>メニューを開く</li>
+          <li class="is-done"><b>2</b>「共通テスト模試」</li>
+          <li class="is-done"><b>3</b>「模擬試験を受ける」</li>
+          <li class="is-done"><b>4</b>マークシートに解答</li>
+          <li class="is-now"><b>5</b>結果・解答・<br>解説を確認</li>
+          <li><b>6</b>分野ごとの分析</li>
+          <li><b>7</b>弱点はAIドリルへ</li>
+        </ol>
+      </section>
+
+      <section class="slide bg-white mock" data-part="05" data-title="模試 手順6・7 分析→AIドリルへ">
+        <figure class="shot anim anim--left" data-vendor data-src="lit-mock-analysis.jpg" data-space="1300 1434" data-crop="0 280 1300 780" data-fit="1150 860" data-alt="共通テスト模試の分析結果画面">
+          <span class="hl hl--soft" data-box="35 370 1230 515" data-no="6" data-no-pos="tr"></span>
+          <span class="hl hl--tap" data-box="382 934 536 86" data-no="7" data-no-pos="l"></span>
+        </figure>
+        <ol class="rail">
+          <li class="is-done"><b>1</b>メニューを開く</li>
+          <li class="is-done"><b>2</b>「共通テスト模試」</li>
+          <li class="is-done"><b>3</b>「模擬試験を受ける」</li>
+          <li class="is-done"><b>4</b>マークシートに解答</li>
+          <li class="is-done"><b>5</b>結果・解答・解説</li>
+          <li class="is-now"><b>6</b>分野ごとの<br>分析を確認</li>
+          <li class="is-now"><b>7</b>弱点は<br>AIドリルへ！</li>
+        </ol>
+      </section>
+
+      <section class="slide bg-orange lay-center" data-part="05" data-title="模試は受けて終わりではない">
+        <div class="slide-deco" aria-hidden="true">
+          <svg class="deco deco--twinkle" style="--x:8%;--y:12%;--size:80px;--deco-fill:#FFE53B"><use href="#sym-sparkle"/></svg>
+          <svg class="deco" style="--x:88%;--y:76%;--size:90px;--deco-fill:#fff;--delay:-1s"><use href="#sym-note"/></svg>
+        </div>
+        <p class="t-xl f-pop anim"><span class="pop-text pop-text--yellow">模試は</span><br><span class="pop-text">受けて終わりではありません。</span></p>
+        <ol class="flow flow--row anim" style="--d:.3s">
+          <li class="flow__item">受ける</li>
+          <li class="flow__item flow__item--hot">結果を分析</li>
+          <li class="flow__item">次の学習へ</li>
+        </ol>
+        <p class="t-m anim" style="--d:.5s">結果を分析し、次の学習につなげることが重要です。</p>
+      </section>
+
+<!-- ███████████████████████████████████████████████████████████
+     PART 06  冬休みの2大ミッション（ゲームのイベント画面風）
+     ███████████████████████████████████████████████████████████ -->
+
+      <section class="slide bg-mission hazard lay-center" id="p6" data-part="06" data-part-title="冬休みの2大ミッション" data-part-color="#2F95F2" data-title="PART 06 冬休みの2大ミッション">
+        <div class="slide-deco" aria-hidden="true">
+          <svg class="deco deco--twinkle" style="--x:10%;--y:20%;--size:80px;--deco-fill:#FFE53B"><use href="#sym-sparkle"/></svg>
+          <svg class="deco deco--twinkle" style="--x:86%;--y:22%;--size:70px;--deco-fill:#BDEFFC;--delay:-.8s"><use href="#sym-sparkle"/></svg>
+          <svg class="deco deco--spin" style="--x:14%;--y:70%;--size:70px;--deco-fill:#FF86A8"><use href="#sym-star"/></svg>
+          <svg class="deco deco--spin" style="--x:82%;--y:68%;--size:80px;--deco-fill:#FFE53B;--delay:-2s"><use href="#sym-star"/></svg>
+        </div>
+        <p class="chip chip--red anim" style="font-size:40px">PART 06</p>
+        <p class="f-en anim anim--zoom" style="--d:.15s;font-size:150px;line-height:1"><span class="pop-text pop-text--yellow">WINTER EVENT</span></p>
+        <h2 class="t-xl f-pop anim" style="--d:.45s">冬休みの <span class="pop-text pop-text--cyan" style="font-size:1.3em">2大ミッション</span></h2>
+        <p class="t-s anim" style="--d:.7s">ミッションをクリアして、1月の実力考査・2月の共通テスト模試に挑め！</p>
+      </section>
+
+      <section class="slide bg-mission lay-center" data-slide="m1" data-part="06" data-title="MISSION 01 練習問題完全制覇">
+        <p class="mission-banner anim anim--zoom">MISSION 01</p>
+        <h2 class="mission-title anim" style="--d:.3s">AIドリル<br><span class="pop-text pop-text--yellow">練習問題 完全制覇！！</span></h2>
+        <p class="mission-goal anim anim--pop" style="--d:.6s">全<b>897</b>問</p>
+      </section>
+
+      <section class="slide bg-navy lay-split" style="--cols:1230px 1fr;gap:40px;padding:70px 90px" data-slide="m1-table" data-part="06" data-title="897問の内訳">
+        <div class="stack" style="--gap:26px">
+          <header class="s-head" style="margin:0">
+            <p class="s-tag s-tag--yellow">MISSION 01</p>
+            <h2 class="s-title c-white">897問の内訳</h2>
+          </header>
+          <table class="q-table anim" style="--d:.15s">
+            <thead>
+              <tr><th>分野</th><th class="is-term">用語理解</th><th class="is-basic">基礎</th><th class="is-adv">応用</th><th>合計</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="q-table__field">情報社会の問題解決</td><td>64</td><td>36</td><td>30</td><td>130</td></tr>
+              <tr><td class="q-table__field">コミュニケーションと情報デザイン</td><td>86</td><td>35</td><td>67</td><td>188</td></tr>
+              <tr><td class="q-table__field">コンピュータ</td><td>45</td><td>17</td><td>38</td><td>100</td></tr>
+              <tr><td class="q-table__field">プログラミング</td><td>10</td><td>64</td><td>100</td><td>174</td></tr>
+              <tr><td class="q-table__field">情報通信ネットワーク</td><td>78</td><td>35</td><td>42</td><td>155</td></tr>
+              <tr><td class="q-table__field">データの活用</td><td>26</td><td>30</td><td>94</td><td>150</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td class="q-table__field">合計</td><td>309</td><td>217</td><td>371</td><td>897</td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="stack" style="--gap:30px">
+          <p class="note-box anim" style="--d:.4s">※ <b>実践問題（40問）</b>は別です</p>
+          <p class="note-box anim" style="--d:.55s">※ 初回診断テスト・確認テスト・模試は含みません</p>
+        </div>
+      </section>
+
+      <section class="slide bg-yellow lay-center" data-slide="m1-goal" data-part="06" data-title="目的は弱点を見つけること">
+        <p class="t-l f-pop anim">目的は <span class="strike-me">全問正解</span> ではありません！</p>
+        <div class="warn anim anim--pop" style="--d:.3s">
+          <p class="t-l f-pop">全範囲に取り組んで、<br><span class="c-red">弱点を見つける</span>こと！</p>
+        </div>
+        <p class="t-s anim" style="--d:.6s;margin-top:40px">間違えた問題こそ、伸びしろ。どんどん間違えてOK！</p>
+      </section>
+
+      <section class="slide bg-burst lay-center" data-part="06" data-title="897問って多いと思った？">
+        <p class="bubble anim anim--pop" style="--tail-x:50%">897問って、多いと思った？</p>
+        <p class="big-num anim anim--zoom" style="--d:.3s;font-size:400px"><span class="pop-text pop-text--yellow">897</span><span class="f-pop" style="font-size:120px">問</span></p>
+      </section>
+
+      <section class="slide bg-blue lay-center" data-slide="m1-69" data-part="06" data-title="冬休みから始めると…1日69問" data-title-tpl="冬休みから始めると…1日{perday:winter}問">
+        <p class="chip chip--white anim" style="font-size:44px">冬休みから始めると……</p>
+        <p class="period anim" style="--d:.15s"><span data-tpl="{winter:md} 〜 {drill:md}">12/25 〜 1/6</span><span class="period__days" data-tpl="{days:winter}日間">13日間</span></p>
+        <p class="per-day anim anim--zoom" style="--d:.4s"><span>1日</span><span class="big-num" style="font-size:340px"><span class="pop-text pop-text--yellow" data-tpl="{perday:winter}">69</span></span><span>問！</span></p>
+      </section>
+
+      <section class="slide bg-red lay-center" data-slide="m1-39" data-part="06" data-title="今日から始めると…1日39問" data-title-tpl="今日から始めると…1日{perday:assembly}問">
+        <div class="slide-deco" aria-hidden="true">
+          <svg class="deco deco--twinkle" style="--x:12%;--y:30%;--size:110px;--deco-fill:#FFE53B"><use href="#sym-sparkle"/></svg>
+          <svg class="deco deco--twinkle" style="--x:82%;--y:26%;--size:90px;--deco-fill:#fff;--delay:-1s"><use href="#sym-sparkle"/></svg>
+          <svg class="deco deco--spin" style="--x:86%;--y:62%;--size:80px;--deco-fill:#FFE53B"><use href="#sym-star"/></svg>
+        </div>
+        <p class="chip chip--yellow anim" style="font-size:48px">今日から始めると……！</p>
+        <p class="period anim" style="--d:.15s"><span data-tpl="{assembly:md} 〜 {drill:md}">12/15 〜 1/6</span><span class="period__days" data-tpl="{days:assembly}日間">23日間</span></p>
+        <p class="per-day anim anim--zoom" style="--d:.4s"><span>1日</span><span class="big-num" style="font-size:440px"><span class="pop-text pop-text--yellow" data-tpl="{perday:assembly}">39</span></span><span>問！！</span></p>
+        <p class="t-m" data-step="1" data-fx="pop"><span class="mark" style="color:var(--navy)" data-tpl="早く始めるだけで、1日{gap:winter|assembly}問も少なくなります。">早く始めるだけで、1日30問も少なくなります。</span></p>
+      </section>
+
+      <section class="slide bg-white lay-top" data-slide="m1-bars" data-part="06" data-title="始める日で、こんなに変わる">
+        <header class="s-head" style="margin-bottom:10px">
+          <p class="s-tag s-tag--yellow">CHECK!</p>
+          <h2 class="s-title">始める日で、こんなに変わる！</h2>
+          <p class="t-xs">（1日に解く問題数）</p>
+        </header>
+        <div class="bars">
+          <!-- 日付・日数・問題数は js/plan.js が js/schedule-data.js から計算（data-bar-from：始める日／data-bar-offset：その日から何日ずらすか） -->
+          <div class="bars__row bars__row--best anim" style="--d:.1s" data-bar-from="assembly"><span class="bars__date"><span data-bar-date>12/15</span><small>今日</small></span><span class="bars__days" data-bar-days>23日</span><span class="bars__track" style="--w:7.6%"><span class="bars__bar anim anim--grow" style="--d:.2s"></span><span class="bars__val"><span data-bar-val>39</span><small>問</small></span></span></div>
+          <div class="bars__row anim" style="--d:.2s" data-bar-from="assembly" data-bar-offset="5"><span class="bars__date"><span data-bar-date>12/20</span></span><span class="bars__days" data-bar-days>18日</span><span class="bars__track" style="--w:9.8%"><span class="bars__bar anim anim--grow" style="--d:.3s"></span><span class="bars__val"><span data-bar-val>50</span><small>問</small></span></span></div>
+          <div class="bars__row anim" style="--d:.3s" data-bar-from="winter"><span class="bars__date"><span data-bar-date>12/25</span></span><span class="bars__days" data-bar-days>13日</span><span class="bars__track" style="--w:13.5%"><span class="bars__bar anim anim--grow" style="--d:.4s"></span><span class="bars__val"><span data-bar-val>69</span><small>問</small></span></span></div>
+          <div class="bars__row anim" style="--d:.4s" data-bar-from="drill" data-bar-offset="-5"><span class="bars__date"><span data-bar-date>1/1</span></span><span class="bars__days" data-bar-days>6日</span><span class="bars__track" style="--w:29.4%;--bc:#FF9A1F"><span class="bars__bar anim anim--grow" style="--d:.5s"></span><span class="bars__val"><span data-bar-val>150</span><small>問</small></span></span></div>
+          <div class="bars__row anim" style="--d:.5s" data-bar-from="drill" data-bar-offset="-1"><span class="bars__date"><span data-bar-date>1/5</span></span><span class="bars__days" data-bar-days>2日</span><span class="bars__track" style="--w:76%;--bc:#FF86A8"><span class="bars__bar anim anim--grow" style="--d:.6s"></span><span class="bars__val"><span data-bar-val>449</span><small>問</small></span></span></div>
+          <div class="bars__row bars__row--over" data-step="1" data-fx="left" data-bar-from="drill"><span class="bars__date"><span data-bar-date>1/6</span></span><span class="bars__days" data-bar-days>1日</span><span class="bars__track" style="--w:100%"><span class="bars__bar"></span><span class="bars__val"><span data-bar-val>897</span><small>問</small></span></span></div>
+        </div>
+        <p class="over-stamp" data-step="1" data-fx="stamp" style="right:200px;bottom:200px;--r:-6deg">GAME OVER…!?</p>
+        <div class="slide-mascot" style="right:24px;top:24px;width:190px" data-asset="mascotDizzy" data-placeholder="mascotDizzy" aria-hidden="true" data-step="1" data-fx="pop"></div>
+      </section>
+
+      <section class="slide bg-burst--cyan lay-center" data-part="06" data-title="今日から始めよう！">
+        <p class="t-l f-pop anim"><span class="strike-me strike-me--late">冬休みになったら始めよう</span>、ではなく、</p>
+        <p class="t-xxl f-pop anim anim--zoom" style="--d:.5s"><span class="pop-text pop-text--yellow">今日から始めよう！</span></p>
+        <div class="slide-mascot" style="left:120px;bottom:60px" data-asset="mascotLeft" data-placeholder="mascotA" aria-hidden="true"></div>
+        <div class="slide-mascot" style="right:120px;bottom:60px;animation-delay:-1.2s" data-asset="mascotRight" data-placeholder="mascotB" aria-hidden="true"></div>
+      </section>
+
+      <section class="slide bg-mission lay-center" data-slide="m2" data-part="06" data-title="MISSION 02 共通テスト形式の模擬試験">
+        <p class="mission-banner anim anim--zoom" style="background:linear-gradient(#FFD0DE,var(--pink) 45%,#F0628A)">MISSION 02</p>
+        <h2 class="mission-title anim" style="--d:.3s">共通テスト形式の<br><span class="pop-text pop-text--cyan">模擬試験に挑戦！！</span></h2>
+        <p class="mission-goal anim anim--pop" style="--d:.6s">全<b data-tpl="{num:mockCount}">2</b>回分</p>
+        <div class="mock-when anim" style="--d:.8s">
+          <p><span class="mock-when__no">第1回</span><b class="mock-when__start">配信</b><span data-tpl="{mock1:mdw}">12/28（月）</span><span class="mock-when__arrow" aria-hidden="true">▶</span><b class="mock-when__due">期限</b><span data-tpl="{mock1.end:mdw}">12/31（木）</span>まで</p>
+          <p><span class="mock-when__no">第2回</span><b class="mock-when__start">配信</b><span data-tpl="{mock2:mdw}">1/4（月）</span><span class="mock-when__arrow" aria-hidden="true">▶</span><b class="mock-when__due">期限</b><span data-tpl="{mock2.end:mdw}">1/7（木）</span>まで</p>
+        </div>
+        <p class="t-s anim" style="--d:1s">1月の実力考査・2月の共通テスト模試に向けて、形式に慣れておこう！</p>
+      </section>
+
+      <section class="slide bg-mission hazard lay-center" data-part="06" data-title="2大ミッションまとめ">
+        <p class="f-en anim anim--zoom" style="font-size:96px;line-height:1"><span class="pop-text pop-text--yellow">MISSION START!!</span></p>
+        <div class="row row--center" style="--gap:70px;margin-top:40px">
+          <div class="mission-card anim anim--pop" style="--d:.3s;width:700px">
+            <p class="mission-card__tag">MISSION 01</p>
+            <p class="f-pop" style="font-size:62px;line-height:1.35">AIドリル<br>練習問題 完全制覇</p>
+            <p class="mission-card__goal">全<b data-tpl="{num:drillTotal}">897</b>問</p>
+            <p class="mission-card__when">目標期限 <span data-tpl="{drill:mdw}">1/6（水）</span></p>
+          </div>
+          <div class="mission-card anim anim--pop" style="--d:.5s;width:700px">
+            <p class="mission-card__tag" style="background:var(--pink)">MISSION 02</p>
+            <p class="f-pop" style="font-size:62px;line-height:1.35">共通テスト形式の<br>模擬試験に挑戦</p>
+            <p class="mission-card__goal">全<b data-tpl="{num:mockCount}">2</b>回分</p>
+            <p class="mission-card__when"><span>第1回 <span data-tpl="{mock1:md}〜{mock1.end:md}">12/28〜12/31</span></span><span>第2回 <span data-tpl="{mock2:md}〜{mock2.end:md}">1/4〜1/7</span></span></p>
+          </div>
+        </div>
+      </section>
+
+<!-- ███████████████████████████████████████████████████████████
+     PART 07  みんなで情報Ⅰ BATTLE（START UPサイトの BATTLE：クラス対抗ランキング）
+     ・ランキングの数字はスライドに書かない（発表は START UPサイトの BATTLE で。js/battle-data.js）
+     ███████████████████████████████████████████████████████████ -->
+
+      <section class="slide part bg-pink" id="p7" data-part="07" data-part-title="みんなで情報Ⅰ BATTLE" data-part-color="#FF86A8" data-title="PART 07 扉">
+        <div class="part__no anim anim--pop" style="--tile:var(--yellow)"><span class="part__tile"></span><span class="part__label">PART</span><span class="part__num">07</span></div>
+        <div class="part__body">
+          <p class="part__en anim anim--right" style="--d:.2s">CLASS BATTLE!!</p>
+          <h2 class="part__title anim anim--right" style="--d:.35s">みんなで<br>情報Ⅰ BATTLE</h2>
+        </div>
+      </section>
+
+      <section class="slide bg-paper lay-split" style="--cols:1fr 520px" data-part="07" data-title="BATTLE クラス対抗">
+        <div class="stack" style="--gap:36px">
+          <header class="s-head" style="margin:0">
+            <p class="s-tag s-tag--pink">BATTLE</p>
+            <h2 class="s-title" style="font-size:62px">学習の様子を「見える化」</h2>
+          </header>
+          <p class="t-m anim" style="--d:.2s">学年みんなの取り組みを、<br><span class="mark">クラス対抗のランキング</span>で発表！</p>
+          <p class="t-s anim" style="--d:.3s"><b class="mark" data-tpl="{weekly:battle}">毎週水曜日</b> に最新のランキングを公開・クラスに掲示！</p>
+          <div class="row anim" style="--d:.4s;--gap:24px">
+            <p class="t-xs" style="max-width:640px">サイトの「BATTLE」で見られます。<br>名前・個人の成績はのせません。</p>
+            <a class="btn-go btn-go--white" style="font-size:32px;padding:12px 28px 12px 38px" href="battle.html">BATTLE</a>
+          </div>
+        </div>
+        <div class="battle-visual anim anim--pop" style="--d:.3s">
+          <span class="battle-visual__icon" data-icon="battle"></span>
+          <p class="stamp" style="--r:-10deg;font-size:56px">START!</p>
+        </div>
+      </section>
+
+      <section class="slide bg-pink lay-top" data-part="07" data-title="BATTLE 2年生の指標">
+        <header class="s-head">
+          <p class="s-tag s-tag--navy">2年生のBATTLE</p>
+          <h2 class="s-title">ここを見える化します！</h2>
+        </header>
+        <div class="row" style="--gap:60px;align-items:stretch">
+          <div class="metric anim anim--pop" style="--d:.2s">
+            <p class="metric__tag">TEAM POWER</p>
+            <div class="metric__icon" aria-hidden="true">
+              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#fff" stroke="#14298D" stroke-width="6"/><path d="M50 50V10A40 40 0 1 1 15.4 70Z" fill="#4CCF6A" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="50" r="16" fill="#fff" stroke="#14298D" stroke-width="5"/></svg>
+            </div>
+            <p class="metric__name">学習への<br>参加率</p>
+          </div>
+          <div class="metric anim anim--pop" style="--d:.4s">
+            <p class="metric__tag">MAIN BATTLE</p>
+            <div class="metric__icon" aria-hidden="true">
+              <svg viewBox="0 0 100 100"><rect x="12" y="56" width="18" height="32" rx="4" fill="#2F95F2" stroke="#14298D" stroke-width="5"/><rect x="41" y="38" width="18" height="50" rx="4" fill="#FFE53B" stroke="#14298D" stroke-width="5"/><rect x="70" y="16" width="18" height="72" rx="4" fill="#EE3445" stroke="#14298D" stroke-width="5"/><path d="M6 92H94" stroke="#14298D" stroke-width="6" stroke-linecap="round"/></svg>
+            </div>
+            <p class="metric__name">1人あたりの<br>取り組んだ問題数</p>
+          </div>
+        </div>
+        <p class="t-m center anim" style="--d:.6s;margin-top:20px">細かい分析よりも、<span class="mark">参加と継続</span>が大事！</p>
+        <p class="stamp abs" style="right:90px;bottom:70px;--r:-8deg;font-size:52px">クラス対抗！</p>
+      </section>
+
+<!-- ███████████████████████████████████████████████████████████
+     PART 08  3月までのロードマップ ／ エンディング
+     ███████████████████████████████████████████████████████████ -->
+
+      <section class="slide part bg-blue" id="p8" data-part="08" data-part-title="3月までのロードマップ" data-part-color="#5ED6F5" data-title="PART 08 扉">
+        <div class="part__no anim anim--pop" style="--tile:var(--yellow)"><span class="part__tile"></span><span class="part__label">PART</span><span class="part__num">08</span></div>
+        <div class="part__body">
+          <p class="part__en anim anim--right" style="--d:.2s">ROAD MAP</p>
+          <h2 class="part__title anim anim--right" style="--d:.35s">3月までの<br>ロードマップ</h2>
+        </div>
+      </section>
+
+      <section class="slide bg-dots lay-top" data-part="08" data-title="ロードマップ（12月〜4月）">
+        <header class="s-head" style="margin-bottom:0">
+          <p class="s-tag s-tag--blue">ROAD MAP</p>
+          <h2 class="s-title">3年生までの道のり</h2>
+        </header>
+        <!-- 日付は js/schedule-data.js から（data-tpl） -->
+        <div class="road road--10">
+          <div class="road__line" aria-hidden="true"><span class="road__start">START</span></div>
+          <div class="road__stop road__stop--up road__stop--now anim anim--pop" style="--x:5%;--d:.1s"><span class="road__pin">1</span><span class="road__date" data-tpl="{assembly:md}">12/15</span><span class="road__text">学年集会・初期設定<br>学習開始！</span><span class="road__badge">TODAY</span></div>
+          <div class="road__stop road__stop--down anim anim--pop" style="--x:15.1%;--d:.18s"><span class="road__pin">2</span><span class="road__date" data-tpl="{winter:md}〜{winter.end:md}">12/25〜1/6</span><span class="road__text">冬休み<br>2大ミッション</span></div>
+          <div class="road__stop road__stop--up road__stop--mock anim anim--pop" style="--x:25.2%;--d:.26s"><span class="road__pin">3</span><span class="road__date" data-tpl="{mock1:md}〜{mock1.end:md}">12/28〜12/31</span><span class="road__text">共通テスト模試<br>第1回</span></div>
+          <div class="road__stop road__stop--down road__stop--mock anim anim--pop" style="--x:35.3%;--d:.34s"><span class="road__pin">4</span><span class="road__date" data-tpl="{mock2:md}〜{mock2.end:md}">1/4〜1/7</span><span class="road__text">共通テスト模試<br>第2回</span></div>
+          <div class="road__stop road__stop--up road__stop--alert anim anim--pop" style="--x:45.4%;--d:.42s"><span class="road__pin">5</span><span class="road__date" data-tpl="{drill:md}">1/6</span><span class="road__text"><span data-tpl="{num:drillTotal}">897</span>問<br>達成の期限</span></div>
+          <div class="road__stop road__stop--down anim anim--pop" style="--x:55.6%;--d:.5s"><span class="road__pin">6</span><span class="road__date" data-tpl="{test:md}">1/12</span><span class="road__text">情報Ⅰ 実力考査</span></div>
+          <div class="road__stop road__stop--up road__stop--target anim anim--pop" style="--x:65.7%;--d:.58s"><span class="road__pin">7</span><span class="road__date" data-tpl="{kyotsu-feb:pair-md}">2/6・7</span><span class="road__text">情報Ⅰ<br>共通テスト模試</span><span class="road__badge">TARGET!!</span></div>
+          <div class="road__stop road__stop--down anim anim--pop" style="--x:75.8%;--d:.66s"><span class="road__pin">8</span><span class="road__date" data-tpl="{overcome:label}">3月</span><span class="road__text">弱点克服を継続<br>受験生になる準備</span></div>
+          <div class="road__stop road__stop--up road__stop--next anim anim--pop" style="--x:85.9%;--d:.74s"><span class="road__pin">9</span><span class="road__date" data-tpl="{closing:md}">3/24</span><span class="road__text">3学期修了式<br>NEXT STAGE!!</span></div>
+          <div class="road__stop road__stop--down road__stop--goal anim anim--pop" style="--x:96%;--d:.82s"><span class="road__pin">GOAL</span><span class="road__date" data-tpl="{grade3:label}">4月</span><span class="road__text">3年生として<br>スタート！</span></div>
+        </div>
+      </section>
+
+      <section class="slide bg-paper lay-top" data-slide="phases" data-part="08" data-title="時期ごとのテーマ（冬休み〜4月）">
+        <header class="s-head" style="margin-bottom:6px">
+          <p class="s-tag s-tag--blue">POINT</p>
+          <h2 class="s-title">時期ごとのテーマ</h2>
+        </header>
+        <div class="stack phases--5" style="--gap:20px">
+          <div class="phase c-cyan anim anim--left" style="--d:.1s"><p class="phase__when">冬休み</p><p class="phase__what"><span class="phase__icon" data-icon="find"></span>弱点発見</p></div>
+          <div class="phase c-yellow anim anim--left" style="--d:.25s"><p class="phase__when">1月</p><p class="phase__what"><span class="phase__icon" data-icon="learn"></span>弱点克服<small>実力考査で実力確認</small></p></div>
+          <div class="phase c-red phase--target anim anim--left" style="--d:.4s"><p class="phase__when">2月</p><p class="phase__what"><span class="phase__icon" data-icon="check"></span>共通テスト模試に挑戦<small>結果を分析する</small></p></div>
+          <div class="phase c-green anim anim--left" style="--d:.55s"><p class="phase__when">3月</p><p class="phase__what"><span class="phase__icon" data-icon="learn"></span>弱点克服を継続<small>受験生になる準備</small></p></div>
+          <div class="phase c-orange anim anim--left" style="--d:.7s"><p class="phase__when">4月</p><p class="phase__what"><span class="phase__icon" data-icon="guide"></span>3年生としてスタート</p></div>
+        </div>
+      </section>
+
+      <section class="slide bg-white lay-split" style="--cols:1fr 760px" data-slide="ups" data-part="08" data-title="結果に一喜一憂しない">
+        <div class="stack" style="--gap:36px">
+          <p class="t-m anim">実力考査・共通テスト模試の結果で</p>
+          <p class="t-xl f-pop anim nowrap" style="--d:.2s;font-size:90px"><span class="mark">一喜一憂</span>しなくて<br>大丈夫。</p>
+          <p class="t-m anim" style="--d:.45s">大事なのは、<br><span class="c-red">3月まで続ける</span>こと！</p>
+        </div>
+        <figure class="ups anim anim--pop" style="--d:.3s" aria-hidden="true">
+          <svg viewBox="0 0 760 560">
+            <path d="M40 500H730" stroke="#14298D" stroke-width="6" stroke-linecap="round"/>
+            <path d="M40 40V500" stroke="#14298D" stroke-width="6" stroke-linecap="round"/>
+            <path class="ups__line" d="M60 420C120 420 140 300 200 330S280 440 340 360S420 250 470 300S560 190 610 150S690 90 720 70" fill="none" stroke="#EE3445" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="200" cy="330" r="14" fill="#FFE53B" stroke="#14298D" stroke-width="5"/>
+            <circle cx="340" cy="360" r="14" fill="#FFE53B" stroke="#14298D" stroke-width="5"/>
+            <circle cx="470" cy="300" r="14" fill="#FFE53B" stroke="#14298D" stroke-width="5"/>
+            <use href="#sym-star" x="680" y="20" width="80" height="80" style="--deco-fill:#FFE53B"/>
+            <text x="200" y="545" text-anchor="middle" font-family="M PLUS Rounded 1c, sans-serif" font-weight="900" font-size="34" fill="#14298D">1月</text>
+            <text x="400" y="545" text-anchor="middle" font-family="M PLUS Rounded 1c, sans-serif" font-weight="900" font-size="34" fill="#14298D">2月</text>
+            <text x="600" y="545" text-anchor="middle" font-family="M PLUS Rounded 1c, sans-serif" font-weight="900" font-size="34" fill="#14298D">3月</text>
+            <text x="250" y="200" text-anchor="middle" font-family="Mochiy Pop One, sans-serif" font-size="40" fill="#2F95F2">上がったり…</text>
+            <text x="420" y="470" text-anchor="middle" font-family="Mochiy Pop One, sans-serif" font-size="40" fill="#2F95F2">下がったり…</text>
+          </svg>
+          <figcaption class="ups__cap">※ イメージ図</figcaption>
+        </figure>
+      </section>
+
+      <!-- 困ったときの質問方法（Teams）：先生の名前・投稿例は js/config.js の help（TeamsのURLは載せない） -->
+      <section class="slide bg-teams lay-split help-slide" style="--cols:1fr 700px" data-slide="help" data-part="08" data-title="困ったときは Teams で質問！">
+        <div class="stack" style="--gap:34px">
+          <header class="s-head" style="margin:0">
+            <p class="s-tag s-tag--teams">HELP!!</p>
+            <h2 class="s-title">困ったときは<br><span class="help-slide__teams">Teams</span>で質問しよう！</h2>
+          </header>
+          <p class="t-s anim help-slide__where" style="--d:.15s">分からないこと・困ったことは、Teamsの<br><b class="mark">「<span data-config="helpTeam">80回生★情報ⅠSTART UP</span>」</b>チーム<br><b class="mark">「<span data-config="helpChannel">質問（先生へ）</span>」</b>チャネルに書き込もう！</p>
+          <div class="help-slide__rule anim anim--pop" style="--d:.35s"><span class="help-slide__at" aria-hidden="true">@</span><p>必ず <b>＠（メンション機能）</b> で先生を選択！</p></div>
+          <ol class="help-slide__steps anim" style="--d:.55s">
+            <li><span class="help-slide__no">1</span>「＠」を入力して <b data-config="helpName">豊田先生</b> を選ぶ</li>
+            <li><span class="help-slide__no">2</span>質問内容を書いて <b>送信</b></li>
+          </ol>
+        </div>
+        <figure class="help-slide__post anim anim--pop" style="--d:.5s">
+          <figcaption class="help-slide__cap">投稿例</figcaption>
+          <div class="help-slide__card">
+            <p class="help-slide__who"><span class="help-slide__avatar" aria-hidden="true">あ</span>あなた</p>
+            <p class="help-slide__msg"><span class="help-slide__mention">@<span data-config="helpName">豊田先生</span></span><br><span data-config="helpExample">AIドリルのプログラミングの問題で、繰り返し処理の部分が分かりません。</span></p>
+            <p class="help-slide__send" aria-hidden="true">送信 ➤</p>
+          </div>
+          <p class="help-slide__note"><span data-config="helpCheer">一人で悩まず、積極的に質問しよう！！</span><br><small>冬休みだけでなく、<br>これからの情報Ⅰの質問・連絡はここ！</small></p>
+        </figure>
+      </section>
+
+      <!-- START UPサイトを iPad のホーム画面に追加（PHASE 5.1）
+           ・QRコードとURLは js/config.js の site.url から自動（data-qr="startupSite"・data-link-text="site"）
+           ・手順は START UP GUIDE・HELP!! と同じ（js/config.js の homescreen）。絵はこのサイトで描いた簡単な図
+           ・ダイジェスト版では「今日やること！！」のあと、生徒の作業中に表示（data-stay="digest"：画面に触れても切り替わらない） -->
+      <section class="slide bg-paper lay-split home-slide" style="--cols:600px 1fr" data-slide="home" data-stay="digest" data-part="08" data-title="START UPサイトをホーム画面に追加しよう">
+        <div class="qr-card home-slide__qr anim anim--pop">
+          <div class="qr" data-qr="startupSite" data-alt="START UPサイトのQRコード"><p class="qr__wait">QRコード</p></div>
+          <p class="qr-card__cap">iPad のカメラで読み取ろう</p>
+          <p class="home-slide__url" data-link-text="site" data-link-wrap>toyoda-yk.github.io/T-DX-START-UP/</p>
+        </div>
+        <div class="stack" style="--gap:26px">
+          <header class="s-head" style="margin:0">
+            <p class="s-tag s-tag--green">HOME</p>
+            <h2 class="s-title">START UPサイトを<br>iPadの<span class="mark">ホーム画面に追加</span>しよう！</h2>
+          </header>
+          <ol class="home-slide__steps anim" style="--d:.2s">
+            <li><span class="home-slide__no">1</span><span class="home-slide__pic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#fff" stroke="currentColor" stroke-width="3.5"/><path d="M6 24h36M24 6c-6 5-8 11-8 18s2 13 8 18M24 6c6 5 8 11 8 18s-2 13-8 18" fill="none" stroke="currentColor" stroke-width="3"/></svg></span><span>QRコードから <b>Safari</b> でサイトを開く</span></li>
+            <li><span class="home-slide__no">2</span><span class="home-slide__pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 19h-5v23h24V19h-5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 31V5M16 13l8-8 8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>画面右上の <b>共有アイコン</b> を押す</span></li>
+            <li><span class="home-slide__no">3</span><span class="home-slide__pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="8" fill="#fff" stroke="currentColor" stroke-width="3.5"/><path d="M24 15v18M15 24h18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></span><span><b>「ホーム画面に追加」</b> を選ぶ</span></li>
+            <li><span class="home-slide__no">4</span><span class="home-slide__pic"><span class="home-slide__btn">追加</span></span><span>確認画面で <b>「追加」</b> を押す</span></li>
+            <li><span class="home-slide__no">5</span><span class="home-slide__pic"><img class="home-slide__app" src="../assets/icons/app-icon-360.png" alt="" width="72" height="72"></span><span><b>アイコン</b> から開けるか確認！</span></li>
+          </ol>
+          <p class="home-slide__note anim" style="--d:.45s">アイコンの名前：<b data-config="homeName">情報Ⅰ START UP</b><small>※ 共有アイコン＝四角から上向きの矢印が出ているアイコン</small></p>
+        </div>
+      </section>
+
+      <section class="slide bg-navy lay-center" data-part="08" data-title="大事なのは、ここから">
+        <div class="slide-deco" aria-hidden="true">
+          <svg class="deco deco--twinkle" style="--x:8%;--y:14%;--size:70px;--deco-fill:#FFE53B"><use href="#sym-sparkle"/></svg>
+          <svg class="deco deco--twinkle" style="--x:88%;--y:18%;--size:56px;--deco-fill:#BDEFFC;--delay:-1s"><use href="#sym-sparkle"/></svg>
+          <svg class="deco deco--twinkle" style="--x:14%;--y:78%;--size:50px;--deco-fill:#FF86A8;--delay:-.4s"><use href="#sym-sparkle"/></svg>
+          <svg class="deco deco--twinkle" style="--x:84%;--y:76%;--size:74px;--deco-fill:#FFE53B;--delay:-1.6s"><use href="#sym-sparkle"/></svg>
+        </div>
+        <p class="t-l f-pop anim">これまで勉強してきた人も、</p>
+        <p class="t-l f-pop anim" style="--d:.6s">何もしてこなかった人も。</p>
+        <p class="t-xxl f-pop nowrap" data-step="1" data-fx="pop" style="margin-top:30px;font-size:132px"><span class="pop-text pop-text--yellow">大事なのは、ここから。</span></p>
+      </section>
+
+      <section class="slide bg-dawn lay-center" data-part="08" data-title="今日から始めよう！！">
+        <div class="slide-deco" aria-hidden="true">
+          <svg class="deco deco--spin" style="--x:10%;--y:16%;--size:90px;--deco-fill:#FFE53B"><use href="#sym-star"/></svg>
+          <svg class="deco deco--twinkle" style="--x:86%;--y:14%;--size:100px;--deco-fill:#fff;--delay:-1s"><use href="#sym-sparkle"/></svg>
+          <svg class="deco" style="--x:6%;--y:66%;--size:90px;--deco-fill:#2F95F2"><use href="#sym-note"/></svg>
+          <svg class="deco" style="--x:90%;--y:64%;--size:90px;--deco-fill:#4CCF6A;--delay:-1.5s"><use href="#sym-note"/></svg>
+        </div>
+        <p class="t-l f-pop anim"><span class="pop-text pop-text--navy">3年生になってからではなく、</span></p>
+        <p class="t-xxl f-pop anim anim--zoom nowrap" style="--d:.5s;font-size:146px"><span class="pop-text pop-text--yellow">今日から始めよう！！</span></p>
+      </section>
+
+      <section class="slide bg-burst lay-center" data-part="08" data-title="Are You Ready?">
+        <div class="slide-deco" aria-hidden="true">
+          <svg class="deco deco--twinkle" style="--x:8%;--y:12%;--size:80px;--deco-fill:#C9D6FF"><use href="#sym-sparkle"/></svg>
+          <svg class="deco deco--twinkle" style="--x:88%;--y:10%;--size:96px;--deco-fill:#BDEFFC;--delay:-1.2s"><use href="#sym-sparkle"/></svg>
+          <svg class="deco deco--spin" style="--x:14%;--y:70%;--size:70px;--deco-fill:#FFE53B"><use href="#sym-star"/></svg>
+          <svg class="deco deco--spin" style="--x:83%;--y:72%;--size:64px;--deco-fill:#FF86A8;--delay:-2s"><use href="#sym-star"/></svg>
+        </div>
+        <div class="open-logo open-logo--end anim anim--pop" data-logo-clone></div>
+        <p class="f-en anim anim--zoom" style="--d:.4s;font-size:130px;line-height:1"><span class="pop-text pop-text--cyan">Are You Ready?</span></p>
+        <a class="btn-go anim" style="--d:.7s;font-size:40px" href="../index.html">トップページへもどる</a>
+      </section>
+
+<!-- ███████████████████████████████████████████████████████████
+     ダイジェスト版だけで使うスライド（data-only="digest"）
+     完全版には表示されません。並び順は js/config.js の presentation.digest で決まります。
+     ███████████████████████████████████████████████████████████ -->
+
+      <!-- 学習の流れ（初回診断テストは集会のあと各自で） -->
+      <section class="slide bg-dots lay-top" data-slide="d-learn" data-only="digest" data-part="03" data-title="Life is Tech Lesson で学習スタート！">
+        <header class="s-head">
+          <p class="s-tag s-tag--blue">HOW TO START</p>
+          <h2 class="s-title nowrap" style="font-size:64px">Life is Tech Lesson で学習スタート！</h2>
+        </header>
+        <div class="d-learn">
+          <ol class="check-list check-list--num d-learn__list">
+            <li class="anim" style="--d:.1s">初回診断テスト <b class="c-red">（20問）</b> を受ける</li>
+            <li class="anim" style="--d:.25s">自分の <span class="mark">弱点・おすすめ分野</span> を確認する</li>
+            <li class="anim" style="--d:.4s">苦手な分野の <b class="d-chip d-chip--drill">AIドリル</b> から取り組む</li>
+            <li class="anim d-learn__opt" style="--d:.55s"><small>必要に応じて</small>ドリルだけでは理解できないときは、<br><b class="d-chip d-chip--lesson">レッスン</b> で基礎から学び直す</li>
+            <li class="anim" style="--d:.7s">もう一度 <b class="d-chip d-chip--drill">AIドリル</b> に取り組む<span class="d-learn__loop">3〜5をくり返す！</span></li>
+          </ol>
+          <div class="d-note anim anim--pop" style="--d:.9s">
+            <p class="stamp d-note__stamp" style="--r:-6deg">集会のあと<br>各自で！</p>
+            <p class="d-note__text">初回診断テストは、<br>今日の学年集会<br>では行いません。</p>
+            <p class="d-note__sub">家に帰ってから<br>取り組もう！</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- START UPサイト・完全版の紹介／家に帰ったら／BATTLE（クラス対抗ランキング） -->
+      <section class="slide bg-paper lay-top" data-slide="d-site" data-only="digest" data-part="05" data-title="START UPサイトで、いつでも見返せる！">
+        <header class="s-head">
+          <p class="s-tag s-tag--pink">START UP</p>
+          <h2 class="s-title nowrap" style="font-size:64px">START UPサイトで、いつでも見返せる！</h2>
+        </header>
+        <div class="d-site">
+          <div class="d-site__card anim anim--pop" style="--d:.1s">
+            <div class="open-logo open-logo--end d-site__logo" data-logo-clone></div>
+            <p class="d-site__name">T-DX Lab｜情報Ⅰ START UP</p>
+            <p class="d-site__menu"><span class="d-site__menu-tag">PRESENTATION</span><span>学年集会スライド<b>（完全版）</b></span></p>
+            <p class="d-site__desc">詳しい操作方法・学習方法は<br><span class="mark">完全版</span>で確認できます</p>
+          </div>
+          <div class="stack" style="--gap:22px">
+            <p class="d-home anim" style="--d:.2s">家に帰ったら……</p>
+            <ol class="check-list check-list--num d-site__list">
+              <li class="anim" style="--d:.3s">START UPサイトを開いて、iPadのホーム画面に追加</li>
+              <li class="anim" style="--d:.4s">完全版スライドで、今日の内容をふり返る</li>
+              <li class="anim" style="--d:.5s">AIドリル・共通テスト模試にログインする</li>
+              <li class="anim" style="--d:.6s">初回診断テスト（20問）を受ける</li>
+              <li class="anim" style="--d:.7s">苦手な分野から学習スタート！</li>
+            </ol>
+          </div>
+        </div>
+        <div class="d-battle anim anim--left" style="--d:.9s">
+          <p class="d-battle__tag">BATTLE</p>
+          <p class="d-battle__text"><b>みんなで情報Ⅰ BATTLE</b>　学習への参加率・1人あたりの問題数を、<span data-tpl="{weekly:battle}">毎週水曜日</span>にクラス対抗ランキングで公開・クラスに掲示！</p>
+          <p class="stamp d-battle__stamp" style="--r:-6deg">START!</p>
+        </div>
+      </section>
+
+      <!-- 今日やること（作業指示）：タップしても切り替わらない（data-stay） -->
+      <section class="slide bg-yellow lay-top d-today" data-slide="d-today" data-only="digest" data-stay data-part="06" data-title="今日やること！！（初期設定の作業）">
+        <header class="d-today__head">
+          <p class="s-tag s-tag--navy">TODAY'S MISSION</p>
+          <h2 class="d-today__title"><span class="pop-text pop-text--red">今日やること！！</span></h2>
+          <p class="d-today__ipad"><svg width="64" height="64" aria-hidden="true" style="--deco-fill:#BDEFFC"><use href="#sym-ipad"/></svg>iPad で初期設定</p>
+        </header>
+        <ol class="d-today__grid">
+          <li class="d-task anim anim--pop" style="--d:.05s"><span class="num-circle">1</span><p>配付された <b>QRコード</b> を<br>読み取る</p></li>
+          <li class="d-task anim anim--pop" style="--d:.15s"><span class="num-circle">2</span><p>配付された <b>ID</b> と<br><b>初期パスワード</b> を入力する</p></li>
+          <li class="d-task anim anim--pop" style="--d:.25s"><span class="num-circle">3</span><p><b>自分のパスワード</b> に変更する<small>変更したパスワードは、忘れないように！</small></p></li>
+          <li class="d-task d-task--hot anim anim--pop" style="--d:.35s"><span class="num-circle">4</span><p>ニックネームを<br><b class="c-red">漢字のフルネーム</b> にする<small>例：情報 太郎</small></p><span class="d-task__must">必ず！</span></li>
+          <li class="d-task anim anim--pop" style="--d:.45s"><span class="num-circle">5</span><p>好きな <b>アイコン</b> を選択する</p></li>
+          <li class="d-task anim anim--pop" style="--d:.55s"><span class="num-circle">6</span><p>AIドリルの <b>ホーム画面</b> が<br>表示されることを確認する</p></li>
+        </ol>
+        <div class="d-today__foot anim" style="--d:.75s">
+          <p class="d-today__done">ここまでできたら<b>初期設定完了！</b></p>
+          <p class="d-today__next">初回診断テストは、<br><b>各自で取り組みましょう！</b></p>
+        </div>
+        <p class="d-today__url">QRコードが読めないときは：<span data-link-text="drillLogin">member-drill.lifeistech-lesson.jp/login</span></p>
+      </section>
+
+    </div>
+  </div>
+  <p class="deck__rotate">iPad・スマホは <b>横向き</b> にすると大きく見られます。<br>画面の右側をタップ（左へスワイプ）で次へ進みます。</p>
+</div>
+
+<!-- 進み具合 -->
+<div class="deck-progress" aria-hidden="true"><div class="deck-progress__bar"></div></div>
+
+<!-- 操作ボタン（発表中は目立たないように、しばらく操作しないと消えます） -->
+<nav class="deck-ui" aria-label="スライドの操作">
+  <a class="deck-ui__btn deck-ui__btn--home" href="../index.html" title="トップページへ" aria-label="トップページへ">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/></svg>
+  </a>
+  <span class="deck-ui__sep" aria-hidden="true"></span>
+  <button type="button" class="deck-ui__btn" data-act="prev" title="前へ（←）" aria-label="前へ">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <span class="deck-ui__count" aria-hidden="true"><b>1</b> / 1</span>
+  <button type="button" class="deck-ui__btn" data-act="next" title="次へ（→）" aria-label="次へ">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <span class="deck-ui__sep" aria-hidden="true"></span>
+  <button type="button" class="deck-ui__btn" data-act="index" title="スライド一覧（G）" aria-label="スライド一覧">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="6" rx="1.5"/><rect x="13.5" y="4" width="7" height="6" rx="1.5"/><rect x="3.5" y="14" width="7" height="6" rx="1.5"/><rect x="13.5" y="14" width="7" height="6" rx="1.5"/></svg>
+  </button>
+  <button type="button" class="deck-ui__btn" data-act="full" title="全画面表示（F）" aria-label="全画面表示" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  </button>
+</nav>
+
+<!-- スライド一覧 -->
+<div class="deck-index" role="dialog" aria-modal="true" aria-label="スライド一覧" hidden>
+  <div class="deck-index__head">
+    <p class="deck-index__title">SLIDE LIST<small>見たいスライドをタップ</small></p>
+    <button type="button" class="deck-index__close" data-act="close-index">とじる ✕</button>
+  </div>
+  <div class="deck-index__body"></div>
+</div>
+
+<p class="deck-live visually-hidden" aria-live="polite"></p>
+<noscript><p style="position:fixed;inset:auto 0 0;padding:12px;background:#fff;text-align:center">スライドを表示するには JavaScript を有効にしてください。</p></noscript>
+
+</body>
+</html>

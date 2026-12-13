@@ -1,0 +1,601 @@
+/* =============================================================
+ * T-DX Lab｜情報Ⅰ START UP  handout.css
+ * 配付資料「今日やること!!」（pages/handout.html）専用：A4縦・片面1枚
+ * 色・フォントは css/style.css の :root（デザイントークン）を使います。
+ * -------------------------------------------------------------
+ *   1. 画面での表示（操作バー・用紙）
+ *   2. 用紙の中身：見出し
+ *   3. MISSION 01 / 02（チェックリスト・QRコード）
+ *   4. WINTER MISSION
+ *   5. IMPORTANT（今後の予定）
+ *   6. フッター
+ *   7. 印刷
+ * 印刷の考え方：白い紙に濃紺の文字。色は「うすい塗り」と「線」で使い、
+ *   白黒で印刷しても読めるようにしています。インクを多く使う濃い塗りは小さな部分だけ。
+ * ============================================================= */
+
+/* -------------------------------------------------------------
+   1. 画面での表示
+   ------------------------------------------------------------- */
+.ho-page { background: #8E95B8; }
+.ho-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+  background: var(--navy);
+  color: var(--white);
+  border-bottom: 4px solid var(--yellow);
+}
+.ho-tool {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--white);
+  color: var(--navy);
+  border: 3px solid var(--white);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--navy-deep);
+  font: 900 15px/1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ho-tool:active { transform: translateY(4px); box-shadow: none; }
+.ho-tool--print { margin-left: auto; background: var(--yellow); border-color: var(--yellow); }
+.ho-toolbar__title { font-family: var(--font-pop); font-weight: 400; font-size: 16px; }
+.ho-toolbar__title small { margin-left: 8px; font-family: var(--font-body); font-weight: 800; font-size: 12px; opacity: .8; }
+.ho-toolbar__tips { flex-basis: 100%; font-size: 12px; font-weight: 700; line-height: 1.6; opacity: .92; }
+.ho-toolbar__tips b { color: var(--yellow); }
+.ho-fit-warn {
+  flex-basis: 100%;
+  padding: 8px 12px;
+  background: var(--red);
+  border: 2px solid var(--white);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.ho-wrap { display: flex; justify-content: center; padding: 24px 12px 56px; }
+
+/* 用紙（A4縦）。高さは 296mm（297mm ちょうどだと2ページ目ができることがあるため） */
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.8mm;
+  width: 210mm;
+  height: 296mm;
+  padding: 8.5mm 9mm 6mm;
+  overflow: hidden;
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 12px 34px rgba(11, 26, 102, .35);
+  font-size: 10.5pt;
+  line-height: 1.4;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.sheet *, .sheet *::before, .sheet *::after { animation: none !important; transition: none !important; }
+.sheet__stripe {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 3mm;
+  background: repeating-linear-gradient(90deg,
+    var(--red) 0 21mm, var(--yellow) 21mm 42mm, var(--green) 42mm 63mm,
+    var(--cyan) 63mm 84mm, var(--blue) 84mm 105mm);
+}
+
+/* 教員メニューの縮小プレビュー（?embed=1） */
+.is-embed .ho-page { background: #fff; }
+.is-embed .ho-toolbar { display: none; }
+.is-embed .ho-wrap { padding: 0; display: block; }
+.is-embed .sheet { box-shadow: none; }
+
+/* -------------------------------------------------------------
+   2. 見出し
+   ------------------------------------------------------------- */
+.ho-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: 57mm 1fr;
+  align-items: center;
+  gap: 5mm;
+  padding-top: .5mm;
+}
+.ho-logo__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ho-logo img { display: block; width: 100%; height: auto; }
+/* 「Ⅰ」が区切り線に見えないよう、本文フォントで表示 */
+.ho-head__site {
+  font-weight: 900;
+  font-size: 9.5pt;
+  letter-spacing: .04em;
+  color: var(--red);
+}
+.ho-head__sub {
+  display: inline-block;
+  margin-top: .8mm;
+  padding: .4mm 3.5mm .6mm;
+  background: var(--yellow);
+  border: .5mm solid var(--navy);
+  border-radius: 99px;
+  font-weight: 900;
+  font-size: 10pt;
+}
+.ho-title {
+  margin: 1mm 0 .8mm;
+  font-family: var(--font-pop);
+  font-weight: 400;
+  font-size: 35pt;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+.ho-title .pop-text {
+  --pt-fill: var(--red);
+  --pt-edge: var(--navy);
+  --pt-edge-w: .1em;
+  --pt-outer: var(--yellow);
+  --pt-outer-w: .24em;
+  --pt-shadow: var(--navy);
+}
+.ho-head__date { display: flex; flex-wrap: wrap; align-items: center; gap: 2mm; font-weight: 900; font-size: 12pt; }
+.ho-head__event {
+  padding: .2mm 3mm .4mm;
+  border: .5mm solid var(--navy);
+  border-radius: 99px;
+  font-size: 10pt;
+}
+.ho-head__tag {
+  position: absolute;
+  right: 0; top: 2mm;
+  padding: 1.2mm 2.6mm;
+  border: .6mm solid var(--navy);
+  border-radius: 2.4mm;
+  background: var(--cyan-light);
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 8pt;
+  line-height: 1.15;
+  letter-spacing: .06em;
+  text-align: center;
+  transform: rotate(6deg);
+}
+
+/* -------------------------------------------------------------
+   3. MISSION 01 / 02
+   ------------------------------------------------------------- */
+.ho-missions { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.ho-box {
+  position: relative;
+  padding: 0 3.2mm 3.2mm;
+  background: #fff;
+  border: .7mm solid var(--navy);
+  border-radius: 4.5mm;
+  box-shadow: 0 1.1mm 0 var(--navy);
+}
+.ho-box--m1 { --box-c: #FFE3E7; }
+.ho-box--m2 { --box-c: #D9F4FD; }
+.ho-box__head {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 0 -3.2mm 2mm;
+  padding: 1.6mm 3.2mm;
+  background: var(--box-c);
+  border-bottom: .7mm solid var(--navy);
+  border-radius: 3.8mm 3.8mm 0 0;
+}
+.ho-box__no {
+  flex: none;
+  padding: .3mm 2.4mm .2mm;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 99px;
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 8.5pt;
+  letter-spacing: .04em;
+}
+.ho-box__title { font-family: var(--font-pop); font-weight: 400; font-size: 14.5pt; line-height: 1.2; white-space: nowrap; }
+
+/* チェックリスト（□ にチェックを入れて使う） */
+.ho-check { display: block; }
+.ho-check li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5mm 3.6mm 1fr;
+  align-items: start;
+  gap: 1.5mm;
+  padding: 1.1mm 2mm;
+  border: .35mm solid #AFBAE3;
+  border-radius: 2.4mm;
+  font-weight: 800;
+  font-size: 11pt;
+  line-height: 1.33;
+}
+.ho-check li + li { margin-top: 1.15mm; }
+.ho-cb {
+  width: 5mm; height: 5mm;
+  background: #fff;
+  border: .55mm solid var(--navy);
+  border-radius: 1mm;
+}
+.ho-n {
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 9.5pt;
+  line-height: 5mm;
+  color: var(--red);
+  text-align: center;
+}
+.ho-check b { font-weight: 900; background: linear-gradient(transparent 58%, #FFF08A 58%); }
+.ho-check small { display: block; margin-top: .2mm; font-size: 8.5pt; font-weight: 700; color: var(--ink-soft); }
+.ho-check li.is-hot { padding-right: 14mm; border: .6mm solid var(--red); background: #FFF4F5; }
+.ho-check li.is-hot b { color: var(--red); background: linear-gradient(transparent 58%, #FFD9DE 58%); }
+.ho-must {
+  position: absolute;
+  right: 1.6mm; top: 50%;
+  margin-top: -3mm;
+  padding: .4mm 2mm;
+  background: var(--red);
+  color: #fff;
+  border: .4mm solid var(--navy);
+  border-radius: 1.6mm;
+  font-family: var(--font-pop);
+  font-weight: 400;
+  font-size: 9pt;
+  transform: rotate(6deg);
+}
+.ho-done {
+  margin-top: 1.8mm;
+  padding: 1.4mm 3mm 1.6mm;
+  background: #DDF6E3;
+  border: .6mm solid var(--navy);
+  border-radius: 99px;
+  font-family: var(--font-pop);
+  font-weight: 400;
+  font-size: 11.5pt;
+  text-align: center;
+}
+.ho-done b { font-weight: 400; color: #138A3A; }
+.ho-done::before { content: "✓ "; color: #138A3A; }
+.ho-warn {
+  display: flex;
+  align-items: center;
+  gap: 1.6mm;
+  margin-top: 1.6mm;
+  font-weight: 900;
+  font-size: 9.8pt;
+}
+.ho-warn__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 4.6mm; height: 4.6mm;
+  background: var(--yellow);
+  border: .45mm solid var(--navy);
+  border-radius: 50%;
+  font-size: 8pt;
+  line-height: 1;
+}
+.ho-url { margin-top: 1.2mm; font-size: 8pt; font-weight: 700; line-height: 1.45; color: var(--ink-soft); }
+.ho-url span { color: var(--navy); font-weight: 900; font-size: 8.5pt; word-break: break-all; }
+
+/* MISSION 02：QRコード（右上）と「まずはここから」 */
+.ho-qr {
+  float: right;
+  width: 31mm;
+  margin: 0 0 1.6mm 2.4mm;
+  padding: 1.4mm 1.4mm 1.6mm;
+  background: #fff;
+  border: .6mm solid var(--navy);
+  border-radius: 3mm;
+  text-align: center;
+}
+.ho-qr__label { font-family: var(--font-pop); font-weight: 400; font-size: 7.5pt; line-height: 1.3; }
+.ho-qr__code {
+  display: grid;
+  place-items: center;
+  width: 26mm; height: 26mm;
+  margin: 1mm auto 0;
+}
+.ho-qr__code:not(.is-ready):not(.is-custom) {
+  background: #F4F6FF;
+  border: .45mm dashed #8A95C8;
+  border-radius: 2mm;
+}
+.ho-qr__code svg, .ho-qr__code img { display: block; width: 100%; height: 100%; }
+.ho-qr__wait { font-size: 7.5pt; font-weight: 900; line-height: 1.45; color: var(--ink-soft); }
+.ho-box--m2 .ho-url { margin-top: 1.2mm; }
+/* START UPサイトのURLの行を入れても A4・1枚に収まるように、MISSION 02 のリストだけ少し詰める（PHASE 5.1） */
+.ho-box--m2 .ho-check li { padding-block: .85mm; }
+.ho-box--m2 .ho-check li + li { margin-top: .8mm; }
+.ho-box--m2 .ho-check li:nth-child(n+3) { clear: right; }   /* 3つ目からはQRコードの下に（横で細長く折り返さない） */
+.ho-url[hidden] { display: none; }
+.ho-first {
+  display: inline-block;
+  margin-bottom: 1.4mm;
+  padding: .2mm 2.6mm .4mm;
+  background: var(--yellow);
+  border: .45mm solid var(--navy);
+  border-radius: 99px;
+  font-family: var(--font-pop);
+  font-weight: 400;
+  font-size: 9pt;
+}
+.ho-check li.is-first { border: .55mm solid var(--blue); background: #F1F8FF; }
+
+/* -------------------------------------------------------------
+   4. WINTER MISSION
+   ------------------------------------------------------------- */
+.ho-band {
+  display: flex;
+  align-items: center;
+  gap: 2.6mm;
+  margin-bottom: 2mm;
+  padding-bottom: 1mm;
+  border-bottom: .6mm dashed var(--navy);
+}
+.ho-band__en {
+  padding: .4mm 3mm .2mm;
+  background: var(--blue);
+  color: #fff;
+  border: .45mm solid var(--navy);
+  border-radius: 1.6mm;
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 10pt;
+  letter-spacing: .05em;
+  transform: rotate(-2deg);
+}
+.ho-band--red .ho-band__en { background: var(--red); }
+.ho-band__title { font-family: var(--font-pop); font-weight: 400; font-size: 13pt; }
+.ho-band__title small { font-family: var(--font-body); font-weight: 900; font-size: 9.5pt; }
+.ho-band__more {
+  margin-left: auto;
+  padding: .2mm 2.6mm .3mm;
+  background: var(--cyan-light);
+  border: .4mm solid var(--navy);
+  border-radius: 99px;
+  font-size: 8.5pt;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.ho-band__more b { font-family: var(--font-en); font-weight: 400; letter-spacing: .03em; color: var(--blue); }
+
+.ho-winter__grid { display: grid; grid-template-columns: 1fr 1fr 56mm; gap: 3mm; align-items: stretch; }
+.ho-mcard {
+  position: relative;
+  padding: 3.6mm 3mm 2.6mm;
+  background: #F2F8FF;
+  border: .6mm solid var(--navy);
+  border-radius: 3.6mm;
+}
+.ho-mcard__tag {
+  position: absolute;
+  left: 2.6mm; top: -2.6mm;
+  padding: 0 2.2mm;
+  background: var(--yellow);
+  border: .45mm solid var(--navy);
+  border-radius: 99px;
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 7.5pt;
+  letter-spacing: .04em;
+}
+.ho-mcard__title { font-family: var(--font-pop); font-weight: 400; font-size: 11.5pt; line-height: 1.3; white-space: nowrap; }
+.ho-mcard__fact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 2mm; margin-top: .8mm; font-weight: 900; }
+.ho-big { font-size: 12pt; }
+.ho-big b { font-family: var(--font-en); font-weight: 400; font-size: 24pt; line-height: 1.1; color: var(--red); margin: 0 .5mm; }
+.ho-mcard__when {
+  padding: 0 2mm;
+  background: #fff;
+  border: .4mm solid var(--navy);
+  border-radius: 99px;
+  font-size: 9pt;
+}
+.ho-mcard__note { margin-top: 1mm; font-size: 9pt; font-weight: 800; line-height: 1.4; color: var(--ink-soft); }
+.ho-mcard__note b { color: var(--navy); }
+.ho-mcard__note--in { margin-top: 0; }
+/* 共通テスト模試の配信日 → 受験期限 */
+.ho-mock { display: grid; gap: .7mm; margin-top: .6mm; }
+.ho-mock li {
+  display: flex;
+  align-items: center;
+  gap: 1.6mm;
+  padding: .2mm 2mm .3mm .5mm;
+  background: #fff;
+  border: .4mm solid var(--navy);
+  border-radius: 99px;
+  font-weight: 900;
+  font-size: 9.5pt;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.ho-mock b {
+  padding: 0 1.6mm;
+  background: #FFE3C2;
+  border: .35mm solid var(--navy);
+  border-radius: 99px;
+  font-size: 8.5pt;
+}
+
+/* 1日あたりの問題数（いちばん目立たせる） */
+.ho-perday {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2mm 2mm 2.2mm;
+  background: #FFF7B8;
+  border: .8mm solid var(--red);
+  border-radius: 4mm;
+  box-shadow: 0 1mm 0 var(--navy);
+  text-align: center;
+}
+.ho-perday__lead { font-family: var(--font-pop); font-weight: 400; font-size: 11pt; line-height: 1.2; }
+.ho-perday__num { font-family: var(--font-pop); font-weight: 400; font-size: 17pt; line-height: 1.1; color: var(--red); white-space: nowrap; }
+.ho-perday__num b { font-family: var(--font-en); font-weight: 400; font-size: 36pt; margin: 0 .5mm; }
+.ho-perday__vs {
+  margin-top: 1mm;
+  padding: .2mm 2.4mm .4mm;
+  background: #fff;
+  border: .4mm solid var(--navy);
+  border-radius: 99px;
+  font-size: 9pt;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.ho-perday__vs b { font-size: 10.5pt; }
+
+/* -------------------------------------------------------------
+   5. IMPORTANT（今後の予定）
+   ------------------------------------------------------------- */
+.ho-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: .85fr 1.65fr 1.1fr .85fr .95fr;
+  gap: 2.4mm;
+}
+/* 予定をつなぐ線 */
+.ho-timeline::before {
+  content: "";
+  position: absolute;
+  left: 2mm; right: 2mm; top: 3.3mm;
+  border-top: .6mm solid var(--navy);
+}
+.ho-ev {
+  position: relative;
+  padding: 0 1.8mm 1.8mm;
+  background: #fff;
+  border: .45mm solid #AFBAE3;
+  border-radius: 2.6mm;
+  text-align: center;
+}
+.ho-ev__date {
+  position: relative;
+  display: inline-block;
+  margin-top: .6mm;
+  padding: .2mm 2.2mm .3mm;
+  background: var(--cyan-light);
+  border: .45mm solid var(--navy);
+  border-radius: 99px;
+  font-weight: 900;
+  font-size: 9pt;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+/* auto-phrase：日本語を文節で改行（Chrome / Edge。対応していないブラウザはふつうの改行） */
+.ho-ev__title { margin-top: 1mm; font-weight: 900; font-size: 10.5pt; line-height: 1.3; word-break: auto-phrase; }
+.ho-ev__note { margin-top: .6mm; font-size: 8.5pt; font-weight: 800; line-height: 1.3; color: var(--red); }
+/* 予定が6つ以上のとき（js/handout.js が is-many を付ける） */
+.ho-timeline.is-many { gap: 1.6mm; }
+.ho-timeline.is-many .ho-ev { padding: 0 1mm 1.4mm; }
+.ho-timeline.is-many .ho-ev__date { padding: .2mm 1.4mm .3mm; font-size: 7.8pt; white-space: normal; word-break: auto-phrase; border-radius: 2.4mm; }
+.ho-timeline.is-many .ho-ev__title { font-size: 9.5pt; }
+.ho-timeline.is-many .ho-ev__note { font-size: 7.5pt; }
+.ho-timeline.is-many .ho-ev.is-important .ho-ev__title { font-size: 10pt; }
+.ho-ev.is-important { border: .7mm solid var(--red); background: #FFF4F5; }
+.ho-ev.is-important .ho-ev__date { background: var(--yellow); }
+.ho-ev.is-important .ho-ev__title { font-size: 12pt; color: var(--red); }
+.ho-nw { white-space: nowrap; }
+.ho-timeline:not(.is-many) .ho-ev { padding-bottom: 1.2mm; }
+.ho-timeline:not(.is-many) .ho-ev__title { margin-top: .6mm; }
+.ho-ev__badge {
+  position: absolute;
+  top: -2.2mm; right: 1.6mm;
+  padding: 0 1.8mm;
+  background: var(--red);
+  color: #fff;
+  border: .4mm solid var(--navy);
+  border-radius: 1.4mm;
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 7.5pt;
+  letter-spacing: .03em;
+  transform: rotate(4deg);
+}
+/* 毎週の予定（BATTLEランキング公開日）：予定の下に1行で簡潔に */
+.ho-weekly { margin-top: 1.2mm; font-size: 8.5pt; font-weight: 800; line-height: 1.35; }
+.ho-weekly__item { display: flex; align-items: center; gap: 2mm; }
+.ho-weekly__item + .ho-weekly__item { margin-top: .8mm; }
+.ho-weekly__tag { flex: none; padding: 0 2.2mm; background: #DDF6E4; border: .4mm solid var(--navy); border-radius: 99px; font-weight: 900; }
+.ho-weekly b { flex: none; font-weight: 900; }
+
+/* -------------------------------------------------------------
+   5-2. HELP!!（Teamsでの質問）… 紫のアクセント。白黒印刷でも読めるよう、うすい塗り＋線
+   ------------------------------------------------------------- */
+.ho-help {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  padding: 1.2mm 2.6mm 1.3mm 2.6mm;
+  background: #F1F0FB;
+  border: .7mm solid #6264A7;
+  border-left-width: 3mm;
+  border-radius: 3.6mm;
+}
+.ho-help__badge {
+  flex: none;
+  padding: .6mm 2.4mm .4mm;
+  background: var(--yellow);
+  border: .5mm solid var(--navy);
+  border-radius: 2mm;
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 11pt;
+  line-height: 1.1;
+  transform: rotate(-4deg);
+}
+/* 上：呼びかけ（2行）／下：投稿例（1行） */
+.ho-help__body { flex: 1; min-width: 0; }
+.ho-help__main { font-weight: 900; font-size: 10.5pt; line-height: 1.35; }
+.ho-help__main b { color: #464775; background: linear-gradient(transparent 60%, #DCDCF6 60%); }
+.ho-help__main em { margin: 0 .5mm; font-style: normal; color: var(--red); }
+.ho-help__ex { display: flex; align-items: center; gap: 1.4mm; margin-top: .4mm; font-size: 8pt; font-weight: 800; line-height: 1.3; color: var(--navy); white-space: nowrap; }
+.ho-help__ex-tag { padding: 0 1.6mm; background: var(--navy); color: #fff; border-radius: 99px; font-size: 7pt; }
+.ho-help__mention { padding: 0 1mm; background: #fff; color: #464775; border: .35mm solid #6264A7; border-radius: 1mm; font-weight: 900; }
+
+/* -------------------------------------------------------------
+   6. フッター
+   ------------------------------------------------------------- */
+.ho-foot { margin-top: auto; text-align: center; }
+.ho-foot__slogan {
+  display: inline-block;
+  padding: 1.3mm 7mm 1.5mm;
+  background: var(--yellow);
+  border: .7mm solid var(--navy);
+  border-radius: 99px;
+  box-shadow: 0 1mm 0 var(--navy);
+  font-family: var(--font-pop);
+  font-weight: 400;
+  font-size: 14pt;
+  line-height: 1.2;
+}
+.ho-foot__slogan b { font-weight: 400; color: var(--red); }
+.ho-foot__site { margin-top: 1.2mm; font-size: 8pt; font-weight: 800; color: var(--ink-soft); }
+.ho-foot__site span { margin-right: 3mm; font-weight: 900; color: var(--navy); letter-spacing: .04em; }
+
+/* -------------------------------------------------------------
+   7. 印刷（A4縦・余白なし・1ページ）
+   ------------------------------------------------------------- */
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  html, body { margin: 0; padding: 0; background: #fff !important; }
+  .no-print, .ho-toolbar { display: none !important; }
+  .ho-wrap { display: block; padding: 0; }
+  .sheet { box-shadow: none; zoom: 1 !important; break-after: avoid; page-break-after: avoid; }
+  .ho-page * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* 画面がせまいとき（スマホなど）は用紙を縮小して表示（handout.js が --fit を設定） */
+@media screen {
+  .sheet { zoom: var(--fit, 1); }
+}

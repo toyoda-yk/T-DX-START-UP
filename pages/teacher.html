@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>教員メニュー｜T-DX Lab｜情報Ⅰ START UP</title>
+  <!-- 検索エンジンに載せない（教員用のページ） -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14298D">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="情報Ⅰ START UP">
+  <meta name="application-name" content="情報Ⅰ START UP">
+
+  <!-- フォント：Titan One（英字）／Mochiy Pop One（和文ポップ）／M PLUS Rounded 1c（本文） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Mochiy+Pop+One&family=Titan+One&display=swap">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/teacher.css">
+  <script>document.documentElement.classList.add('js'); window.SITE_BASE = '../';</script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/schedule-data.js" defer></script>
+  <script src="../js/plan.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/exam-results.js" defer></script>
+  <script src="../js/teacher.js" defer></script>
+  <script src="../js/schedule-admin.js" defer></script>
+</head>
+<body class="teacher-page">
+
+<!-- =============================================================
+     教員メニュー
+     ・パスワード（js/config.js の teacher.passcode）は、生徒がうっかり開かないための簡易的なものです。
+       本格的な認証ではないので、このページには個人情報・機密情報を置かないでください。
+     ・ダイジェスト版スライド・配付資料はこのページからだけ開けます（生徒用トップページには出していません）。
+     ・個人のデータ（学習状況CSV・共通テスト模試の結果CSV・未提出者の一覧）は、このページでは扱いません。
+       教員のPCの中だけで使う「ローカル教員ツール」（_teacher-local。公開しない）で読み込み・集計します。
+     ・EXAM MASTER（模試マスター・配信への割り当て）は日程データ（js/schedule-data.js）の一部なので、ここで編集します。
+     ============================================================= -->
+
+<!-- 飾りパーツ（トップページと同じSVGスプライトの一部） -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sym-sparkle" viewBox="0 0 100 100">
+      <path d="M50 4C54 36 64 46 96 50C64 54 54 64 50 96C46 64 36 54 4 50C36 46 46 36 50 4Z"
+            style="fill:var(--deco-fill,#C9D6FF)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sym-star" viewBox="0 0 100 100">
+      <path d="M50 6L61 37L95 38L68 58L78 92L50 72L22 92L32 58L5 38L39 37Z"
+            style="fill:var(--deco-fill,#FFE53B)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sym-note" viewBox="0 0 100 100">
+      <path d="M57 72V16Q57 9 64 11Q88 19 90 44Q80 31 68 31V72Z"
+            style="fill:var(--deco-fill,#2F95F2)" stroke="#14298D" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="40" cy="72" r="22" style="fill:var(--deco-fill,#2F95F2)" stroke="#14298D" stroke-width="6"/>
+      <circle cx="40" cy="72" r="11" fill="#fff" stroke="#14298D" stroke-width="5"/>
+    </symbol>
+    <!-- かぎ -->
+    <symbol id="sym-lock" viewBox="0 0 100 100">
+      <path d="M30 44V32A20 20 0 0 1 70 32V44" fill="none" stroke="#14298D" stroke-width="18" stroke-linecap="round"/>
+      <path d="M30 44V32A20 20 0 0 1 70 32V44" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+      <rect x="18" y="42" width="64" height="48" rx="12" fill="#FFE53B" stroke="#14298D" stroke-width="6"/>
+      <circle cx="50" cy="62" r="7" fill="#14298D"/>
+      <rect x="46" y="62" width="8" height="16" rx="4" fill="#14298D"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- =============================================================
+     ヘッダー
+     ============================================================= -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="header-logo" href="../index.html" aria-label="T-DX Lab 情報Ⅰ START UP（トップページへ）">
+      <span class="header-logo__lab">T-DX Lab</span>
+      <span class="header-logo__name">情報Ⅰ <b>START UP</b></span>
+    </a>
+    <p class="t-badge">TEACHER MENU</p>
+    <button class="t-logout" type="button" data-logout hidden>ログアウト</button>
+  </div>
+</header>
+
+<main id="top" class="t-main">
+
+  <!-- ===========================================================
+       パスワード画面
+       =========================================================== -->
+  <section class="t-login" data-view="login" aria-labelledby="login-title">
+    <form class="t-login__card" autocomplete="off" novalidate>
+      <p class="t-login__icon" aria-hidden="true"><svg width="54" height="54"><use href="#sym-lock"/></svg></p>
+      <h1 id="login-title" class="t-login__title"><span class="pop-text pop-text--yellow">TEACHER MENU</span></h1>
+      <p class="t-login__sub">教員用メニュー</p>
+      <label class="t-login__label" for="passcode">パスワードを入力してください</label>
+      <input id="passcode" class="t-login__input" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20">
+      <p class="t-login__error" role="alert" aria-live="assertive"></p>
+      <button class="t-btn t-btn--primary t-login__submit" type="submit">ひらく</button>
+      <p class="t-login__note">※ 生徒がうっかり開かないための、簡易的なパスワードです（本格的なログイン機能ではありません）。このページに個人情報・機密情報は置いていません。</p>
+    </form>
+    <a class="t-back" href="../index.html">← トップページへもどる</a>
+  </section>
+
+  <!-- ===========================================================
+       メニュー（パスワードを入れると表示）
+       =========================================================== -->
+  <div class="t-menu" data-view="menu" hidden>
+
+    <header class="t-hero">
+      <p class="sec-head__tag">FOR TEACHERS</p>
+      <h1 class="t-hero__title" tabindex="-1"><span class="pop-text pop-text--yellow">TEACHER MENU</span></h1>
+      <p class="sec-head__plate">教員用メニュー</p>
+      <p class="t-hero__date">学年集会：<b data-tpl="{assembly:ymdw}">2026年12月15日（火）</b></p>
+    </header>
+
+    <nav class="t-jump" aria-label="教員メニューの項目">
+      <a class="c-red" href="#t-presentation">PRESENTATION</a>
+      <a class="c-blue" href="#t-documents">DOCUMENTS</a>
+      <a class="c-orange" href="#t-schedule">SCHEDULE MANAGEMENT</a>
+      <a class="c-cyan" href="#sa-exams">EXAM MASTER</a>
+      <a class="c-green" href="#t-battle">LOCAL TOOL（BATTLE・模試の集計）</a>
+    </nav>
+
+    <!-- ---------- 01 PRESENTATION ---------- -->
+    <section id="t-presentation" class="t-card c-red" aria-labelledby="t-presentation-title">
+      <header class="t-card__head">
+        <span class="t-card__no">01</span>
+        <h2 id="t-presentation-title" class="t-card__title">PRESENTATION</h2>
+        <p class="t-card__sub">学年集会スライド</p>
+      </header>
+      <div class="t-card__body">
+        <div class="t-actions">
+          <a class="t-action t-action--main" href="presentation.html?mode=digest&amp;start=full#1">
+            <span class="t-action__tag">学年集会用</span>
+            <span class="t-action__label">ダイジェスト版で発表する</span>
+            <span class="t-action__desc">全画面でスタート｜<span data-digest-summary>約10分</span></span>
+          </a>
+          <a class="t-action" href="presentation.html?mode=digest#1">
+            <span class="t-action__tag">下見・練習</span>
+            <span class="t-action__label">ダイジェスト版を確認する</span>
+            <span class="t-action__desc">ウィンドウのまま表示します</span>
+          </a>
+          <a class="t-action" href="presentation.html#1">
+            <span class="t-action__tag">生徒用</span>
+            <span class="t-action__label">完全版を確認する</span>
+            <span class="t-action__desc">生徒がトップページの PRESENTATION から見るスライドと同じです</span>
+          </a>
+        </div>
+
+        <ul class="t-keys" aria-label="スライドの操作">
+          <li><kbd>→</kbd><kbd>スペース</kbd>次へ</li>
+          <li><kbd>←</kbd>前へ</li>
+          <li><kbd>F</kbd>全画面</li>
+          <li><kbd>G</kbd>スライド一覧</li>
+          <li>iPad：右側タップ（左スワイプ）で次へ・左側タップで前へ</li>
+        </ul>
+
+        <div class="t-runsheet" id="runsheet">
+          <div class="t-runsheet__head">
+            <h3 class="t-runsheet__title">教員用進行表 <small>学年集会ダイジェスト版</small></h3>
+            <p class="t-runsheet__total" data-runsheet-total>合計 約10分</p>
+            <button class="t-btn t-btn--sub" type="button" data-print-runsheet>進行表を印刷</button>
+          </div>
+          <div class="t-table-wrap">
+            <table class="t-table">
+              <thead>
+                <tr><th scope="col">No.</th><th scope="col">スライド</th><th scope="col">目安</th><th scope="col">累計</th><th scope="col">話すこと・操作</th></tr>
+              </thead>
+              <tbody data-runsheet>
+                <tr><td colspan="5">進行表は js/config.js の presentation.digest から作られます。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="t-note">※ 時間は説明の目安です。「（タップ）」はクリック・タップで次の表示が出るところです。<br>※ 「今日やること！！」と最後の「ホーム画面に追加」は、画面に触れても切り替わりません（そのまま投影して作業へ。次へ進むときはキーボードの <kbd>→</kbd>）。<br>※ スライドの順番・時間・メモは js/config.js の presentation.digest で変更できます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 02 DOCUMENTS ---------- -->
+    <section id="t-documents" class="t-card c-blue" aria-labelledby="t-documents-title">
+      <header class="t-card__head">
+        <span class="t-card__no">02</span>
+        <h2 id="t-documents-title" class="t-card__title">DOCUMENTS</h2>
+        <p class="t-card__sub">配付資料</p>
+      </header>
+      <div class="t-card__body">
+        <div class="t-doc">
+          <a class="t-doc__thumb" href="handout.html" aria-label="配付資料「今日やること!!」の印刷プレビューを開く">
+            <iframe data-src="handout.html?embed=1" title="配付資料のプレビュー" tabindex="-1" aria-hidden="true"></iframe>
+          </a>
+          <div class="t-doc__info">
+            <h3 class="t-doc__title">今日やること!!</h3>
+            <ul class="t-doc__meta">
+              <li>A4縦・片面1枚</li>
+              <li>カラー／白黒どちらでも可</li>
+              <li>学年集会で配付</li>
+            </ul>
+            <p class="t-doc__text">学年集会でやること（初期設定）と、家に帰ってからやること・冬休みのミッション・今後の予定をまとめた1枚です。生徒用トップページには掲載していません。</p>
+            <div class="t-doc__btns">
+              <a class="t-btn t-btn--primary" data-pdf href="../assets/documents/today-mission_2026-12-15.pdf" download>PDFをダウンロード</a>
+              <a class="t-btn" href="handout.html">印刷プレビュー</a>
+              <a class="t-btn t-btn--yellow" href="handout.html?print=1">印刷する</a>
+            </div>
+            <p class="t-doc__status" data-pdf-status></p>
+            <p class="t-doc__url">START UPサイトのURL（Teams などで知らせるとき・js/config.js の site.url）<br><b data-config="siteUrl">https://toyoda-yk.github.io/T-DX-START-UP/</b></p>
+            <details class="t-howto">
+              <summary>印刷・PDF保存のしかた</summary>
+              <ol>
+                <li>「印刷プレビュー」または「印刷する」を押します（Chrome / Edge 推奨）。</li>
+                <li>印刷画面で <b>用紙サイズ：A4</b>、<b>向き：縦</b>、<b>倍率：100%（既定）</b> にします。</li>
+                <li><b>余白：なし</b>（または既定）、<b>背景のグラフィック：ON</b> にすると色がきれいに出ます。</li>
+                <li>PDFにするときは、プリンターで <b>「PDFに保存」</b> を選びます。</li>
+              </ol>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 03 SCHEDULE MANAGEMENT（日程の管理：js/schedule-admin.js） ---------- -->
+    <section id="t-schedule" class="t-card c-orange" aria-labelledby="t-schedule-title">
+      <header class="t-card__head">
+        <span class="t-card__no">03</span>
+        <h2 id="t-schedule-title" class="t-card__title">SCHEDULE MANAGEMENT</h2>
+        <p class="t-card__sub">日程の管理</p>
+      </header>
+      <div class="t-card__body sa" data-sa>
+        <p class="sa-lead">学習カレンダー（SCHEDULE）・学年集会スライド（完全版／ダイジェスト版）・配付資料・1日あたりの問題数は、すべて同じ日程データ <code>js/schedule-data.js</code> から表示されます。ここで変更して書き出したファイルに置き換えると、すべての場所がまとめて変わります。</p>
+
+        <p class="sa-status" data-sa-status role="status" aria-live="polite">日程データを読み込んでいます…</p>
+
+        <!-- 公開までの流れ -->
+        <div class="sa-flow-box">
+          <h3 class="sa-h">変更を生徒の画面に反映するまで</h3>
+          <ol class="sa-flow">
+            <li><b>日程を変更する</b><span>下の一覧で変更します。この端末のブラウザに下書きとして自動で保存されます（まだ生徒の画面は変わりません）。</span></li>
+            <li><b>プレビューで確認する</b><span>カレンダー・スライド・配付資料を、編集中の日程で確認できます。</span></li>
+            <li><b>公開用ファイルを書き出す</b><span><code>schedule-data.js</code> がダウンロードされます。</span></li>
+            <li><b>ファイルを置き換える</b><span>サイトのフォルダの <code>js/schedule-data.js</code> を、書き出したファイルで置き換えます（ファイルの中身を手で直す必要はありません）。</span></li>
+            <li><b>PDFを作り直して、公開し直す</b><span>配付資料のPDFを作り直してから、サイトを公開し直します（GitHub に上げ直す）。ここで初めて生徒の画面に反映されます。</span></li>
+          </ol>
+        </div>
+
+        <!-- 問題数・カレンダーの月 -->
+        <div class="sa-box">
+          <h3 class="sa-h">問題数・カレンダーの表示</h3>
+          <div class="sa-grid sa-grid--nums" data-sa-nums></div>
+          <div class="sa-grid sa-grid--cal">
+            <label class="sa-field"><span>カレンダーの最初の月</span><input type="month" data-cal="start" placeholder="2026-12"></label>
+            <label class="sa-field"><span>カレンダーの最後の月</span><input type="month" data-cal="end" placeholder="2027-03"></label>
+          </div>
+          <p class="sa-calc" data-sa-calc></p>
+        </div>
+
+        <!-- 予定の一覧 -->
+        <div class="sa-events-wrap">
+          <div class="sa-events-head">
+            <h3 class="sa-h">予定の一覧 <small data-sa-count></small></h3>
+            <button class="t-btn t-btn--sub" type="button" data-sa-add>＋ 予定を追加</button>
+          </div>
+          <p class="t-note">予定を押すと、くわしい内容を変更できます。Life is Tech の共通テスト模試は「配信日」と「受験期限」、AIドリルは「課題の期限」を入力します。<br>日程が決まっていない予定は「月だけ決まっている」にして、決まったら「日にちが決まっている」に切りかえて日付を入れます。<br>学年末考査・修了式などの学校行事は、種類を「学校行事」にします（学年末考査は、情報Ⅰの考査があるという意味ではありません）。</p>
+          <ul class="sa-events" data-sa-events></ul>
+        </div>
+
+        <!-- 定期イベント（毎週の予定：BATTLEランキング公開日など） -->
+        <div class="sa-box" id="sa-recurring">
+          <h3 class="sa-h">定期イベント（毎週の予定） <small>例：毎週水曜日の BATTLEランキング公開日</small></h3>
+          <p class="t-note">曜日・はじまりの日・おわりの日から、日付を自動で作ります（1件ずつ入力する必要はありません）。冬休み・考査期間の日も自動でははずしません。必要な日だけ、下の一覧で「中止」または「日付を変更」を選んでください。<br>※ これは「公開予定日」の設定です。生徒の画面では、ランキングが実際に更新されたかどうかを表示しません（更新日は BATTLE のページに出ます）。</p>
+          <div data-sa-recurring></div>
+        </div>
+
+        <!-- カウントダウン（NEXT STAGE!!） -->
+        <div class="sa-box" id="sa-countdown">
+          <h3 class="sa-h">カウントダウン（NEXT STAGE!!） <small>受験生への準備期間</small></h3>
+          <p class="t-note">基準にする予定（3学期修了式）までの残り日数を、日本時間の日付で自動計算します。修了式の日付を変えると、節目の日もいっしょに変わります。カレンダーには節目の日だけ小さく表示し、トップのお知らせ（INFOバー）には、出しはじめる日から「残り○日！！」を表示します（重要な模試・考査・課題期限のお知らせのあとに出ます）。</p>
+          <div data-sa-countdown></div>
+        </div>
+
+        <!-- EXAM MASTER（共通テスト模試の模試マスター・配信への割り当て：js/schedule-admin.js）
+             ※ 結果の集計・未提出者の確認は、ローカル教員ツールの EXAM MANAGEMENT（別のもの） -->
+        <div class="sa-box sa-exams" id="sa-exams" data-sa-exams>
+          <h3 class="sa-h">EXAM MASTER <small>共通テスト模試（Life is Tech）の模試マスター・配信</small></h3>
+          <p class="t-note">「配信」は、Life is Tech Lesson で教員が設定する受験期間（配信日〜受験期限）です。どの配信でどの模試を受けるかは、ここで教員が選びます（自動では決めません）。<br>※ このサイトの設定で、Life is Tech Lesson の模試が自動で配信されることはありません。配信の設定は Life is Tech Lesson で行ってください。<br>※ 選んだ模試の正式な名前は、学習カレンダー（SCHEDULE）と RESULT CHECK に表示されます。結果の集計・未提出者の確認は、ローカル教員ツール（04）で行います。</p>
+
+          <div class="sa-events-head">
+            <h4 class="ba-h4">配信と受ける模試 <small>配信順序は配信日の順に自動で決まります</small></h4>
+            <button class="t-btn t-btn--sub" type="button" data-dv-add>＋ 配信を追加</button>
+          </div>
+          <div class="t-table-wrap">
+            <table class="t-table sa-dv-table">
+              <thead><tr><th scope="col">配信</th><th scope="col">配信日 → 受験期限</th><th scope="col">この配信で受ける模試（正式な名前）</th><th scope="col">状況</th><th scope="col">結果の登録</th></tr></thead>
+              <tbody data-sa-dv></tbody>
+            </table>
+          </div>
+
+          <div class="sa-events-head">
+            <h4 class="ba-h4">模試マスター <small>Life is Tech Lesson の共通テスト模試の正式な名前</small></h4>
+            <button class="t-btn t-btn--sub" type="button" data-x-add>＋ 模試を追加</button>
+          </div>
+          <div class="t-table-wrap">
+            <table class="t-table sa-xm-table">
+              <thead><tr><th scope="col">正式な名前</th><th scope="col">年度</th><th scope="col">模試回</th><th scope="col">使う／使わない</th><th scope="col">割り当てた配信</th><th scope="col"><span class="visually-hidden">削除</span></th></tr></thead>
+              <tbody data-sa-xm></tbody>
+            </table>
+          </div>
+          <p class="t-note">※「年度」は模試の正式な名前にふくまれる年度です（学校で配信した年度ではありません）。年度・模試回を変えると、名前も自動で合わせます。<br>※ 使わない模試は「使う」のチェックを外すと、配信の選択肢に出なくなります（配信に割り当てている模試・結果を登録した模試は削除できません）。<br>※ 結果の登録：「公開中」＝ js/exam-results.js にある結果、「下書きあり」＝このPCのローカル教員ツールで登録して、まだ公開していない結果です。</p>
+        </div>
+
+        <!-- プレビュー -->
+        <div class="sa-box">
+          <h3 class="sa-h">プレビュー <small>編集中の日程で表示（新しいタブ）</small></h3>
+          <div class="sa-btns">
+            <a class="t-btn t-btn--sub" href="schedule.html?preview=1" target="_blank" rel="noopener">学習カレンダー</a>
+            <a class="t-btn t-btn--sub" href="guide.html?preview=1" target="_blank" rel="noopener">START UP GUIDE</a>
+            <a class="t-btn t-btn--sub" href="presentation.html?preview=1#1" target="_blank" rel="noopener">スライド（完全版）</a>
+            <a class="t-btn t-btn--sub" href="presentation.html?mode=digest&amp;preview=1#1" target="_blank" rel="noopener">スライド（ダイジェスト版）</a>
+            <a class="t-btn t-btn--sub" href="handout.html?preview=1" target="_blank" rel="noopener">配付資料</a>
+          </div>
+          <p class="t-note">※ プレビューは、この端末のこのブラウザでだけ見られます（生徒の画面には影響しません）。</p>
+        </div>
+
+        <!-- 書き出し・読み込み -->
+        <div class="sa-box sa-box--io">
+          <h3 class="sa-h">書き出し・読み込み</h3>
+          <div class="sa-errors" data-sa-errors hidden></div>
+          <div class="sa-btns">
+            <button class="t-btn t-btn--primary" type="button" data-sa-export>公開用ファイルを書き出す（schedule-data.js）</button>
+            <button class="t-btn" type="button" data-sa-backup>バックアップを保存（JSON）</button>
+            <label class="t-btn sa-file">ファイルを読み込む<input type="file" accept=".js,.json,application/json,text/javascript" data-sa-import></label>
+            <button class="t-btn t-btn--sub" type="button" data-sa-reset>公開中の日程にもどす</button>
+          </div>
+          <p class="sa-msg" data-sa-msg role="status" aria-live="polite"></p>
+          <div class="sa-pdf">
+            <p class="sa-pdf__title">日程を変えたら、配付資料のPDFも作り直してください</p>
+            <ol>
+              <li><code>js/schedule-data.js</code> を置き換えたあと、DOCUMENTS の「印刷プレビュー」で内容を確認します。</li>
+              <li>印刷画面で「PDFに保存」を選び、<code>assets/documents/today-mission_2026-12-15.pdf</code> を置き換えます（ファイル名を変えるときは <code>js/config.js</code> の <code>teacher.handoutPdf</code> も変更）。</li>
+              <li>A4縦・1ページに収まっているか確認します。パソコンでは <code>tools/make-handout-pdf.ps1</code> でも作れます。</li>
+            </ol>
+          </div>
+        </div>
+        <p class="t-note">※ ここで扱うのは日程と問題数だけです。個人情報・機密情報は入力しないでください。下書きはこの端末のブラウザにだけ保存され、外部には送信されません。</p>
+      </div>
+    </section>
+
+    <!-- ---------- 04 LOCAL TOOL（ローカル教員ツール：BATTLE MANAGEMENT・EXAM MANAGEMENT・掲示用PDF） ---------- -->
+    <section id="t-battle" class="t-card c-green" aria-labelledby="t-battle-title">
+      <header class="t-card__head">
+        <span class="t-card__no">04</span>
+        <h2 id="t-battle-title" class="t-card__title">LOCAL TOOL</h2>
+        <p class="t-card__sub">BATTLE・模試の集計（このPCだけ）</p>
+      </header>
+      <div class="t-card__body sa">
+        <p class="sa-lead">学習状況CSV（TRAINING BATTLE）と共通テスト模試の結果CSV（RESULT CHECK・未提出者の確認）は、個人のデータを含むため、公開サイトでは扱いません。教員のPCの中だけで使う <b>ローカル教員ツール</b>（サイトのフォルダの <code>_teacher-local</code>）で読み込み・集計し、書き出した <code>js/battle-data.js</code>・<code>js/exam-results.js</code> を置き換えて公開し直します。掲示用PDF（A4横）・教員用の未提出者一覧（A4縦）も、ローカル教員ツールで作ります。</p>
+
+        <!-- このPCのプレビューサーバーで開いているときだけ表示（teacher.js） -->
+        <div class="t-actions" data-local-only hidden>
+          <a class="t-action t-action--main" href="../_teacher-local/index.html">
+            <span class="t-action__tag">このPCだけ</span>
+            <span class="t-action__label">ローカル教員ツールを開く</span>
+            <span class="t-action__desc">BATTLE MANAGEMENT・EXAM MANAGEMENT（結果の集計・未提出者）・掲示用PDF</span>
+          </a>
+        </div>
+        <!-- 公開サイト・ファイルで開いているときの案内 -->
+        <p class="t-note" data-public-only>ローカル教員ツールは公開サイトにはありません。教員のPCで <code>tools/preview.bat</code> をダブルクリックしてプレビューを起動し、そこで開いた TEACHER MENU のこの欄から開いてください（アドレス：http://127.0.0.1:8000/_teacher-local/）。</p>
+
+        <details class="t-howto" open>
+          <summary>毎週水曜日：TRAINING BATTLE（AIドリル 学習量ランキング）の更新</summary>
+          <ol>
+            <li>Life is Tech Lesson から、2年生の学習状況CSVをダウンロードします（サイトのフォルダの外に保存）。</li>
+            <li><code>tools/preview.bat</code> をダブルクリック → TEACHER MENU → 「ローカル教員ツールを開く」。</li>
+            <li><b>BATTLE MANAGEMENT</b> で CSV を読み込み、STEP の順に確認 → 「公開用ファイルを書き出す」（<code>battle-data.js</code>）。</li>
+            <li>サイトのフォルダの <code>js/battle-data.js</code> を書き出したファイルで置き換えて、サイトを公開し直します。</li>
+            <li><b>POSTING PDF</b> で「PDF 01 TRAINING BATTLE」を選び、印刷（または PDFに保存）して掲示します。</li>
+            <li>終わったらツールのタブを閉じ、ダウンロードしたCSVは学校の決まりに従って削除・保管します。</li>
+          </ol>
+        </details>
+        <details class="t-howto">
+          <summary>共通テスト模試のあと：RESULT CHECK（学習成果）と未提出者の確認</summary>
+          <ol>
+            <li>上の SCHEDULE MANAGEMENT の <b>EXAM MASTER</b> で、その配信で受ける模試を選び、<code>schedule-data.js</code> を書き出して置き換えておきます（ローカル教員ツールでは、ここで選んだ模試が最初から選ばれます）。</li>
+            <li>Life is Tech Lesson から、クラスごとの結果CSVをダウンロードします（サイトのフォルダの外に保存）。</li>
+            <li>ローカル教員ツールの <b>EXAM MANAGEMENT</b> で配信を選び、CSV を読み込みます → 未提出者の確認（教員用一覧の印刷・Teams 連絡用のコピー・期限時点のスナップショット保存）。</li>
+            <li>「結果を登録」→「公開用ファイルを書き出す」（<code>exam-results.js</code>）→ <code>js/exam-results.js</code> を置き換えて公開し直します（ほかの回の結果は消えません）。</li>
+            <li><b>POSTING PDF</b> で「PDF 02 RESULT CHECK」（その回）・「PDF 03 LEVEL UP REPORT」（推移）を作って掲示します。</li>
+          </ol>
+        </details>
+        <p class="t-note">※ _teacher-local は GitHub Pages に載せません（.gitignore で除外）。元のCSV・未提出者の一覧・教員用PDFは、サイトのフォルダに置かないでください。</p>
+      </div>
+    </section>
+
+    <p class="t-foot-note">使い終わったら、右上の「ログアウト」を押してください（ブラウザのタブを閉じても自動でロックされます）。</p>
+  </div>
+
+</main>
+
+<!-- =============================================================
+     フッター
+     ============================================================= -->
+<footer class="site-footer">
+  <div class="site-footer__stripe" aria-hidden="true"></div>
+  <div class="site-footer__inner">
+    <p class="footer-logo">
+      <span class="footer-logo__lab">T-DX Lab</span>
+      <span class="footer-logo__name">情報Ⅰ <b>START UP</b></span>
+    </p>
+    <p class="site-footer__sub" data-config="subtitle">高校2年生から始める情報Ⅰ受験対策</p>
+    <p class="site-footer__note">Life is Tech Lesson は ライフイズテック株式会社 のサービスです。</p>
+    <p class="site-footer__copy">&copy; <span data-config="copyrightYear">2026</span> <span data-config="owner">T-DX Lab</span></p>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
