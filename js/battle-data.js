@@ -17,10 +17,100 @@ window.BATTLE_DATA =
 {
   "format": "tdx-startup-battle",
   "version": 1,
-  "updated": "2026-12-16",
+  "updated": "2026-12-24",
   "year": 2026,
   "grade": 2,
   "current": {
+    "year": 2026,
+    "date": "2026-12-24",
+    "period": {
+      "start": "2026-12-15",
+      "end": "2026-12-24"
+    },
+    "metric": "practice6",
+    "metricLabel": "練習問題（6分野）の取組問題数の合計（CSV取得日までの累計）",
+    "fields": [
+      "情報社会の問題解決",
+      "コミュニケーションと情報デザイン",
+      "コンピュータ",
+      "プログラミング",
+      "情報通信ネットワーク",
+      "データの活用"
+    ],
+    "classes": [
+      {
+        "name": "2年1組",
+        "enrolled": 30,
+        "participants": 28,
+        "total": 16767,
+        "fields": [
+          3453,
+          4469,
+          2237,
+          2985,
+          2032,
+          1591
+        ]
+      },
+      {
+        "name": "2年2組",
+        "enrolled": 35,
+        "participants": 27,
+        "total": 6212,
+        "fields": [
+          1981,
+          2264,
+          659,
+          662,
+          310,
+          336
+        ]
+      },
+      {
+        "name": "2年3組",
+        "enrolled": 35,
+        "participants": 23,
+        "total": 7783,
+        "fields": [
+          2050,
+          1864,
+          909,
+          1283,
+          967,
+          710
+        ]
+      },
+      {
+        "name": "2年4組",
+        "enrolled": 41,
+        "participants": 36,
+        "total": 13070,
+        "fields": [
+          3910,
+          4141,
+          1717,
+          1512,
+          990,
+          800
+        ]
+      },
+      {
+        "name": "2年5組",
+        "enrolled": 41,
+        "participants": 37,
+        "total": 10714,
+        "fields": [
+          3778,
+          3398,
+          1391,
+          1156,
+          710,
+          281
+        ]
+      }
+    ]
+  },
+  "previous": {
     "year": 2026,
     "date": "2026-12-16",
     "period": {
@@ -109,6 +199,5 @@ window.BATTLE_DATA =
         ]
       }
     ]
-  },
-  "previous": null
+  }
 };
